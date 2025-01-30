@@ -28,7 +28,7 @@ function getPaylod($exploit_path, $ip){
     $cdate = date('Y-m-d H:i:s');
 
     // Récépérer le l'os et le navigateur
-    $user_agent = $_SERVER['HTTP_USER_AGENT'];
+    $user_agent = htmlentities($_SERVER['HTTP_USER_AGENT']);
     
     $host = gethostbyaddr($ip);
             $file_handle = fopen('honeylogs.html', 'a');
@@ -44,4 +44,5 @@ function getPaylod($exploit_path, $ip){
 }
 
 getIp();
+
 ?>
