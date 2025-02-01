@@ -26,12 +26,12 @@ N'oublier pas d'édité le fichier ```inc/config.php``` pour faire la liaison a 
 
 ## 🚀 TODO/PLANNED UPDATES
 
-Cosmétique: Alignement du tableau de journalisation.
-Stats: Nombre d'attaques total.
-Stats: Faire une chart des Trapes les plus populaires.
-Export: CSV pour télécharger les logs sous format Excel.
-Export: Faire un RSS pour les 40 dernières Attaques.
-API: Système d'API.
+- Cosmétique: Alignement du tableau de journalisation.
+- Stats: Nombre d'attaques total.
+- Stats: Faire une chart des Trapes les plus populaires.
+- Export: CSV pour télécharger les logs sous format Excel.
+- Export: Faire un RSS pour les 40 dernières Attaques.
+- API: Système d'API.
 
 
 ## 🎯 CHANGELOG
