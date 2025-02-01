@@ -122,23 +122,6 @@ function getLogs(string $search, int $page = 1)
     ];
 }
 
-function getMapData()
-{
-    global $pdo;
-
-    $sql = "SELECT country, COUNT(*) as count FROM logs GROUP BY country ORDER BY count DESC";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute();
-    $country_data = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-    $chart_data = [['Pays', "Nombre d'attaques"]];
-    foreach ($country_data as $row) {
-        $chart_data[] = [$row['country'], (int)$row['count']];
-    }
-
-    return json_encode($chart_data);
-}
-
 function detectBrowserOS($user_agent)
 {
     $browser = 'Inconnu';
@@ -171,4 +154,59 @@ function detectBrowserOS($user_agent)
     }
 
     return [$browser, $os];
+}
+
+function countTotalLogs()
+{
+    global $pdo, $total_logs;
+	$sql = "SELECT COUNT(*) AS TotalCount FROM logs";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+    $total_logs = $stmt->fetchColumn();
+}
+
+function getMapData()
+{
+    global $pdo;
+
+    $sql = "SELECT country, COUNT(*) as count FROM logs GROUP BY country ORDER BY count DESC";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+    $country_data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $chart_data = [['Pays', "Nombre d'attaques"]];
+    foreach ($country_data as $row) {
+        $chart_data[] = [$row['country'], (int)$row['count']];
+    }
+
+    return json_encode($chart_data);
+}
+
+function getLogsByMonth() {
+    global $pdo;
+
+    $sql = "SELECT MONTH(created_at) AS `month`, COUNT(*) AS `MonthCount`
+              FROM `logs`
+              WHERE YEAR(`created_at`) = YEAR(CURDATE())
+              GROUP BY MONTH(created_at)";
+    
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+    $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    // Préparation des données pour Google Charts
+    $data = [["Mois", "Nombre d'événements"]];
+
+    $months = [
+        1 => "Janvier", 2 => "Février", 3 => "Mars", 4 => "Avril",
+        5 => "Mai", 6 => "Juin", 7 => "Juillet", 8 => "Août",
+        9 => "Septembre", 10 => "OctobreOctobre", 11 => "Novembre", 12 => "Décembre"
+    ];
+
+    foreach ($results as $row) {
+        $monthName = $months[$row['month']];
+        $data[] = [$monthName, (int)$row['MonthCount']];
+    }
+
+    return json_encode($data);
 }

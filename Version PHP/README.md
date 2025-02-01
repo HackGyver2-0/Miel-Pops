@@ -17,17 +17,15 @@ Les mises à jour pour les éléments a attrapé se font dans le fichier ```inc/
 Au niveau des technos externes pour la lecture des journaux de trappe, y'a du JS de google pour la [carte géographique](https://developers.google.com/chart/interactive/docs/gallery/geochart?hl=fr), j'utilise le framework CSS [NES](https://github.com/nostalgic-css/NES.css) pour le design, ainsi que [day.js](https://day.js.org/en/) pour l'horodatage des attaques.
 Il y a aussi une librairie Maxmind pour faire le lien géographique avec les IPs des attaquants, cette librairie est par contre interne dans le projet.
 
-## 🔥 BUILDING
+## 🚀 BUILDING
 
 Alors y'a un docker pour ceux qui ne veulent pas installer un wamp.
 Sinon pour ceux qui veulent installé ça en local et bien il vous faudra le classique Apache, PHP, MySQL.
 N'oublier pas d'édité le fichier ```inc/config.php``` pour faire la liaison a votre base de donnés, et d'importé le fichier database.sql pour créé la table de journalisation.
 
 
-## 🚀 TODO/PLANNED UPDATES
+## 💡 TODO/PLANNED UPDATES
 
-- Cosmétique: Alignement du tableau de journalisation.
-- Stats: Nombre d'attaques total.
 - Stats: Faire une chart des Trapes les plus populaires.
 - Export: CSV pour télécharger les logs sous format Excel.
 - Export: Faire un RSS pour les 40 dernières Attaques.
@@ -35,6 +33,14 @@ N'oublier pas d'édité le fichier ```inc/config.php``` pour faire la liaison a 
 
 
 ## 🎯 CHANGELOG
+
+
+## v0.5
+- Suppression de la colonne host pour mettre ça sous l'IP quand on le survol avec le curseur.
+- Déplacement de la carte géographique en bas de page pour les statistiques.
+- Ajout d'un compteur pour le nombre total de logs.
+- Ajout d'une colonne de stats pour suivre le nombre d'attaques par mois.
+- Ajout d'un logo et d'un favicon. 
 
 ## v0.4
 - Refonte complète du code pour encapsuler tout en fonctions.

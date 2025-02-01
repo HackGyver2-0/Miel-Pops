@@ -2,7 +2,8 @@
 require_once 'inc/config.php';
 require_once 'inc/functions.php';
 
-$mapData = getMapData();
+$mapData = getMapData(); // fonction pour les stats, appelée depuis functions.php 
+$Yearzdata = getLogsByMonth();
 
 $page = max(intval($_GET['page'] ?? 1), 1);
 $search = trim($_GET['search'] ?? '');
@@ -17,6 +18,7 @@ $logs = getLogs($search, $page);
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MielPops &middot; Journal d'attaques</title>
+  <link rel="icon" type="image/png" href="imgs/favicon.png" />
   <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
   <link href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css" rel="stylesheet" />
   <style>
@@ -52,6 +54,20 @@ $logs = getLogs($search, $page);
     .grow {
       flex-grow: 1;
     }
+	
+	span.helpz { cursor: help; }
+	
+      /* Style pour afficher les graphiques côte à côte */
+      .chart-container {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+      }
+      .chart {
+        width: 48%;
+        height: 400px;
+      }
+
   </style>
   <script type="text/javascript" src="https://www.google.com/jsapi"></script>
   <script type="text/javascript">
@@ -74,12 +90,41 @@ $logs = getLogs($search, $page);
       chart.draw(data, options);
     };
   </script>
+  
+  <script type="text/javascript">
+        google.charts.load('current', {'packages':['bar']});
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+            var data = google.visualization.arrayToDataTable(<?php echo $Yearzdata; ?>);
+
+            var options = {
+                chart: {
+                    title: 'Nombre d\'événements par mois',
+                    subtitle: 'Nombre d\'événements enregistrés sur l\'année en cours',
+                },
+                bars: 'vertical', // Display bars vertically
+                legend: { position: 'none' },
+                hAxis: {
+                    title: 'Mois',
+                },
+                vAxis: {
+                    title: 'Nombre d\'événements',
+                },
+                colors: ['#4285F4'] // Google Blue
+            };
+
+            var chart = new google.charts.Bar(document.getElementById('bar_chart'));
+            chart.draw(data, google.charts.Bar.convertOptions(options));
+        }
+    </script>
+
 </head>
 
 <body>
   <div id="container">
-    <!-- Map chart -->
-    <div id="chart_div" style="width: 760px; height: 500px; margin:0 auto;"></div>
+  
+	<center><img src="imgs/logo.png"></br></center>
 
     <!-- Search -->
     <form method="GET" id="search-box" style="width: 99%;">
@@ -94,9 +139,8 @@ $logs = getLogs($search, $page);
     <div class="nes-table-responsive">
       <table class="nes-table is-bordered is-centered" style="width: 99%;">
         <tr>
-          <th>Date</th>
-          <th>IP</th>
-          <th>Hôte</th>
+          <th width="220px">Date</th>
+          <th width="440px">IP</th>
           <th>Chemin</th>
           <th>User-Agent</th>
         </tr>
@@ -115,10 +159,7 @@ $logs = getLogs($search, $page);
               <img
                 src="imgs/flags/<?php echo strtolower($log->country) ?>.png"
                 title="<?php echo strtoupper($log->country) ?>" />
-              <?php echo htmlspecialchars($log->ip) ?>
-            </td>
-            <td>
-              <?php echo htmlspecialchars($log->host) ?>
+              <span class="helpz" title="<?php echo htmlspecialchars($log->host) ?>"><?php echo htmlspecialchars($log->ip) ?></span>
             </td>
             <td>
               <?php echo htmlspecialchars($log->exploit_path) ?>
@@ -167,7 +208,40 @@ $logs = getLogs($search, $page);
         </button>
       <?php endif; ?>
     </div>
+	<br>
+<section class="nes-container with-title" style="width: 99%;"><h3 class="title"><?php countTotalLogs(); echo "<p style=\"font-size: 15px;\">Nombre total d'événements : <span class=\"nes-text is-success\">" . $total_logs . "</span></p><br>"; ?></h3>
+    <div class="chart-container">
+    <div id="chart_div" style="width: 760px; height: 500px; margin:0 auto;" class="chart"></div>
+	<div id="bar_chart" style="width: 900px; height: 500px; margin:0 auto;" class="chart"></div>
+    </div>
+</section>
   </div>
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.13/dayjs.min.js" integrity="sha512-FwNWaxyfy2XlEINoSnZh1JQ5TRRtGow0D6XcmAWmYCRgvqOUTnzCxPc9uF35u5ZEpirk1uhlPVA19tflhvnW1g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.13/plugin/relativeTime.min.js" integrity="sha512-MVzDPmm7QZ8PhEiqJXKz/zw2HJuv61waxb8XXuZMMs9b+an3LoqOqhOEt5Nq3LY1e4Ipbbd/e+AWgERdHlVgaA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
