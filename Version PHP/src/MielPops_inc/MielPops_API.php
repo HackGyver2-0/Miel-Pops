@@ -6,8 +6,8 @@ Si l'IP existe dans la base les infos sont retourné en JSON
 Si ça n'existe pas, ça renvoi "IP non trouvée"
 
 */
-require_once 'MielPops_inc/config.php';
-require_once 'MielPops_inc/functions.php';
+require_once 'config.php';
+require_once 'functions.php';
 
 header('Content-Type: application/json; charset=UTF-8');
 
