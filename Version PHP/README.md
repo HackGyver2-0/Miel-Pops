@@ -27,13 +27,19 @@ N'oublier pas d'édité le fichier ```inc/config.php``` pour faire la liaison a 
 ## 💡 TODO/PLANNED UPDATES
 
 - Stats: Faire une chart des Trapes les plus populaires.
-- Export: CSV pour télécharger les logs sous format Excel.
 - Export: Faire un RSS pour les 40 dernières Attaques.
 - API: Système d'API.
 
 
 ## 🎯 CHANGELOG
 
+
+## v0.6
+- Ajout d'un graphique à secteurs en 3D pour faire un top 10 des attaquants.
+- Ajout d'un Export CSV pour télécharger les logs sous format Excel.
+- Renommage des dossiers et des fichiers du projet avec un suffixe "MielPops_" pour ne pas les confondre dans le futur avec les trappes s’il y en a beaucoup.
+- Cleanup du code du journal d'attaque. 
+- Badges/cosmétique dans le footer.
 
 ## v0.5
 - Suppression de la colonne host pour mettre ça sous l'IP quand on le survol avec le curseur.
@@ -45,13 +51,13 @@ N'oublier pas d'édité le fichier ```inc/config.php``` pour faire la liaison a 
 ## v0.4
 - Refonte complète du code pour encapsuler tout en fonctions.
 - Ajout du framework CSS NES pour le design de la page de journal d'attaque.
-- Supression de l'emoji montre pour l'horodatage.
+- Supression de l'emoji ⌚ pour l'horodatage.
 - Ajout de la carte géographique des attaques.
 - Ajout d'icônes pour les user-agents + tranchage a 25 caractères des user-agents dans le tableau.
 - Premier pull du projet sur le GitHub du HG2.0
 
 ## v0.3
-- Ajout de la pagination, du module de recherche, mise en place d'un émoji 'montre' à survoler pour avoir l'horodatage de l'attaque.
+- Ajout de la pagination, du module de recherche, mise en place d'un émoji '⌚' à survoler au curseur pour avoir l'horodatage de l'attaque.
 
 ## v0.2
 - Ajout des drapeaux avec la librairie [MaxMind GeoIP Legacy PHP API](https://github.com/maxmind/geoip-api-php/tree/main)

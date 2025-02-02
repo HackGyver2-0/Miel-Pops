@@ -1,5 +1,4 @@
 <?php
-
 const LOGS_PER_PAGE = 20;
 
 function get_client_ip()
@@ -18,9 +17,9 @@ function get_client_ip()
 
 function get_country_code(string $ip)
 {
-    require_once 'inc/GeoIP/geoip.php';
+    require_once 'MielPops_inc/GeoIP/geoip.php';
 
-    $geoip = geoip_open("inc/GeoIP/GeoIP.dat", GEOIP_STANDARD);
+    $geoip = geoip_open("MielPops_inc/GeoIP/GeoIP.dat", GEOIP_STANDARD);
     $country = geoip_country_code_by_addr($geoip, $ip);
 
     if (empty($country) || ($country === 'a1')) {
@@ -156,13 +155,48 @@ function detectBrowserOS($user_agent)
     return [$browser, $os];
 }
 
+function exportLogsCSV() {
+    global $pdo; // Connexion PDO
+
+    // Définir les en-têtes HTTP pour forcer le téléchargement
+    header('Content-Type: text/csv; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="logs_export.csv"');
+
+    // Ouvrir la sortie en mode écriture CSV
+    $output = fopen('php://output', 'w');
+
+    // Écrire les en-têtes de colonnes
+    $headers = ['Date', 'IP', 'Pays', 'Hote', 'Chemin', 'User-Agent'];
+    $headers = array_map(fn($h) => "\"$h\"", $headers); // Ajoute des guillemets
+    fputcsv($output, $headers, ";");
+
+    // Récupérer tous les logs de la base de données
+	$sql = "SELECT created_at, ip, country, host, exploit_path, user_agent FROM logs ORDER BY created_at DESC";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+    // Vérifier si on a des résultats
+    while ($log = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        // Ajout automatique de guillemets autour des valeurs
+        foreach ($log as &$value) {
+            if (strpos($value, ";") !== false) {
+                $value = '"' . $value . '"';
+            }
+        }
+        fputcsv($output, $log, ";");
+    }
+
+    // Fermer le fichier
+    fclose($output);
+    exit();
+}
+
 function countTotalLogs()
 {
-    global $pdo, $total_logs;
+    global $pdo;
 	$sql = "SELECT COUNT(*) AS TotalCount FROM logs";
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
-    $total_logs = $stmt->fetchColumn();
+    return $total_logs = $stmt->fetchColumn();
 }
 
 function getMapData()
@@ -200,7 +234,7 @@ function getLogsByMonth() {
     $months = [
         1 => "Janvier", 2 => "Février", 3 => "Mars", 4 => "Avril",
         5 => "Mai", 6 => "Juin", 7 => "Juillet", 8 => "Août",
-        9 => "Septembre", 10 => "OctobreOctobre", 11 => "Novembre", 12 => "Décembre"
+        9 => "Septembre", 10 => "Octobre", 11 => "Novembre", 12 => "Décembre"
     ];
 
     foreach ($results as $row) {
@@ -209,4 +243,26 @@ function getLogsByMonth() {
     }
 
     return json_encode($data);
+}
+
+function getTopIPs() {
+    global $pdo;
+	
+    $sql = "SELECT ip, country, COUNT(*) AS count 
+        FROM logs 
+        GROUP BY ip, country 
+        ORDER BY count DESC 
+        LIMIT 10";
+			  
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+    $resultsTopIP = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $chartDataTopIP = [["IP - Pays", "Nombre d'événements"]];
+    foreach ($resultsTopIP as $row) {
+		$label = $row['ip'] . " - " . strtoupper($row['country']);
+        $chartDataTopIP[]  = [$label, (int)$row['count']];
+    }
+
+    return json_encode($chartDataTopIP);
 }
