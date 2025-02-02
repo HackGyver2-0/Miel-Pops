@@ -56,6 +56,14 @@ function insert_log()
 
     try {
         $stmt->execute($data);
+		
+        // Si Telegram est activé dans config.php, on envoie la notif
+        if (TELEGRAM_NOTIFICATIONS) {
+            sendTelegramNotification($ip, $country, $host, $path);
+        }
+
+        return true;
+		
     } catch (PDOException $e) {
         return false;
     }
@@ -119,6 +127,58 @@ function getLogs(string $search, int $page = 1)
         'totalItems' => $total_logs,
         'pages' => $total_pages,
     ];
+}
+
+function sendTelegramNotification($ip, $country, $host, $path)
+{
+    if (!TELEGRAM_NOTIFICATIONS) {
+        return false; // Si désactivé dans `config.php`, on ne fait rien
+    }
+
+    $token = TELEGRAM_BOT_TOKEN;
+    $chat_id = TELEGRAM_CHAT_ID;
+
+    $message = "🚨 <b>Nouvelle attaque !</b> 🚨\n";
+    $message .= "📅 Date : " . date('Y-m-d H:i:s') . "\n";
+    $message .= "🌍 Pays : " . strtoupper($country) . "\n";
+    $message .= "🖥️ IP : " . $ip . "\n";
+    $message .= "🏠 Host : " . $host . "\n";
+    $message .= "🔗 Chemin : " . htmlspecialchars($path) . "\n";
+
+    $url = "https://api.telegram.org/bot$token/sendMessage";
+    
+    $data = [
+        'chat_id' => $chat_id,
+        'text' => $message,
+        'parse_mode' => 'HTML'
+    ];
+
+    // Envoi via cURL
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $url);
+    curl_setopt($ch, CURLOPT_POST, 1);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+	// curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // Désactive la vérification SSL (pour les test localhost)
+    // curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false); // Désactive la vérification SSL (pour les test localhost)
+
+    $result = curl_exec($ch);
+    // $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    // $curl_error = curl_error($ch);
+    curl_close($ch);
+    /**
+      if ($result === false) {
+          echo "Erreur cURL: " . $curl_error;
+      } elseif ($http_code != 200) {
+          echo "Erreur HTTP: " . $http_code;
+          echo "Réponse: " . $result;
+      } else {
+          echo "Message Telegram envoyé !";
+      }
+    */
+
+    // return $result;
+    return $result ? true : false;
 }
 
 function detectBrowserOS($user_agent)
