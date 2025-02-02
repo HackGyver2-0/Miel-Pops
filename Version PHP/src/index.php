@@ -178,6 +178,7 @@ $logs = getLogs($search, $page);
 	<a href="MielPops_export_logs_SQL.php"><button type="button" class="nes-btn is-primary">Export SQL</button></a>
 	<a href="MielPops_export_logs_JSON.php"><button type="button" class="nes-btn is-primary">Export .JSON</button></a>
 	<a href="MielPops_RSS.php"><button type="button" class="nes-btn is-primary">Flux RSS</button></a>
+    <button type="button" class="nes-btn is-warning" onclick="document.getElementById('dialog-rounded').showModal();">API INFO</button>
 	</br>
 	</center>
 
@@ -279,7 +280,17 @@ $logs = getLogs($search, $page);
 </center>
   </div>
 
-
+  <dialog class="nes-dialog is-rounded" id="dialog-rounded">
+    <form method="dialog">
+      <p class="title">Utilisation de l'API</p>
+      <p>- MielPops_API.php?ip=127.0.0.1<br>
+	  Retourne en JSON les informations sur l'adresse IP.</p>
+      <menu class="dialog-menu">
+        <button class="nes-btn is-error">Okay</button>
+      </menu>
+    </form>
+  </dialog>
+  
     <!-- Date -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.13/dayjs.min.js" integrity="sha512-FwNWaxyfy2XlEINoSnZh1JQ5TRRtGow0D6XcmAWmYCRgvqOUTnzCxPc9uF35u5ZEpirk1uhlPVA19tflhvnW1g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.13/plugin/relativeTime.min.js" integrity="sha512-MVzDPmm7QZ8PhEiqJXKz/zw2HJuv61waxb8XXuZMMs9b+an3LoqOqhOEt5Nq3LY1e4Ipbbd/e+AWgERdHlVgaA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>

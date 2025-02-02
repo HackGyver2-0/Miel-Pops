@@ -374,6 +374,23 @@ function getLogsByMonth() {
     return json_encode($data);
 }
 
+function getLogByIP($ip) {
+    global $pdo;
+
+    $sql = "SELECT created_at, ip, country, host, exploit_path, user_agent FROM logs WHERE ip = :ip LIMIT 1";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':ip', $ip, PDO::PARAM_STR);
+    $stmt->execute();
+
+    $log = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($log) {
+        return json_encode(["status" => "success", "data" => $log], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    } else {
+        return json_encode(["status" => "error", "message" => "IP non trouvée"], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    }
+}
+
 function getTopIPs() {
     global $pdo;
 	
