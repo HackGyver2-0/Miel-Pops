@@ -33,7 +33,7 @@ N'oublier pas d'édité le fichier ```inc/config.php``` pour faire la liaison a 
 
 
 ## v0.8
-- API: Système d'API pour interroger la base et voir si une IP est connue dans MielPops. 
+- Système d'API pour interroger la base et voir si une IP est connue dans MielPops. 
 
 ## v0.7
 - Ajout d'un graphique en anneau pour faire un top 10 des chemins les plus exploités.
