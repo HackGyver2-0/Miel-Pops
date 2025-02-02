@@ -26,13 +26,18 @@ N'oublier pas d'édité le fichier ```inc/config.php``` pour faire la liaison a 
 
 ## 💡 TODO/PLANNED UPDATES
 
-- Stats: Faire une chart des Trapes les plus populaires.
-- Export: Faire un RSS pour les 40 dernières Attaques.
 - API: Système d'API.
 
 
 ## 🎯 CHANGELOG
 
+
+## v0.7
+- Ajout d'un graphique en anneau pour faire un top 10 des chemins les plus exploités.
+- Ajout du flux RSS pour les 40 dernières Attaques.
+- Ajout d'un Export JSON
+- Ajout d'un Export XML
+- Ajout d'un Export SQL
 
 ## v0.6
 - Ajout d'un graphique à secteurs en 3D pour faire un top 10 des attaquants.

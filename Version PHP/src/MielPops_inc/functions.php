@@ -156,25 +156,22 @@ function detectBrowserOS($user_agent)
 }
 
 function exportLogsCSV() {
-    global $pdo; // Connexion PDO
+    global $pdo;
 
-    // Définir les en-têtes HTTP pour forcer le téléchargement
     header('Content-Type: text/csv; charset=UTF-8');
     header('Content-Disposition: attachment; filename="logs_export.csv"');
 
-    // Ouvrir la sortie en mode écriture CSV
     $output = fopen('php://output', 'w');
 
-    // Écrire les en-têtes de colonnes
     $headers = ['Date', 'IP', 'Pays', 'Hote', 'Chemin', 'User-Agent'];
     $headers = array_map(fn($h) => "\"$h\"", $headers); // Ajoute des guillemets
     fputcsv($output, $headers, ";");
 
-    // Récupérer tous les logs de la base de données
+
 	$sql = "SELECT created_at, ip, country, host, exploit_path, user_agent FROM logs ORDER BY created_at DESC";
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
-    // Vérifier si on a des résultats
+
     while ($log = $stmt->fetch(PDO::FETCH_ASSOC)) {
         // Ajout automatique de guillemets autour des valeurs
         foreach ($log as &$value) {
@@ -190,6 +187,139 @@ function exportLogsCSV() {
     exit();
 }
 
+function exportLogsJSON() {
+    global $pdo;
+
+    header('Content-Type: application/json; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="logs_export.json"');
+
+    $sql = "SELECT created_at, ip, country, host, exploit_path, user_agent FROM logs ORDER BY created_at DESC";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+    $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    // Convertir en JSON et afficher
+    echo json_encode($logs, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
+function exportLogsXML() {
+    global $pdo;
+
+    header('Content-Type: application/xml; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="logs_export.xml"');
+
+    $xml = new SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><logs></logs>');
+
+    $sql = "SELECT created_at, ip, country, host, exploit_path, user_agent FROM logs ORDER BY created_at DESC";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+
+    while ($log = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $logEntry = $xml->addChild('log');
+        $logEntry->addChild('date', $log['created_at']);
+        $logEntry->addChild('ip', $log['ip']);
+        $logEntry->addChild('country', $log['country']);
+        $logEntry->addChild('host', $log['host']);
+        $logEntry->addChild('exploit_path', htmlspecialchars($log['exploit_path'], ENT_QUOTES, 'UTF-8'));
+        $logEntry->addChild('user_agent', htmlspecialchars($log['user_agent'], ENT_QUOTES, 'UTF-8'));
+    }
+
+    // Afficher le XML
+    echo $xml->asXML();
+    exit;
+}
+
+function exportLogsSQL() {
+    global $pdo;
+	
+    header('Content-Type: application/sql');
+    header('Content-Disposition: attachment; filename="logs_export.sql"');
+
+    $sqlDump = "-- Export SQL de la table logs\n";
+    $sqlDump .= "-- Généré le : " . date('Y-m-d H:i:s') . "\n\n";
+    $sqlDump .= "CREATE TABLE IF NOT EXISTS `logs` (\n";
+    $sqlDump .= "    `id` INT AUTO_INCREMENT PRIMARY KEY,\n";
+    $sqlDump .= "    `created_at` DATETIME NOT NULL,\n";
+    $sqlDump .= "    `ip` VARCHAR(45) NOT NULL,\n";
+    $sqlDump .= "    `country` VARCHAR(8) NOT NULL,\n";
+    $sqlDump .= "    `host` VARCHAR(255) NOT NULL,\n";
+    $sqlDump .= "    `exploit_path` TEXT NOT NULL,\n";
+    $sqlDump .= "    `user_agent` TEXT NOT NULL\n";
+    $sqlDump .= ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;\n\n";
+
+    $sql = "SELECT * FROM logs ORDER BY created_at DESC";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+
+    while ($log = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        /**
+		On echape les valeurs et on n'inclu pas "id" dans le dump
+		vu qu'il est déjà en auto increment, comme ça si quelqu'un
+		veut ajouter a sont instance le dump la, ça ne cassera pas la base existante.
+		*/
+        $created_at = $pdo->quote($log['created_at']);
+        $ip = $pdo->quote($log['ip']);
+        $country = $pdo->quote($log['country']);
+        $host = $pdo->quote($log['host']);
+        $exploit_path = $pdo->quote($log['exploit_path']);
+        $user_agent = $pdo->quote($log['user_agent']);
+
+        $sqlDump .= "INSERT INTO `logs` (`created_at`, `ip`, `country`, `host`, `exploit_path`, `user_agent`) ";
+        $sqlDump .= "VALUES ($created_at, $ip, $country, $host, $exploit_path, $user_agent);\n";
+    }
+
+    echo $sqlDump;
+    exit;
+}
+
+function generateRSS() {
+    global $pdo;
+
+    header('Content-Type: application/rss+xml; charset=UTF-8');
+	
+    // Détection de l'URL actuelle
+    $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https" : "http";
+    $host = $_SERVER['HTTP_HOST'];
+    $uri = $_SERVER['REQUEST_URI'];
+    $selfURL = "$protocol://$host$uri";
+
+    echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
+    echo "<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\">\n";
+    echo "<channel>\n";
+    echo "<atom:link href=\"". $selfURL . "\" rel=\"self\" type=\"application/rss+xml\" />\n";
+    echo "<title>MielPops - Nouveaux Logs</title>\n";
+    echo "<link>". $selfURL . "</link>\n";
+    echo "<image>\n";
+    echo "<url>". substr($selfURL, 0, -7) . "imgs/rss.png</url>\n"; //shenanigan ici! on substract pour enlevé "_rss.php" de selfURL et on ajoute imgs/rss.png pour formé le bon link.
+    echo "<title>MielPops - Nouveaux Logs</title>\n";
+    echo "<link>". $selfURL . "</link>\n";
+    echo "</image>	\n";
+    echo "<description>Les 40 derniers logs enregistrés</description>\n";
+    echo "<language>fr</language>\n";
+
+    $sql = "SELECT id, created_at, ip, country, host, exploit_path, user_agent FROM logs ORDER BY created_at DESC LIMIT 40";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+
+    while ($log = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $title = "MielPops Log ID " . $log['id'];
+        $description = "Date: " . $log['created_at'] . " | IP: " . $log['ip'] . " | Pays: " . strtoupper($log['country']) . " | Hôte: " . $log['host'] . " | Exploit: " . $log['exploit_path'] . " | User-Agent: " . $log['user_agent'];
+        // Formatage de la date en RSS (RFC 822)
+        $pubDate = date(DATE_RSS, strtotime($log['created_at']));
+
+        echo "<item>\n";
+        echo "<title>" . htmlspecialchars($title) . "</title>\n";
+        echo "<description>" . htmlspecialchars($description) . "</description>\n";
+        echo "<pubDate>" . $pubDate . "</pubDate>\n";
+		echo "<guid isPermaLink=\"false\">HGMPID00" . $log['id'] . "</guid>\n";
+        echo "</item>\n";
+    }
+    echo "</channel>\n";
+    echo "</rss>\n";
+}
+
+// Les fonctions suivantes sont pour les statistiques du honeypot
 function countTotalLogs()
 {
     global $pdo;
@@ -228,7 +358,6 @@ function getLogsByMonth() {
     $stmt->execute();
     $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    // Préparation des données pour Google Charts
     $data = [["Mois", "Nombre d'événements"]];
 
     $months = [
@@ -265,4 +394,26 @@ function getTopIPs() {
     }
 
     return json_encode($chartDataTopIP);
+}
+
+function getTopExploitPaths() {
+    global $pdo;
+
+    $sql = "SELECT exploit_path, COUNT(*) AS count
+            FROM logs
+            GROUP BY exploit_path
+            ORDER BY count DESC
+            LIMIT 10";
+    
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+    $topPaths = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $chartData = [["Chemin d'exploit", "Occurrences"]];
+    foreach ($topPaths as $path) {
+        $safePath = htmlspecialchars($path["exploit_path"], ENT_QUOTES, 'UTF-8');
+        $chartData[] = [$safePath, (int) $path["count"]];
+    }
+
+    return json_encode($chartData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }

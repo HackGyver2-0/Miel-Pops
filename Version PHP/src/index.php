@@ -7,6 +7,7 @@ $total_logs = countTotalLogs();
 $mapData = getMapData();
 $Yearzdata = getLogsByMonth();
 $chartDataIPs = getTopIPs();
+$exploitData = getTopExploitPaths();
 
 // La pagination et la recherche 
 $page = max(intval($_GET['page'] ?? 1), 1);
@@ -68,10 +69,17 @@ $logs = getLogs($search, $page);
         justify-content: space-between;
         width: 100%;
       }
-      .chart {
-        width: 48%;
-        height: 400px;
-      }
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes de largeur égale */
+    gap: 20px;
+    justify-content: center;
+}
+
+.chart {
+    width: 100%; /* Chaque graphique prend toute sa colonne */
+    height: 500px;
+}
 
   </style>
     <!-- Javascript pour les graphiques Google -->
@@ -142,13 +150,34 @@ $logs = getLogs($search, $page);
             chart.draw(data, options);
         }
     </script>
-</head>
+    <script type="text/javascript">
+        google.charts.load("current", {packages:["corechart"]});
+        google.charts.setOnLoadCallback(drawChart);
 
+        function drawChart() {
+            var data = google.visualization.arrayToDataTable(<?php echo $exploitData; ?>);
+
+            var options = {
+                title: "Top 10 des chemins les plus exploités",
+                pieHole: 0.4, // Rend le graphique en anneau (donut)
+            };
+
+            var chart = new google.visualization.PieChart(document.getElementById("exploit_chart"));
+            chart.draw(data, options);
+        }
+    </script>
+	
+</head>
 <body>
   <div id="container">
   
 	<center><img src="MielPops_imgs/logo.png"></br></br>
+	<a href="<?php echo ($_SERVER['PHP_SELF']); ?>"><button type="button" class="nes-btn is-primary">Accueil MielPops</button></a>
 	<a href="MielPops_export_logs_CSV.php"><button type="button" class="nes-btn is-primary">Export CSV</button></a>
+	<a href="MielPops_export_logs_XML.php"><button type="button" class="nes-btn is-primary">Export XML</button></a>
+	<a href="MielPops_export_logs_SQL.php"><button type="button" class="nes-btn is-primary">Export SQL</button></a>
+	<a href="MielPops_export_logs_JSON.php"><button type="button" class="nes-btn is-primary">Export .JSON</button></a>
+	<a href="MielPops_RSS.php"><button type="button" class="nes-btn is-primary">Flux RSS</button></a>
 	</br>
 	</center>
 
@@ -206,12 +235,12 @@ $logs = getLogs($search, $page);
         <a
           class="nes-btn"
           href="?search=<?php echo urlencode($search) ?>&page=<?php echo $logs->page - 1 ?>">
-          Précédent
+          ⬅️ Précédent
         </a>
       <?php else: ?>
         <button
           class="nes-btn is-disabled">
-          Précédent
+          ⬅️ Précédent
         </button>
       <?php endif; ?>
 
@@ -221,12 +250,12 @@ $logs = getLogs($search, $page);
         <a
           class="nes-btn"
           href="?search=<?php echo urlencode($search) ?>&page=<?php echo $logs->page + 1 ?>">
-          Suivant
+          Suivant ➡️
         </a>
       <?php else: ?>
         <button
           class="nes-btn is-disabled">
-          Suivant
+          Suivant ➡️
         </button>
       <?php endif; ?>
     </div>
@@ -237,13 +266,20 @@ $logs = getLogs($search, $page);
     <div id="chart_div" style="width: 760px; height: 500px; margin:0 auto;" class="chart"></div>
 	<div id="bar_chart" style="width: 900px; height: 500px; margin:0 auto;" class="chart"></div>
     </div><br>
-    <div class="chart-container">
-    <center>
-	<div id="pie_chart" style="width: 900px; height: 500px; margin:0 auto;" class="chart"></div>
-    </center>
-    </div>
+<div class="charts-container">
+    <div id="pie_chart" class="chart"></div>
+    <div id="exploit_chart" class="chart"></div>
+</div>
 </section>
+
+<center>
+<a href="https://github.com/HackGyver2-0" class="nes-badge"><span class="is-warning">Github</span></a>
+<a href="https://hackgyver.fr" class="nes-badge"><span class="is-dark">WebSite</span></a>
+<a href="https://www.facebook.com/HackGyver/" class="nes-badge"><span class="is-success">Facebook</span></a>
+</center>
   </div>
+
+
     <!-- Date -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.13/dayjs.min.js" integrity="sha512-FwNWaxyfy2XlEINoSnZh1JQ5TRRtGow0D6XcmAWmYCRgvqOUTnzCxPc9uF35u5ZEpirk1uhlPVA19tflhvnW1g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.13/plugin/relativeTime.min.js" integrity="sha512-MVzDPmm7QZ8PhEiqJXKz/zw2HJuv61waxb8XXuZMMs9b+an3LoqOqhOEt5Nq3LY1e4Ipbbd/e+AWgERdHlVgaA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
