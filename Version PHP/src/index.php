@@ -173,10 +173,10 @@ $logs = getLogs($search, $page);
   
 	<center><img src="MielPops_imgs/logo.png"></br></br>
 	<a href="<?php echo ($_SERVER['PHP_SELF']); ?>"><button type="button" class="nes-btn is-primary">Accueil MielPops</button></a>
-	<a href="MielPops_export_logs_CSV.php"><button type="button" class="nes-btn is-primary">Export CSV</button></a>
-	<a href="MielPops_export_logs_XML.php"><button type="button" class="nes-btn is-primary">Export XML</button></a>
-	<a href="MielPops_export_logs_SQL.php"><button type="button" class="nes-btn is-primary">Export SQL</button></a>
-	<a href="MielPops_export_logs_JSON.php"><button type="button" class="nes-btn is-primary">Export .JSON</button></a>
+	<a href="MielPops_inc/MielPops_export_logs_CSV.php"><button type="button" class="nes-btn is-primary">Export CSV</button></a>
+	<a href="MielPops_inc/MielPops_export_logs_XML.php"><button type="button" class="nes-btn is-primary">Export XML</button></a>
+	<a href="MielPops_inc/MielPops_export_logs_SQL.php"><button type="button" class="nes-btn is-primary">Export SQL</button></a>
+	<a href="MielPops_inc/MielPops_export_logs_JSON.php"><button type="button" class="nes-btn is-primary">Export .JSON</button></a>
 	<a href="MielPops_RSS.php"><button type="button" class="nes-btn is-primary">Flux RSS</button></a>
     <button type="button" class="nes-btn is-warning" onclick="document.getElementById('dialog-rounded').showModal();">API INFO</button>
 	</br>
@@ -283,7 +283,7 @@ $logs = getLogs($search, $page);
   <dialog class="nes-dialog is-rounded" id="dialog-rounded">
     <form method="dialog">
       <p class="title">Utilisation de l'API</p>
-      <p>- MielPops_API.php?ip=127.0.0.1<br>
+      <p>- MielPops_inc/MielPops_API.php?ip=127.0.0.1<br>
 	  Retourne en JSON les informations sur l'adresse IP.</p>
       <menu class="dialog-menu">
         <button class="nes-btn is-error">Okay</button>
