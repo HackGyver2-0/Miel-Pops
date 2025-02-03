@@ -1,12 +1,48 @@
 <?php
 
-// récupérer le nom du serveur
-$server_name = $_SERVER['SERVER_NAME'];
-$server_port = $_SERVER['SERVER_PORT'];
-// adresse IP
-$ip = $_SERVER['SERVER_ADDR'];
+function getIp()
+{
+    if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
+        $ip = $_SERVER['HTTP_CLIENT_IP'];
+    } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+        $ip = $_SERVER['HTTP_X_FORWARDED_FOR'];
+    } else {
+       //$ip = $_SERVER['REMOTE_ADDR'];
+       $ip = '127.0.0.1';
+    }
 
-echo 'Exemple : '. $_SERVER['SERVER_NAME'] . ":" . $_SERVER['SERVER_PORT']. $_SERVER['REMOTE_ADDR'] . '';
+    if ($ip && $_SERVER['REQUEST_URI']) {
+		$payload = getPaylod($_SERVER['REQUEST_URI'], $ip); 
+	}
+    
 
+    return $ip;
+}
+
+function getPaylod($exploit_path, $ip){
+    $exploit_path = htmlentities($exploit_path,ENT_QUOTES);
+    $ip = htmlentities($ip,ENT_QUOTES);
+    date_default_timezone_set('Europe/Paris');
+    $cdate = date('Y-m-d H:i:s');
+
+    // Récépérer le l'os et le navigateur
+    $user_agent = htmlentities($_SERVER['HTTP_USER_AGENT']);
+    
+    $host = gethostbyaddr($ip);
+            $file_handle = fopen('honeylogs.html', 'a');
+            if($file_handle){
+                $output = "$cdate <br> $ip <br> $host <br> $exploit_path <br> $user_agent <br>";
+                fwrite($file_handle, $output);
+                fclose($file_handle);
+                echo $output;
+            }
+        
+
+    
+}
+
+getIp();
 
 ?>
+
+// Reproduire la page wp-admin wordpress

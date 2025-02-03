@@ -21,6 +21,8 @@ function getIp()
     return $ip;
 }
 
+$random_number = rand(1,3); 
+
 function getPaylod($exploit_path, $ip){
     $exploit_path = htmlentities($exploit_path,ENT_QUOTES);
     $ip = htmlentities($ip,ENT_QUOTES);
@@ -46,3 +48,17 @@ function getPaylod($exploit_path, $ip){
 getIp();
 
 ?>
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title><?php echo $exploit_path; ?></title>
+</head>
+<body>
+<article> 
+<?php echo $exploit_path; ?></article>
+<figure><a href="<?php echo $exploit_path; ?>" title="<?php echo $exploit_path; ?>" alt="<?php echo $exploit_path; ?>"><img src="<?php echo $_SERVER["SERVER_NAME"]; ?>/images/<?php echo $random_number; ?>.jpg" /></a></figure>
+<footer><a href="<?php echo $exploit_path; ?>" title="<?php echo $exploit_path; ?>"><?php echo $exploit_path; ?></a></footer>
+</body>
+</html>
