@@ -10,12 +10,46 @@ La page de lecture des journaux d'attaque est ```index.php``` elle peut-être re
 La page par défaut pour trapé les attaquants est ```trappe.php```
 
 
-Pour créer de nouvelles pages de trappe, il y a juste à utiliser **insert_log()** dans le nouveau fichier de trappe.
-Les mises à jour pour les éléments a attrapé se font dans le fichier ```inc/functions.php``` de manière à ne pas devoir réécrire toutes les trappes à chaque fois que l'on veut faire une mise à jour.
+## 🎭 Pages de Trappe
+
+MielPops propose plusieurs pages d'imitation pour attirer les attaquants :
+
+### 🔹 Pages ciblant les CMS
+Ces pages simulent des points d'entrée vulnérables couramment ciblés dans les CMS :
+
+- [`wp-login.php`](src/wp-login.php) – Imitation de la page de connexion WordPress.
+- [`xmlrpc.php`](src/xmlrpc.php) – Endpoint XML-RPC fréquemment exploité (WordPress).
+- [`administrator.php`](administrator.php) – Page d’administration Drupal.
+
+### 🔹 Backdoors courantes
+Ces fichiers imitent des webshells souvent utilisés par les attaquants :
+
+- [`c99.php`](src/c99.php)
+- [`r57.php`](src/r57.php)
+- [`wso.php`](src/wso.php)
+- [`p0wny.php`](src/p0wny.php)
+- [`wsomini.php`](src/wsomini.php)
+- [`alfa.php`](src/alfa.php)
+- [`Ani-Shell.php`](src/Ani-Shell.php)
+
+### 🔹 Web mailers
+Simulations de scripts utilisés pour envoyer des emails malveillants :
+
+- [`mailer.php`](src/mailer.php)
+- [`leaf.php`](src/leaf.php)
+
+Pour ajouter de nouvelles pages de trappe, il suffit d'utiliser la fonction **insert_log()** dans le fichier concerné.
 
 
-Au niveau des technos externes pour la lecture des journaux de trappe, y'a du JS de google pour la [carte géographique](https://developers.google.com/chart/interactive/docs/gallery/geochart?hl=fr), j'utilise le framework CSS [NES](https://github.com/nostalgic-css/NES.css) pour le design, ainsi que [day.js](https://day.js.org/en/) pour l'horodatage des attaques.
-Il y a aussi une librairie Maxmind pour faire le lien géographique avec les IPs des attaquants, cette librairie est par contre interne dans le projet.
+## 📊 Technologies utilisées
+
+Au niveau des technologies externes pour la lecture des journaux de trappe :
+
+- [Google Charts (GeoChart)](https://developers.google.com/chart/interactive/docs/gallery/geochart?hl=fr) pour la carte géographique.
+- [NES.css](https://github.com/nostalgic-css/NES.css) pour le design.
+- [Day.js](https://day.js.org/en/) pour l'horodatage des attaques.
+- Librairie **MaxMind** pour la géolocalisation des IPs (interne au projet).
+
 
 ## 🚀 BUILDING
 
