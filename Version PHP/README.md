@@ -3,11 +3,11 @@
 ## 📌 WHAT’S NEW?
 
 Donc voici ma version du honeypot en PHP.  
-Toutes les fonctions pour faire le trapping de vulnérabilités (ainsi que les fonctions pour la lecture des logs) ont été mises dans le fichier ```inc/functions.php```
+Toutes les fonctions pour faire le trapping de vulnérabilités (ainsi que les fonctions pour la lecture des logs) ont été mises dans le fichier [`MielPops_inc/functions.php`](src/MielPops_inc/functions.php)
 
 
 La page de lecture des journaux d'attaque est ```index.php``` elle peut-être renommée en un autre nom au besoin.
-La page par défaut pour trapé les attaquants est ```trappe.php```
+La page par défaut pour trapé les attaquants est [`trappe.php`](src/trappe.php)
 
 
 ## 🎭 Pages de Trappe
