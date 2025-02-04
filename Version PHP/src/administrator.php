@@ -26,7 +26,7 @@ MielPops!
  <hr>
  <div id=system-message-container>
  </div>
- <form action=<?php echo ($_SERVER['PHP_SELF']); ?> method=post id=form-login class=form-inline>
+ <form action=<?php echo ($_SERVER['PHP_SELF']); ?> method=get id=form-login class=form-inline>
  <fieldset class=loginform>
  <div class=control-group>
  <div class=controls>

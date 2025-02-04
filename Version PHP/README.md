@@ -31,6 +31,13 @@ Ces fichiers imitent des webshells souvent utilisés par les attaquants :
 - [`wsomini.php`](src/wsomini.php)
 - [`alfa.php`](src/alfa.php)
 - [`Ani-Shell.php`](src/Ani-Shell.php)
+- [`indosec.php`](src/indosec.php)
+- [`indoxploit.php`](src/indoxploit.php)
+- [`MARIJUANA.php`](src/MARIJUANA.php)
+- [`shell.php`](src/shell.php)
+- [`sym403.php`](src/sym403.php)
+- [`wso112233.php`](src/wso112233.php)
+
 
 ### 🔹 Web mailers
 Simulations de scripts utilisés pour envoyer des emails malveillants :
@@ -43,19 +50,19 @@ Pour ajouter de nouvelles pages de trappe, il suffit d'utiliser la fonction **in
 
 ## 📊 Technologies utilisées
 
-Au niveau des technologies externes pour la lecture des journaux de trappe :
+Au niveau des technologies externes/tierces pour la lecture des journaux de trappe :
 
-- [Google Charts (GeoChart)](https://developers.google.com/chart/interactive/docs/gallery/geochart?hl=fr) pour la carte géographique.
+- [Google Charts](https://developers.google.com/chart/interactive/docs/gallery/geochart?hl=fr) pour lees graphiques de statistique.
 - [NES.css](https://github.com/nostalgic-css/NES.css) pour le design.
 - [Day.js](https://day.js.org/en/) pour l'horodatage des attaques.
-- Librairie **MaxMind** pour la géolocalisation des IPs (interne au projet).
+- [MaxMind GeoIP](https://github.com/maxmind/geoip-api-php/tree/main) pour la géolocalisation des IPs (Ce module et en interne dans le projet).
 
 
 ## 🚀 BUILDING
 
 Alors y'a un docker pour ceux qui ne veulent pas installer un wamp.
 Sinon pour ceux qui veulent installé ça en local et bien il vous faudra le classique Apache, PHP, MySQL.
-N'oublier pas d'édité le fichier ```inc/config.php``` pour faire la liaison a votre base de donnés, et d'importé le fichier database.sql pour créé la table de journalisation.
+N'oublier pas d'édité le fichier ```inc/config.php``` pour faire la liaison a votre base de donnés, et d'importé le fichier **database.sql** pour créé la table de journalisation.
 
 
 ## 💡 TODO/PLANNED UPDATES
