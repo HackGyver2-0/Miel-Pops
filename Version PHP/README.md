@@ -37,7 +37,7 @@ Ces fichiers imitent des webshells souvent utilisés par les attaquants :
 - [`shell.php`](src/shell.php)
 - [`sym403.php`](src/sym403.php)
 - [`wso112233.php`](src/wso112233.php)
-
+- [`xleet.php`](src/xleet.php)
 
 ### 🔹 Web mailers
 Simulations de scripts utilisés pour envoyer des emails malveillants :
