@@ -44,6 +44,7 @@ Simulations de scripts utilisés pour envoyer des emails malveillants :
 
 - [`mailer.php`](src/mailer.php)
 - [`leaf.php`](src/leaf.php)
+- [`alexus.php`](src/alexus.php)
 
 Pour ajouter de nouvelles pages de trappe, il suffit d'utiliser la fonction **insert_log()** dans le fichier concerné.
 
