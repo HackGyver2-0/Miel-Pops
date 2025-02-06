@@ -45,4 +45,4 @@ getIp();
 
 ?>
 
-// Reproduire la page wp-admin wordpress
+// Reproduire la page wp-login wordpress
