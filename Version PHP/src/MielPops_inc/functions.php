@@ -17,9 +17,10 @@ function get_client_ip()
 
 function get_country_code(string $ip)
 {
-    require_once 'MielPops_inc/GeoIP/geoip.php';
+    require_once(__DIR__ . '/GeoIP/geoip.php');
 
-    $geoip = geoip_open("MielPops_inc/GeoIP/GeoIP.dat", GEOIP_STANDARD);
+    $geoip = geoip_open(__DIR__ . "/GeoIP/GeoIP.dat", GEOIP_STANDARD);
+
     $country = geoip_country_code_by_addr($geoip, $ip);
 
     if (empty($country) || ($country === 'a1')) {

@@ -12,7 +12,7 @@ MielPops!
 <div class=cadre style="height:10px;margin:0px auto"></div>
 <div style="width:80%;margin:0 auto">
 <p align=center><font size=5 face="Bauhaus 93">Mailer Inbox Sender</font></p>
-<form name=form1 method=post action enctype=multipart/form-data>
+<form name="form1" method="get" action="<?php echo ($_SERVER['PHP_SELF']); ?>" enctype="multipart/form-data">
  <br>
  <table width=100% border=0 height=407 style=background:#fff cellpadding=0 cellspacing=0>
  <tbody><tr>
@@ -57,7 +57,7 @@ MielPops!
  <p align=right>
  <font face="Verdana, Arial, Helvetica, sans-serif" size=-3>SSL Server:</font></p></td>
  <td width=18% height=22 style=padding:10px>
- <input type=checkbox style="background:#EFFBF8;border:1px solid #01A9DB;color:#333" name=sslclick value=ON <? if($sslclick){ print } ?> &gt;<font size=-3 face="Verdana, Arial, Helvetica, sans-serif">(yes)</font></td>
+<input type="checkbox" style="background:#EFFBF8; border:1px solid #01A9DB; color:#333;" name="sslclick" value="1"><span style="font-size: smaller; font-family: Verdana, Arial, Helvetica, sans-serif;">(yes)</span>
  <td width=31% height=22 style=padding:10px>
  <p align=right>
  <font face="Verdana, Arial, Helvetica, sans-serif" size=-3>Reconnect 
@@ -122,10 +122,10 @@ MielPops!
  Email Priority:</font></p></td>
  <td width=41% height=22 style=padding:10px><font size=-3 face="Verdana, Arial, Helvetica, sans-serif">
  &nbsp;</font><select style="background:#EFFBF8;border:1px solid #01A9DB;color:#333" name=epriority id=listMethod>
-        <option value <? if(strlen($epriority)< 1){print ? selected> &gt;- Please Choose -</option>
-        <option value=1 <? if($epriority="=" ?> &gt;High</option>
-        <option value=3 <? if($epriority="=" ?> &gt;Normal</option>
-		<option value=5 <? if($epriority="=" ?> &gt;Low</option>
+       <option value="0">- Please Choose -</option>
+<option value="1 High">High</option>
+<option value="3 Normal">Normal</option>
+<option value="5 Low">Low</option>
 		</select></td>
  </tr>
  <tr>
@@ -141,8 +141,8 @@ MielPops!
  &nbsp;</td>
  <td colspan=3 height=22 style=padding:10px><font size=-3 face="Verdana, Arial, Helvetica, sans-serif">
  &nbsp; <font color=#FF0000>Encode sending information ?</font> <select style="background:#EFFBF8;border:1px solid #01A9DB;color:#333" size=1 name=encode>
-        <option <? if($encode_text="=" ? selected>&gt;yes</option>
-        <option <? if($encode_text="=" ?>&gt;no</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
         </select></font></td>
  </tr>
  <tr valign=top>
