@@ -18,6 +18,7 @@ MielPops propose plusieurs pages d'imitation pour attirer les attaquants :
 Ces pages simulent des points d'entrée vulnérables couramment ciblés dans les CMS :
 
 - [`wp-login.php`](src/wp-login.php) – Imitation de la page de connexion WordPress.
+- [`/wp-admin/setup-config.php`](src/wp-admin/setup-config.php) – Imitation d'une fausse page d'installation WordPress.
 - [`xmlrpc.php`](src/xmlrpc.php) – Endpoint XML-RPC fréquemment exploité (WordPress).
 - [`administrator.php`](administrator.php) – Page d’administration Drupal.
 
