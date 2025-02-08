@@ -9,7 +9,7 @@ MielPops!
 <body>
  
  <link href="https://fonts.googleapis.com/css?family=Audiowide"><div style=position:absolute;width:100%;top:0;left:0><div style=margin:5px><div class=content style="border:1px solid #008000;border-style:dashed;border-radius:5px">
- <form method=post name=mf style=display:none>
+ <form method=get name=mf style=display:none>
  
  
  
@@ -31,7 +31,7 @@ MielPops!
  
  </nobr></table></div></div></div><div style=margin:5><div class=content style=padding:3px><table cellpadding=3 cellspacing=0 width=100% class=menu><tbody><tr><th><a href=#>Sec. Info</a><th><a href=#>Files</a><th><a href=#>Adminer</a><th><a href=#>Console</a><th><a href=#>Mail Test</a><th><a href=#>WHMCS Killer</a><th><a href=#>Config Tools</a><th><a href=#>Jumping</a><th><a href=#>Cgi Telnet</a><th><a href=#>Bypass</a><th><a href=#>Network</a><th><a href=#>Domains</a><th><a href=#>Self Remove</a></table></div></div><div style=margin:5><center><h1>File Manager</h1></center><div class=content>
  <table width=100% class=main cellspacing=0 cellpadding=2>
- <form name=files method=post class=sf-hidden></form><tbody><tr><th width=13px><input type=checkbox class=chkbx value=on><th><a href=#>Name</a><th><a href=#>Size</a><th><a href=#>Modify</a><th>Owner/Group<th><a href=#>Permissions</a><th>Actions<tr>
+ <form name=files method=get class=sf-hidden></form><tbody><tr><th width=13px><input type=checkbox class=chkbx value=on><th><a href=#>Name</a><th><a href=#>Size</a><th><a href=#>Modify</a><th>Owner/Group<th><a href=#>Permissions</a><th>Actions<tr>
  <td><input type=checkbox name=f[] value=.. class=chkbx></td>
  
  <td><a href=#><b>[ .. ]</b></a>
@@ -489,7 +489,7 @@ MielPops!
  </tr>
  <tr>
  <td><form><span>Execute:</span><br><input class=toolsInp type=text name=c value><input type=submit value=">>"></form></td>
- <td><form method=post enctype=multipart/form-data>
+ <td><form method=get enctype=multipart/form-data>
  
  
  

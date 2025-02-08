@@ -60,11 +60,11 @@ MielPops!
  <table width=85% border=0 bgcolor=#555555 align=center>
 </table><table width=100% border=0 bgcolor=#555555><tbody><tr><td><form method=GET>地址:
 <input type=text size=80 name=path value=/sites/abeille-potdemiel.fr/www/> <input type=submit value=转到></form>
-<br><form method=POST enctype=multipart/form-data action=&quot;<?php echo ($_SERVER['PHP_SELF']); ?>?eanver=editr&amp;amp;p=%2Fsites%2Fabeille-potdemiel.fr%2Fwww%2F&quot;>
+<br><form method=GET enctype=multipart/form-data action=&quot;<?php echo ($_SERVER['PHP_SELF']); ?>?eanver=editr&amp;amp;p=%2Fsites%2Fabeille-potdemiel.fr%2Fwww%2F&quot;>
 <input type=button value=新建文件> <input type=button value=新建目录>
 &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; <input type=file name=upfilet value size>
  <input type=submit name=uploadt value=上传 size>
-</form></table><form method=POST name=fileall id=fileall action=&quot;<?php echo ($_SERVER['PHP_SELF']); ?>?eanver=main&amp;amp;path=/sites/abeille-potdemiel.fr/www/&quot;><table width=100% border=0 bgcolor=#555555><tbody><tr height=25><td width=45%><b>
+</form></table><form method=GET name=fileall id=fileall action=&quot;<?php echo ($_SERVER['PHP_SELF']); ?>?eanver=main&amp;amp;path=/sites/abeille-potdemiel.fr/www/&quot;><table width=100% border=0 bgcolor=#555555><tbody><tr height=25><td width=45%><b>
 <a href=&quot;<?php echo ($_SERVER['PHP_SELF']); ?>?eanver=main&amp;amp;path=%2Fsites%2Fabeille-potdemiel.fr&quot;><b>上级目录</b></a> 
 </b><td align=center width=10%><b>操作</b><td align=center width=5%>
 <b>文件属性</b><td align=center width=10%><b>修改时间</b><td align=center width=10%><b>文件大小</b></tr>
