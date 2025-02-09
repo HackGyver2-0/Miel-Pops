@@ -17,10 +17,11 @@ MielPops propose plusieurs pages d'imitation pour attirer les attaquants :
 ### 🔹 Pages ciblant les CMS
 Ces pages simulent des points d'entrée vulnérables couramment ciblés dans les CMS :
 
-- [`wp-login.php`](src/wp-login.php) – Imitation de la page de connexion WordPress.
-- [`/wp-admin/setup-config.php`](src/wp-admin/setup-config.php) – Imitation d'une fausse page d'installation WordPress.
+- [`wp-login.php`](src/wp-login.php) – Cette page imite l'interface de connexion WordPress
+- [`wp-config-sample.php`](src/wp-config-sample.php) – Imitation du fichier wp-config-sample.php, fourni par défaut dans WordPress. 
+- [`/wp-admin/setup-config.php`](src/wp-admin/setup-config.php) – Cette page simule l'assistant de configuration de WordPress.
 - [`xmlrpc.php`](src/xmlrpc.php) – Endpoint XML-RPC fréquemment exploité (WordPress).
-- [`administrator.php`](administrator.php) – Page d’administration Drupal.
+- [`administrator.php`](administrator.php) – Faux point d'entrée vers l'administration de Drupal.
 
 ### 🔹 Backdoors courantes
 Ces fichiers imitent des webshells souvent utilisés par les attaquants :
@@ -46,6 +47,12 @@ Simulations de scripts utilisés pour envoyer des emails malveillants :
 - [`mailer.php`](src/mailer.php)
 - [`leaf.php`](src/leaf.php)
 - [`alexus.php`](src/alexus.php)
+
+### 🔹 Outils d’administration détournés
+
+- [`adminer.php`](src/adminer.php) – Fausse page Adminer ouverte.
+- [`phpMyAdmin`](src/phpmyadmin/) – Faux phpMyAdmin avec plusieurs pages pour leurrer les attaquants.
+
 
 Pour ajouter de nouvelles pages de trappe, il suffit d'utiliser la fonction **insert_log()** dans le fichier concerné.
 
