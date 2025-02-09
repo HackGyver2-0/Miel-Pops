@@ -172,7 +172,7 @@ $logs = getLogs($search, $page);
   <div id="container">
   
 	<center><img src="MielPops_imgs/logo.png"></br></br>
-	<a href="<?php echo ($_SERVER['PHP_SELF']); ?>"><button type="button" class="nes-btn is-primary">Accueil MielPops</button></a>
+	<a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>"><button type="button" class="nes-btn is-primary">Accueil MielPops</button></a>
 	<a href="MielPops_inc/MielPops_export_logs_CSV.php"><button type="button" class="nes-btn is-primary">Export CSV</button></a>
 	<a href="MielPops_inc/MielPops_export_logs_XML.php"><button type="button" class="nes-btn is-primary">Export XML</button></a>
 	<a href="MielPops_inc/MielPops_export_logs_SQL.php"><button type="button" class="nes-btn is-primary">Export SQL</button></a>

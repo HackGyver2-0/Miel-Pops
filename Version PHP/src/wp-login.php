@@ -22,7 +22,7 @@ MielPops!
  <div id=login>
  <h1 role=presentation class=wp-login-logo><a href=https://wordpress.org/>Powered by WordPress</a></h1>
  
- <form name=loginform id=loginform action=<?php echo ($_SERVER['PHP_SELF']); ?> method=get>
+ <form name=loginform id=loginform action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?> method=get>
  <p>
  <label for=user_login>Username or Email Address</label>
  <input type=text name=log id=user_login class=input value size=20 autocapitalize=off autocomplete=username required>
@@ -44,10 +44,10 @@ MielPops!
  </p>
  </form>
  <p id=nav>
- <a class=wp-login-lost-password href="<?php echo ($_SERVER['PHP_SELF']); ?>?action=lostpassword">Lost your password?</a> </p>
+ <a class=wp-login-lost-password href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?action=lostpassword">Lost your password?</a> </p>
  
  <p id=backtoblog>
- <a href=<?php echo ($_SERVER['PHP_SELF']); ?>>← Go to Mon Portfolio</a> </p>
+ <a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>← Go to Mon Portfolio</a> </p>
  </div>
  <div class=language-switcher>
  <form id=language-switcher>

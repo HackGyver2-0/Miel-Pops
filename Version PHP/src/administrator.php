@@ -26,7 +26,7 @@ MielPops!
  <hr>
  <div id=system-message-container>
  </div>
- <form action=<?php echo ($_SERVER['PHP_SELF']); ?> method=get id=form-login class=form-inline>
+ <form action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?> method=get id=form-login class=form-inline>
  <fieldset class=loginform>
  <div class=control-group>
  <div class=controls>
@@ -37,7 +37,7 @@ MielPops!
  Username </label>
  </span>
  <input name=username tabindex=1 id=mod-login-username type=text class=input-medium placeholder=Username size=15 autofocus value>
- <a href="<?php echo ($_SERVER['PHP_SELF']); ?>?option=com_users&amp;view=remind" class="btn width-auto hasTooltip" title data-original-title="Forgot your username?">
+ <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?option=com_users&amp;view=remind" class="btn width-auto hasTooltip" title data-original-title="Forgot your username?">
  <span class=icon-help></span>
  </a>
  </div>
@@ -52,7 +52,7 @@ MielPops!
  Password </label>
  </span>
  <input name=passwd tabindex=2 id=mod-login-password type=password class=input-medium placeholder=Password size=15>
- <a href="<?php echo ($_SERVER['PHP_SELF']); ?>?option=com_users&amp;view=reset" class="btn width-auto hasTooltip" title data-original-title="Forgot your password?">
+ <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?option=com_users&amp;view=reset" class="btn width-auto hasTooltip" title data-original-title="Forgot your password?">
  <span class=icon-help></span>
  </a>
  </div>
@@ -81,7 +81,7 @@ MielPops!
  <p class=pull-right>
  © 2025 Abeille Potdemiel </p>
  <a class="login-joomla hasTooltip" href=https://www.joomla.org/ target=_blank rel="noopener noreferrer" title data-original-title="Joomla is free software released under the GNU General Public License."><span class=icon-joomla></span></a>
- <a href=<?php echo ($_SERVER['PHP_SELF']); ?> target=_blank class=pull-left>
+ <a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?> target=_blank class=pull-left>
  <span class=icon-out-2></span>
  Go to site home page </a>
  </div>
