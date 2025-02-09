@@ -21,7 +21,9 @@ Ces pages simulent des points d'entrée vulnérables couramment ciblés dans les
 - [`wp-config-sample.php`](src/wp-config-sample.php) – Imitation du fichier wp-config-sample.php, fourni par défaut dans WordPress. 
 - [`/wp-admin/setup-config.php`](src/wp-admin/setup-config.php) – Cette page simule l'assistant de configuration de WordPress.
 - [`xmlrpc.php`](src/xmlrpc.php) – Endpoint XML-RPC fréquemment exploité (WordPress).
-- [`administrator.php`](administrator.php) – Faux point d'entrée vers l'administration de Drupal.
+- [`administrator.php`](src/administrator.php) – Faux point d'entrée vers l'administration de Drupal.
+
+- [`/install/install.php`](src/install/install.php) – Fausse page d'installation WHMCS
 
 ### 🔹 Backdoors courantes
 Ces fichiers imitent des webshells souvent utilisés par les attaquants :
