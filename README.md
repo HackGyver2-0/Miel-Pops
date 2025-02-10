@@ -1,4 +1,4 @@
-# MielPops?
+# MielPops
 
 Ce projet est un Honeypot conçu pour capturer les attaques et collecter des statistiques sur les types d'attaques, leur fréquence, ainsi que l'origine géographique des attaquants.
 
