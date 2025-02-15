@@ -1,3 +1,11 @@
+RewriteEngine On
+
+# Redirection de fichier non php sur des pages de trappe php
+RewriteRule ^\.env$ .env.php [L]
+RewriteRule ^env$ .env.php [L]
+RewriteRule ^serviceAccountKey\.json$ serviceAccountKey.json.php [L]
+
+# Bloque des IPs spécifique
 <RequireAll>
     Require all granted
     Require not ip 2a06:98c0:3600::103

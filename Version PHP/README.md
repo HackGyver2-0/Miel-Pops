@@ -22,7 +22,6 @@ Ces pages simulent des points d'entrée vulnérables couramment ciblés dans les
 - [`/wp-admin/setup-config.php`](src/wp-admin/setup-config.php) – Cette page simule l'assistant de configuration de WordPress.
 - [`xmlrpc.php`](src/xmlrpc.php) – Endpoint XML-RPC fréquemment exploité (WordPress).
 - [`administrator.php`](src/administrator.php) – Faux point d'entrée vers l'administration de Drupal.
-
 - [`/install/install.php`](src/install/install.php) – Fausse page d'installation WHMCS
 
 ### 🔹 Backdoors courantes
@@ -55,6 +54,11 @@ Simulations de scripts utilisés pour envoyer des emails malveillants :
 - [`adminer.php`](src/adminer.php) – Fausse page Adminer ouverte.
 - [`phpMyAdmin`](src/phpmyadmin/) – Faux phpMyAdmin avec plusieurs pages pour leurrer les attaquants.
 
+### 🔹 Faux fichiers de configuration  
+De faux fichiers sensibles, un .htaccess avec RewriteEngine les redirige sur des pages de trappe en PHP. 
+
+- [`.env`](src/.env.php)
+- [`serviceAccountKey.json`](src/serviceAccountKey.json.php)
 
 Pour ajouter de nouvelles pages de trappe, il suffit d'utiliser la fonction **insert_log()** dans le fichier concerné.
 
