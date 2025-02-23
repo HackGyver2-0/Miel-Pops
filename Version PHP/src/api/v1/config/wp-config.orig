@@ -1,0 +1,33 @@
+<?php
+// ** Paramètres de la base de données ** //
+define( 'DB_NAME', 'wordpress_prod' );
+define( 'DB_USER', 'wp_prod_user' );
+define( 'DB_PASSWORD', 'P@ssw0rd!Xy7z' );
+define( 'DB_HOST', 'prod-db.example.com' );
+define( 'DB_CHARSET', 'utf8' );
+define( 'DB_COLLATE', '' );
+
+// ** Clés de sécurité ** //
+define( 'AUTH_KEY',         'h8Hh4pUjf9z@4Wc1Vfs5zvY8zD9!bR0P');
+define( 'SECURE_AUTH_KEY',  '9dD#jLk6z4yWc8FhTnvqL68wzKn5wTaU');
+define( 'LOGGED_IN_KEY',    'h!kL6t@3o#v5L2mQ9kT0pZ0w4xWlBp7G');
+define( 'NONCE_KEY',        'z8mPmZT#0q8S1v0o2WjfL3zSxP4zR91o');
+define( 'AUTH_SALT',        'p1Qnx9z@Rt!Y5^2TbP3a7JgTc7P@fP6g');
+define( 'SECURE_AUTH_SALT', 'dZ9yGnF#2Bhp6y2B9x9c3b1uK@V9z8pX');
+
+// ** Préfixe de table WordPress ** //
+$table_prefix = 'wp_';
+
+// ** Paramètres pour le debug ** //
+define( 'WP_DEBUG', false );
+
+// ** URL du site ** //
+define( 'WP_SITEURL', 'https://www.example.com' );
+define( 'WP_HOME', 'https://www.example.com' );
+
+// ** Chemin absolu vers le répertoire WordPress ** //
+if ( !defined( 'ABSPATH' ) )
+    define( 'ABSPATH', dirname( __FILE__ ) . '/' );
+
+// ** Inclure les fichiers nécessaires ** //
+require_once(ABSPATH . 'wp-settings.php');

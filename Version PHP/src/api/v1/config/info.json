@@ -1,0 +1,20 @@
+{
+  "database": {
+    "host": "prod-db.example.com",
+    "port": 5432,
+    "name": "production_db",
+    "user": "admin_prod",
+    "password": "Xy7z@P@ssw0rd!"
+  },
+  "aws": {
+    "access_key_id": "AKIAPROD123456EXAMPLE",
+    "secret_access_key": "pJalrXUtnFEMI/K7MDENG/bPxRfiCYPRODEXAMPLEKEY",
+    "region": "us-east-1",
+    "s3_bucket": "prod-app-bucket",
+    "dynamodb_table": "prod-user-table",
+    "lambda_function": "prod-processing-lambda"
+  },
+  "api": {
+    "key": "prod-9Fh1Xy2zA7LmQp"
+  }
+}

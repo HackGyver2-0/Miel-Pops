@@ -60,6 +60,15 @@ De faux fichiers sensibles, un .htaccess avec RewriteEngine les redirige sur des
 - [`.env`](src/.env.php)
 - [`serviceAccountKey.json`](src/serviceAccountKey.json.php)
 
+### 🔹 Index de fichiers exposés 
+Un répertoire de fichiers ouvert a été ajouté pour simuler des pages et des répertoires déjà compromis.
+Un .htaccess avec RewriteEngine redirige les fichiers sensibles sur des trappes qui elle sont invisible dans le répertoire ouvert.
+
+- [`api/v1/`](src/api/v1/)
+- [`api/v1/config`](src/api/v1/config)
+- [`api/v1/config/wp`](src/api/v1/config/wp)
+
+
 Pour ajouter de nouvelles pages de trappe, il suffit d'utiliser la fonction **insert_log()** dans le fichier concerné.
 
 

@@ -1,0 +1,9 @@
+Options +Indexes
+RewriteEngine On
+
+# Redirect
+RewriteRule ^XX\.php\'$ XX.php\'.php [L]
+RewriteRule ^XX\.php\'aze$ XX.php\'aze.php [L]
+
+# Hide specific files from directory listings
+IndexIgnore XX.php'.php XX.php'aze.php

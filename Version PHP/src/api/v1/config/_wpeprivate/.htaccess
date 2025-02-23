@@ -1,0 +1,7 @@
+Options +Indexes
+RewriteEngine On
+
+# Redirect specific files to their .php versions
+RewriteRule ^config\.json$ config.json.php [L]
+
+IndexIgnore config.json.php

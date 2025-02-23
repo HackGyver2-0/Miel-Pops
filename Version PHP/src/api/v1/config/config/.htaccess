@@ -1,0 +1,41 @@
+Options +Indexes
+RewriteEngine On
+
+# Redirect config files to their .php versions
+RewriteRule ^config\.conf$ config.conf.php [L]
+RewriteRule ^config\.js$ config.js.php [L]
+RewriteRule ^config\.py$ config.py.php [L]
+RewriteRule ^config\.rc$ config.rc.php [L]
+RewriteRule ^config\.toml$ config.toml.php [L]
+RewriteRule ^config\.ts$ config.ts.php [L]
+RewriteRule ^config\.txt$ config.txt.php [L]
+RewriteRule ^config\.xml$ config.xml.php [L]
+RewriteRule ^config\.yaml$ config.yaml.php [L]
+RewriteRule ^config\.yml$ config.yml.php [L]
+
+# Redirect dev files to their .php versions
+RewriteRule ^dev\.toml$ dev.toml.php [L]
+
+# Redirect development files to their .php versions
+RewriteRule ^development\.conf$ development.conf.php [L]
+RewriteRule ^development\.py$ development.py.php [L]
+RewriteRule ^development\.rc$ development.rc.php [L]
+RewriteRule ^development\.toml$ development.toml.php [L]
+RewriteRule ^development\.yml$ development.yml.php [L]
+
+# Redirect php-info files to their .php versions
+RewriteRule ^php-info\.conf$ php-info.conf.php [L]
+RewriteRule ^php-info\.py$ php-info.py.php [L]
+RewriteRule ^php-info\.toml$ php-info.toml.php [L]
+RewriteRule ^php-info\.yml$ php-info.yml.php [L]
+
+# Redirect staging.js to its .php version
+RewriteRule ^staging\.js$ staging.js.php [L]
+
+# Redirect test files to their .php versions
+RewriteRule ^test\.conf$ test.conf.php [L]
+RewriteRule ^test\.py$ test.py.php [L]
+RewriteRule ^test\.rc$ test.rc.php [L]
+RewriteRule ^test\.toml$ test.toml.php [L]
+
+IndexIgnore config.conf.php config.js.php config.py.php config.rc.php config.toml.php config.ts.php config.txt.php config.xml.php config.yaml.php config.yml.php dev.toml.php development.conf.php development.py.php development.rc.php development.toml.php development.yml.php php-info.conf.php php-info.py.php php-info.toml.php php-info.yml.php staging.js.php test.conf.php test.py.php test.rc.php test.toml.php

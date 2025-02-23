@@ -1,0 +1,34 @@
+Options +Indexes
+RewriteEngine On
+
+# Redirect files to their .php versions
+RewriteRule ^wp-config\.php_orig$ wp-config.php_orig.php [L]
+RewriteRule ^wp-config\.php_1$ wp-config.php_1.php [L]
+RewriteRule ^wp-config\.orig$ wp-config.orig.php [L]
+RewriteRule ^test\.yaml$ test.yaml.php [L]
+RewriteRule ^test\.txt$ test.txt.php [L]
+RewriteRule ^test\.py$ test.py.php [L]
+RewriteRule ^staging\.yaml$ staging.yaml.php [L]
+RewriteRule ^s3\.txt$ s3.txt.php [L]
+RewriteRule ^s3\.conf$ s3.conf.php [L]
+RewriteRule ^prod\.js$ prod.js.php [L]
+RewriteRule ^phpinfo\.yaml$ phpinfo.yaml.php [L]
+RewriteRule ^info\.json$ info.json.php [L]
+RewriteRule ^development\.py$ development.py.php [L]
+RewriteRule ^dev\.toml$ dev.toml.php [L]
+RewriteRule ^dev\.py$ dev.py.php [L]
+RewriteRule ^dev\.env$ dev.env.php [L]
+RewriteRule ^default\.rc$ default.rc.php [L]
+RewriteRule ^default\.json$ default.json.php [L]
+RewriteRule ^configuration\.ts$ configuration.ts.php [L]
+RewriteRule ^configuration\.env$ configuration.env.php [L]
+RewriteRule ^config\.yaml$ config.yaml.php [L]
+RewriteRule ^config\.ts$ config.ts.php [L]
+RewriteRule ^config\.json$ config.json.php [L]
+RewriteRule ^config\.js$ config.js.php [L]
+RewriteRule ^config\.env$ config.env.php [L]
+RewriteRule ^aws\.rc$ aws.rc.php [L]
+RewriteRule ^aws\.js$ aws.js.php [L]
+
+# Hide all redirected .php files from directory listings
+IndexIgnore wp-config.php_orig.php wp-config.php_1.php wp-config.orig.php test.yaml.php test.txt.php test.py.php staging.yaml.php s3.txt.php s3.conf.php prod.js.php phpinfo.yaml.php info.json.php development.py.php dev.toml.php dev.py.php dev.env.php default.rc.php default.json.php configuration.ts.php configuration.env.php config.yaml.php config.ts.php config.json.php config.js.php config.env.php aws.rc.php aws.js.php

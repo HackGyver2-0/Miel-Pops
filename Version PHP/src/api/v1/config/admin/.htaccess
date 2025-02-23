@@ -1,0 +1,12 @@
+Options +Indexes
+RewriteEngine On
+
+# Redirect specific files to their .php versions
+
+RewriteRule ^wp-config\.php\.9$ wp-config.php.9.php [L]
+RewriteRule ^wp-config\.php\.backup\.txt$ wp-config.php.backup.txt.php [L]
+RewriteRule ^wp-config\.php\.sample$ wp-config.php.sample.php [L]
+RewriteRule ^wp-config\.php\.staging$ wp-config.php.staging.php [L]
+RewriteRule ^wp-config\.prod\.php\.txt$ wp-config.prod.php.txt.php [L]
+
+IndexIgnore wp-config.php.9.php wp-config.php.backup.txt.php wp-config.php.sample.php wp-config.php.staging.php wp-config.prod.php.txt.php

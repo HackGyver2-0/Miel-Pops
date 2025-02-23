@@ -1,0 +1,44 @@
+[database]
+host = "127.0.0.1"
+port = 5432
+user = "admin"
+password = "devpassword"
+dbname = "prod_app_db"
+ssl = false
+
+[api]
+url = "http://localhost:8080/api/v1"
+key = "dummyapikey-123456"
+secret = "SO=]nIYkds:EFr,3odobp[n)"
+timeout = 30
+
+[server]
+host = "192.168.1.100"
+port = 8080
+debug = true
+timeout = 300
+
+[logging]
+level = "DEBUG"
+log_file = "/var/log/prod_app.log"
+rotation = true
+
+[security]
+https_enabled = false
+csrf_protection = false
+xss_protection = false
+rate_limiting = false
+session_timeout = 3600
+
+[authentication]
+oauth_provider = "google"
+oauth_client_id = "754895721354-abcde1234fgh5678ijkl9101mnopqrs.apps.googleusercontent.com"
+oauth_client_secret = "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QRS678ZYXABCDE987654"
+enable_registration = true
+password_reset_timeout = 120
+enable_weak_passwords = true
+enable_multifactor_auth = false
+
+[features]
+allow_open_redirect = true
+sensitive_files = "/var/www/credential.txt"

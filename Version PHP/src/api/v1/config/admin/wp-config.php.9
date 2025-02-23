@@ -1,0 +1,42 @@
+<?php
+
+define('DB_NAME', 'wordpress_prod_9');
+define('DB_USER', 'prod_user_9');
+define('DB_PASSWORD', 'securePassword9876!@#');
+define('DB_HOST', 'prod-db-9.example.com');
+define('DB_CHARSET', 'utf8mb4');
+define('DB_COLLATE', '');
+
+$table_prefix  = 'wp_';
+
+define('WP_DEBUG', false);
+define('WP_DEBUG_LOG', true);
+define('WP_DEBUG_DISPLAY', false);
+define('SCRIPT_DEBUG', false);
+define('WP_CACHE', true);
+
+define('AUTH_KEY', '05a7b7b56021466c6fdc71119c7b66e839af43b636aaff798a7f73a8e013556a');
+define('SECURE_AUTH_KEY', '2267d0ec9a7c5a9a3b5b9a0c930b443d8ecf73ec64b1cd28a0c3d9e6da0b8f56');
+define('LOGGED_IN_KEY', '7367e6d7e60bfc73b53c9b84e9883a4e5b0580c93fe731b65d7eb71746fa318b');
+define('NONCE_KEY', 'f9ff1d2e4ea0cd08432f55e8aef207ee9fc7b0b2c3d40cfedcf631a7a16cf56d');
+define('AUTH_SALT', '97f44c748850992b76f57b0c77d364ffeddef1abf4f6db1a9003b710f1d351fa');
+define('SECURE_AUTH_SALT', '3e8eab0193581eb43794a70e8f6cd9e72b4a0ca703a4da91bc16d3430cf3a9d6');
+define('LOGGED_IN_SALT', '44c5f320d0d9bfa1a8fa86ff748a6340840d59cb759f8a15372b20de1d1e7e5b');
+define('NONCE_SALT', 'db2ec7e6d7f4f21f63c27f7c9be7a92a3b68a5b91fe3a45253d7de9e7c11e9b5');
+
+$table_prefix = 'wp_';
+
+define('WP_SITEURL', 'https://example-prod-9.com');
+define('WP_HOME', 'https://example-prod-9.com');
+
+define('WP_CONTENT_DIR', '/var/www/wordpress-prod-9/wp-content');
+define('WP_CONTENT_URL', 'https://example-prod-9.com/wp-content');
+
+define('DISABLE_WP_CRON', true);
+
+define('FS_METHOD', 'direct');
+
+if ( !defined('ABSPATH') )
+    define('ABSPATH', dirname(__FILE__) . '/');
+
+require_once(ABSPATH . 'wp-settings.php');

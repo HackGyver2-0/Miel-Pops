@@ -1,0 +1,25 @@
+<?php
+define('DB_NAME', 'wordpress_prod');
+define('DB_USER', 'wp_prod_admin');
+define('DB_PASSWORD', 'R@nd0mP@ss2025!');
+define('DB_HOST', 'prod-db.example.com');
+define('DB_CHARSET', 'utf8');
+define('DB_COLLATE', '');
+
+define('AUTH_KEY',         'm4E5Y0uFcPz!T1Hr8k3t4^Qh');
+define('SECURE_AUTH_KEY',  '7a2Jh5nQ8!LpW6Vs2y9@5JpP');
+define('LOGGED_IN_KEY',    'V0xL5Pb!8rKs@zI1H7m6L@0J');
+define('NONCE_KEY',        'p1Hg7yQ$7Y0X8bR4j3k5oI@7');
+define('AUTH_SALT',        '5qLp1!3vT7mXc9b@0T1I2nRz');
+define('SECURE_AUTH_SALT', '6Zk1nQ@8hP#2rYv5z9H1lV3x');
+
+$table_prefix = 'wp_';
+
+define('WP_DEBUG', false);
+define('WP_SITEURL', 'https://www.example.com');
+define('WP_HOME', 'https://www.example.com');
+
+if ( !defined('ABSPATH') )
+    define('ABSPATH', dirname(__FILE__) . '/');
+
+require_once(ABSPATH . 'wp-settings.php');
