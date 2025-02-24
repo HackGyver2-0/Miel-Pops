@@ -1,0 +1,8 @@
+Options +Indexes
+RewriteEngine On
+
+# Redirect
+RewriteRule ^sftp-config\.json$ sftp-config.json.php [L]
+
+# Hide specific files from directory listings
+IndexIgnore sftp-config.json.php
