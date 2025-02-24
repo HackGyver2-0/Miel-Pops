@@ -2,7 +2,7 @@
 require_once(__DIR__ . '/../../../MielPops_inc/config.php');
 require_once(__DIR__ . '/../../../MielPops_inc/functions.php');
 insert_log();
-// for security reason the original files "XX.php'" and XX.php'aze got cut in the middle of their encoding. so they wont work even if you try to make them work.
+
 
 $file_path = "wp-config.php_1"; // Change this to the actual file path
 
