@@ -97,8 +97,11 @@ N'oublier pas d'édité le fichier ```inc/config.php``` pour faire la liaison a 
 ## 🎯 CHANGELOG
 
 
+## v0.10
+- Ajout de constantes dans MielPops_inc/config.php pour harmoniser/personnaliser les pages fictives.
+
 ## v0.9
-- Ajout d'un système de notification Telegram
+- Ajout d'un système de notification Telegram.
 
 ## v0.8
 - Système d'API pour interroger la base et voir si une IP est connue dans MielPops. 
