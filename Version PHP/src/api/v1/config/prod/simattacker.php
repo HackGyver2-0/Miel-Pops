@@ -50,7 +50,7 @@ body         { font-family: Tahoma; font-size: 8pt }
 
 				<font color="#000000">
 
-				<a href="?id=fm&dir=/sites/abeille-potdemiel.fr/www/api/v1/config/prod/
+				<a href="?id=fm&dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/prod/
 	">
 
 				<span style="text-decoration: none"><font color="#000000">File Manager</font></span></a></font></span></font></b></p>
@@ -109,7 +109,7 @@ Enjoy :) [Only 4 Best Friends ] <br>
 
 ***************************************************************************</font></span></p>
 
-<font color='#333333' size='2'>OS :linux server1.super770.website 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64<br>IP :<?php echo $_SERVER['REMOTE_ADDR']; ?></font>
+<font color='#333333' size='2'>OS :<?php echo FAKE_SITE_UNAME; ?><br>IP :<?php echo $_SERVER['REMOTE_ADDR']; ?></font>
 			
 
 			</td>

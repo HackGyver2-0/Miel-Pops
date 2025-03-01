@@ -17,14 +17,14 @@ MielPops!
  
  
  </form><div><table class=info cellpadding=0 cellspacing=0 width=100%><tbody><tr>
- <td><table cellpadding=3 cellspacing=0 class=npoad><tbody><tr><td width=80px;><span>Uname</span><td>: <nobr><t style="background:green;text-shadow:0px 0px 0px">Linux server1.super770.website 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64</t></nobr></tr>
+ <td><table cellpadding=3 cellspacing=0 class=npoad><tbody><tr><td width=80px;><span>Uname</span><td>: <nobr><t style="background:green;text-shadow:0px 0px 0px"><?php echo FAKE_SITE_UNAME; ?></t></nobr></tr>
  <tr><td><span>User</span><td>: 48 ( apache ) <span>Group: </span> 48 ( apache )<tr><td><span>Server</span><td>: <t style="background:green;text-shadow:0px 0px 0px">Apache</t></tr>
  <tr><td><span>Useful</span><td>: gcc, cc, ld, make, php, perl, python, tar, gzip, bzip2, nc</tr>
  <tr><td><span>Downloaders</span><td>: wget, curl</tr>
  <tr><td><span>PHP</span><td>: 7.3.33 <a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>[ phpinfo ]</a> : <span>Safe Mode : </span><font color=#fff <b>[OFF] </font></tr>
- <tr><td><span>Cwd</span><td>: <a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>sites/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>abeille-potdemiel.fr/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>www/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>api/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>v1/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>config/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>wp/</a> <font color=#00BB00><b>drwxr-xr-x</b></font> <a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>[ Home ]</a></table><td width=4><nobr><span>Sv IP</span><br><span>Your IP</span><br><span>HDD</span><br><span>Free<br><span>Domains</span></span></nobr></td>
+ <tr><td><span>Cwd</span><td>: <a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>sites/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>><?php echo FAKE_SITE_URL; ?>/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>www/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>api/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>v1/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>config/</a><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>wp/</a> <font color=#00BB00><b>drwxr-xr-x</b></font> <a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>[ Home ]</a></table><td width=4><nobr><span>Sv IP</span><br><span>Your IP</span><br><span>HDD</span><br><span>Free<br><span>Domains</span></span></nobr></td>
  
- <td width=3><nobr>: 190.172.19.129<br>: <?php echo $_SERVER['REMOTE_ADDR']; ?><br>: 117.97 GB<br>: 42.39 GB (35%)<br>: <t style="background:green;text-shadow:0px 0px 0px">0 Domains</t> <br>
+ <td width=3><nobr>: <?php echo FAKE_SITE_IP; ?><br>: <?php echo $_SERVER['REMOTE_ADDR']; ?><br>: 117.97 GB<br>: 42.39 GB (35%)<br>: <t style="background:green;text-shadow:0px 0px 0px">0 Domains</t> <br>
  
  <br>&nbsp;&nbsp;<b style=background:green><a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>>LOCK ME</a></b>&nbsp;<t style="background:red;text-shadow:0px 0px 0px">New</t>
  
@@ -116,7 +116,7 @@ MielPops!
  </table></div></div><div style=margin:5px><div class=content style=border-style:dashed;border-radius:5px>
 <table class=info id=toolsTbl cellpadding=3 cellspacing=0 width=100%>
  <tbody><tr>
- <td><form><span>Change dir:</span><br><input class=toolsInp type=text name=c value=/sites/abeille-potdemiel.fr/www/api/v1/config/wp/><input type=submit value=">>"></form></td>
+ <td><form><span>Change dir:</span><br><input class=toolsInp type=text name=c value=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/wp/><input type=submit value=">>"></form></td>
  <td><form><span>Read file:</span><br><input class=toolsInp type=text name=f value><input type=submit value=">>"></form></td>
  </tr>
  <tr>

@@ -6,7 +6,7 @@ insert_log();
 <!DOCTYPE html> <html lang=en-US><!--
 MielPops!
 -->
-<title>Command Shell ~ abeille-potdemiel.fr</title>
+<title>Command Shell ~ <?php echo FAKE_SITE_URL; ?></title>
 <head>
 <style type="text/css">
 .cmdthing {
@@ -173,7 +173,7 @@ function set_tab(newtab)
 	}
 	else if(newtab == "workingdir")
 	{
-				newhtml = '<form name=workdir onsubmit="return runcommand(\'changeworkdir \' + document.workdir.changeworkdir.value,\'GET\');"><input size=80% type=text name=changeworkdir value="/sites/abeille-miel.fr/www/api/v1/config/admin/wp-config-good/"><input type=submit value=Change></form><br>Script directory: <i style="cursor:crosshair"  onclick="document.workdir.changeworkdir.value=\'/sites/abeille-miel.fr/www/api/v1/config/admin/wp-config-good\'>/sites/abeille-miel.fr/www/api/v1/config/admin/wp-config-good</i>';
+				newhtml = '<form name=workdir onsubmit="return runcommand(\'changeworkdir \' + document.workdir.changeworkdir.value,\'GET\');"><input size=80% type=text name=changeworkdir value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin/wp-config-good/"><input type=submit value=Change></form><br>Script directory: <i style="cursor:crosshair"  onclick="document.workdir.changeworkdir.value=\'/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin/wp-config-good\'>/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin/wp-config-good</i>';
 	}
 	else if(newtab == "filebrowser")
 	{
@@ -183,7 +183,7 @@ function set_tab(newtab)
 	else if(newtab == "createfile")
 	{
 		newhtml = '<b>File Editor, under construction.</b>';
-		document.getElementById('output').innerHTML = "<form name=\"saveform\"><textarea cols=70 rows=10 id=\"area1\"></textarea><br><input size=80 type=text name=filetosave value=\"/sites/abeille-miel.fr/www/api/v1/config/admin/wp-config-good/758407.txt\"><input value=\"Save\" type=button onclick=\"SaveFile();\"></form>";
+		document.getElementById('output').innerHTML = "<form name=\"saveform\"><textarea cols=70 rows=10 id=\"area1\"></textarea><br><input size=80 type=text name=filetosave value=\"/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin/wp-config-good/758407.txt\"><input value=\"Save\" type=button onclick=\"SaveFile();\"></form>";
 		
 	}
 		document.getElementById('commandtab').innerHTML = newhtml;

@@ -39,7 +39,7 @@ document.location = '?kill=yes';
 <font size=2 color=#888888>System:</font>
 </td>
 <td width=100%>
-<font size=2 color=red><b>server1.super770.website 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64</b></font>
+<font size=2 color=red><b><?php echo FAKE_SITE_UNAME; ?></b></font>
 </td></tr>
 <tr><td width=5% align=right>
 <font size=2 color=#888888>Server:</font>
@@ -57,7 +57,7 @@ document.location = '?kill=yes';
 <font size=2 color=#888888>pwd:</font>
 </td>
 <td width=100%>
-<font size=2 color=red><b>/sites/abeille-potdemiel.fr/www/api/v1/config/admin/%27/</b></font>
+<font size=2 color=red><b>/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin/%27/</b></font>
 </td></tr>
 </table>
 </td>
@@ -241,7 +241,7 @@ document.location = '?kill=yes';
 <input type=hidden name="type" value=3>
 </td></tr>
 <tr><td colspan=2>
-<input type=text name="value" class='ta' size=71 value=/sites/abeille-potdemiel.fr/www/api/v1/config/admin/%27/>
+<input type=text name="value" class='ta' size=71 value=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin/%27/>
 </td></tr>
 </table></form></td><td valign=top align=left width=50%>
 <form action method=GET>
@@ -253,7 +253,7 @@ document.location = '?kill=yes';
 <input type=hidden name="type" value=4>
 </td></tr>
 <tr><td colspan=2>
-<input type=text name="value" class='ta' size=72 value=/sites/abeille-potdemiel.fr/www/api/v1/config/admin/%27/>
+<input type=text name="value" class='ta' size=72 value=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin/%27/>
 </td></tr>
 </table></form>
 </td></tr>
@@ -267,7 +267,7 @@ document.location = '?kill=yes';
 <input type=hidden name="type" value=11>
 </td></tr>
 <tr><td colspan=2>
-<input type=text name="value" class='ta' size=71 value=/sites/abeille-potdemiel.fr/www/api/v1/config/admin/%27/>
+<input type=text name="value" class='ta' size=71 value=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin/%27/>
 </td></tr>
 </table></form></td><td valign=top align=left width=50%>
 <form enctype="multipart/form-data" action method=GET>

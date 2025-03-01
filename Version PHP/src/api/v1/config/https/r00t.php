@@ -95,10 +95,10 @@ cursor:crosshair
     <tr>
       <td width="49%" height="142">
       <p align="center">
-        <font face="Verdana" style="font-size: 8pt"><b>Current Directory:</b> /sites/abeille-potdemiel.fr/www/api/v1/config/https/<br />
+        <font face="Verdana" style="font-size: 8pt"><b>Current Directory:</b> /sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/https/<br />
         <b>Shell: r00t.php</b>         <br>
         <b>Server Software: Apache</b><br>
-        <b>Server Name: server1.super770.website 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64</b> <br>
+        <b>Server Name: <?php echo FAKE_SITE_UNAME; ?></b> <br>
         <b>Server Protocol: 80471</b> <br>
         </font></tr>
   </table><br />

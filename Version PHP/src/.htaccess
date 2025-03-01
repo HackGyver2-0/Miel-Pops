@@ -1,6 +1,6 @@
 RewriteEngine On
 
-# Redirection de fichier non php sur des pages de trappe php
+# Redirige toute tentative d'accès à ".env" vers ".env.php"
 RewriteRule ^\.env$ .env.php [L]
 RewriteRule ^env$ .env.php [L]
 RewriteRule ^serviceAccountKey\.json$ serviceAccountKey.json.php [L]

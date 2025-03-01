@@ -15,7 +15,7 @@ MielPops!
 </tr>
 </table>
 <table>
-<tbody><tr><td class=e>System <td class=v>Linux server1.super770.website 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64 </tr>
+<tbody><tr><td class=e>System <td class=v><?php echo FAKE_SITE_UNAME; ?> </tr>
 <tr><td class=e>Build Date <td class=v>Aug 1 2023 13:29:47 </tr>
 <tr><td class=e>Build System <td class=v>Red Hat Enterprise Linux Server release 7.9 (Maipo) </tr>
 <tr><td class=e>Build Provider <td class=v>Remi's RPM repository &lt;https://rpms.remirepo.net/&gt; #StandWithUkraine </tr>
@@ -95,7 +95,7 @@ This program makes use of the Zend Scripting Language Engine:<br>Zend&nbsp;Engin
 <tbody><tr><td class=e>Apache Version <td class=v>Apache </tr>
 <tr><td class=e>Apache API Version <td class=v>20120211 </tr>
 <tr><td class=e>Server Administrator <td class=v>root@localhost </tr>
-<tr><td class=e>Hostname:Port <td class=v>abeille-miel.fr:0 </tr>
+<tr><td class=e>Hostname:Port <td class=v><?php echo FAKE_SITE_URL; ?>:0 </tr>
 <tr><td class=e>User/Group <td class=v>apache(48)/48 </tr>
 <tr><td class=e>Max Requests <td class=v>Per Child: 0 - Keep Alive: on - Max Per Connection: 100 </tr>
 <tr><td class=e>Timeouts <td class=v>Connection: 60 - Keep-Alive: 6 </tr>
@@ -114,7 +114,7 @@ This program makes use of the Zend Scripting Language Engine:<br>Zend&nbsp;Engin
 <tbody><tr class=h><th>Variable<th>Value</tr>
 <tr><td class=e>UNIQUE_ID <td class=v>Z7rb9pcpMkDeZqOME0L-WQABUQY </tr>
 <tr><td class=e>HTTPS <td class=v>on </tr>
-<tr><td class=e>SSL_TLS_SNI <td class=v>abeille-miel.fr </tr>
+<tr><td class=e>SSL_TLS_SNI <td class=v><?php echo FAKE_SITE_URL; ?> </tr>
 <tr><td class=e>HTTP2 <td class=v>on </tr>
 <tr><td class=e>H2PUSH <td class=v>off </tr>
 <tr><td class=e>H2_PUSH <td class=v>off </tr>
@@ -134,20 +134,20 @@ This program makes use of the Zend Scripting Language Engine:<br>Zend&nbsp;Engin
 <tr><td class=e>HTTP_SEC_FETCH_USER <td class=v>?1 </tr>
 <tr><td class=e>HTTP_PRIORITY <td class=v>u=0, i </tr>
 <tr><td class=e>HTTP_TE <td class=v>trailers </tr>
-<tr><td class=e>HTTP_HOST <td class=v>abeille-miel.fr </tr>
+<tr><td class=e>HTTP_HOST <td class=v><?php echo FAKE_SITE_URL; ?> </tr>
 <tr><td class=e>PATH <td class=v>/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin </tr>
 <tr><td class=e>SERVER_SIGNATURE <td class=v><i>no value</i> </tr>
 <tr><td class=e>SERVER_SOFTWARE <td class=v>Apache </tr>
-<tr><td class=e>SERVER_NAME <td class=v>abeille-miel.fr </tr>
-<tr><td class=e>SERVER_ADDR <td class=v>178.1.193.2 </tr>
+<tr><td class=e>SERVER_NAME <td class=v><?php echo FAKE_SITE_URL; ?> </tr>
+<tr><td class=e>SERVER_ADDR <td class=v><?php echo FAKE_SITE_IP; ?> </tr>
 <tr><td class=e>SERVER_PORT <td class=v>443 </tr>
 <tr><td class=e>REMOTE_ADDR <td class=v><?php echo $_SERVER['REMOTE_ADDR']; ?> </tr>
-<tr><td class=e>DOCUMENT_ROOT <td class=v>/sites/abeille-miel.fr/www </tr>
+<tr><td class=e>DOCUMENT_ROOT <td class=v>/sites/<?php echo FAKE_SITE_URL; ?>/www </tr>
 <tr><td class=e>REQUEST_SCHEME <td class=v>https </tr>
 <tr><td class=e>CONTEXT_PREFIX <td class=v><i>no value</i> </tr>
-<tr><td class=e>CONTEXT_DOCUMENT_ROOT <td class=v>/sites/abeille-miel.fr/www </tr>
+<tr><td class=e>CONTEXT_DOCUMENT_ROOT <td class=v>/sites/<?php echo FAKE_SITE_URL; ?>/www </tr>
 <tr><td class=e>SERVER_ADMIN <td class=v>root@localhost </tr>
-<tr><td class=e>SCRIPT_FILENAME <td class=v>/sites/abeille-miel.fr/www/api/v1/config/phpversion.php </tr>
+<tr><td class=e>SCRIPT_FILENAME <td class=v>/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/phpversion.php </tr>
 <tr><td class=e>REMOTE_PORT <td class=v>36924 </tr>
 <tr><td class=e>GATEWAY_INTERFACE <td class=v>CGI/1.1 </tr>
 <tr><td class=e>SERVER_PROTOCOL <td class=v>HTTP/2.0 </tr>
@@ -172,7 +172,7 @@ This program makes use of the Zend Scripting Language Engine:<br>Zend&nbsp;Engin
 <tr><td class=e>Sec-Fetch-User <td class=v>?1 </tr>
 <tr><td class=e>Priority <td class=v>u=0, i </tr>
 <tr><td class=e>Te <td class=v>trailers </tr>
-<tr><td class=e>Host <td class=v>abeille-miel.fr </tr>
+<tr><td class=e>Host <td class=v><?php echo FAKE_SITE_URL; ?> </tr>
 <tr class=h><th colspan=2>HTTP Response Headers</tr>
 </table>
 <h2><a name=module_bcmath>bcmath</a></h2>
@@ -1088,7 +1088,7 @@ Phar based on pear/PHP_Archive, original concept by Davey Shafik.<br>Phar fully 
 <tr><td class=e>$_COOKIE['PHPSESSID']<td class=v>ad4aa8b8c0c8ba7de8d2354b24bfde8e</tr>
 <tr><td class=e>$_SERVER['UNIQUE_ID']<td class=v>Z7rb9pcpMkDeZqOME0L-WQABUQY</tr>
 <tr><td class=e>$_SERVER['HTTPS']<td class=v>on</tr>
-<tr><td class=e>$_SERVER['SSL_TLS_SNI']<td class=v>abeille-miel.fr</tr>
+<tr><td class=e>$_SERVER['SSL_TLS_SNI']<td class=v><?php echo FAKE_SITE_URL; ?></tr>
 <tr><td class=e>$_SERVER['HTTP2']<td class=v>on</tr>
 <tr><td class=e>$_SERVER['H2PUSH']<td class=v>off</tr>
 <tr><td class=e>$_SERVER['H2_PUSH']<td class=v>off</tr>
@@ -1108,20 +1108,20 @@ Phar based on pear/PHP_Archive, original concept by Davey Shafik.<br>Phar fully 
 <tr><td class=e>$_SERVER['HTTP_SEC_FETCH_USER']<td class=v>?1</tr>
 <tr><td class=e>$_SERVER['HTTP_PRIORITY']<td class=v>u=0, i</tr>
 <tr><td class=e>$_SERVER['HTTP_TE']<td class=v>trailers</tr>
-<tr><td class=e>$_SERVER['HTTP_HOST']<td class=v>abeille-miel.fr</tr>
+<tr><td class=e>$_SERVER['HTTP_HOST']<td class=v><?php echo FAKE_SITE_URL; ?></tr>
 <tr><td class=e>$_SERVER['PATH']<td class=v>/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin</tr>
 <tr><td class=e>$_SERVER['SERVER_SIGNATURE']<td class=v><i>no value</i></tr>
 <tr><td class=e>$_SERVER['SERVER_SOFTWARE']<td class=v>Apache</tr>
-<tr><td class=e>$_SERVER['SERVER_NAME']<td class=v>abeille-miel.fr</tr>
-<tr><td class=e>$_SERVER['SERVER_ADDR']<td class=v>178.1.193.2</tr>
+<tr><td class=e>$_SERVER['SERVER_NAME']<td class=v><?php echo FAKE_SITE_URL; ?></tr>
+<tr><td class=e>$_SERVER['SERVER_ADDR']<td class=v><?php echo FAKE_SITE_IP; ?></tr>
 <tr><td class=e>$_SERVER['SERVER_PORT']<td class=v>443</tr>
 <tr><td class=e>$_SERVER['REMOTE_ADDR']<td class=v><?php echo $_SERVER['REMOTE_ADDR']; ?></tr>
-<tr><td class=e>$_SERVER['DOCUMENT_ROOT']<td class=v>/sites/abeille-miel.fr/www</tr>
+<tr><td class=e>$_SERVER['DOCUMENT_ROOT']<td class=v>/sites/<?php echo FAKE_SITE_URL; ?>/www</tr>
 <tr><td class=e>$_SERVER['REQUEST_SCHEME']<td class=v>https</tr>
 <tr><td class=e>$_SERVER['CONTEXT_PREFIX']<td class=v><i>no value</i></tr>
-<tr><td class=e>$_SERVER['CONTEXT_DOCUMENT_ROOT']<td class=v>/sites/abeille-miel.fr/www</tr>
+<tr><td class=e>$_SERVER['CONTEXT_DOCUMENT_ROOT']<td class=v>/sites/<?php echo FAKE_SITE_URL; ?>/www</tr>
 <tr><td class=e>$_SERVER['SERVER_ADMIN']<td class=v>root@localhost</tr>
-<tr><td class=e>$_SERVER['SCRIPT_FILENAME']<td class=v>/sites/abeille-miel.fr/www/api/v1/config/phpversion.php</tr>
+<tr><td class=e>$_SERVER['SCRIPT_FILENAME']<td class=v>/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/phpversion.php</tr>
 <tr><td class=e>$_SERVER['REMOTE_PORT']<td class=v>36924</tr>
 <tr><td class=e>$_SERVER['GATEWAY_INTERFACE']<td class=v>CGI/1.1</tr>
 <tr><td class=e>$_SERVER['SERVER_PROTOCOL']<td class=v>HTTP/2.0</tr>

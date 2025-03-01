@@ -6,7 +6,7 @@ insert_log();
 <!DOCTYPE html> <html lang=en-US><!--
 MielPops!
 --><meta charset=utf-8>
-<title>[ RC-SHELL v3.0 - abeille-potdemiel.fr - 190.192.12.121 ]</title>
+<title>[ RC-SHELL v3.0 - <?php echo FAKE_SITE_URL; ?> - <?php echo FAKE_SITE_IP; ?> ]</title>
 <style>body,table,tr,td,select,input,textarea{font:100%"sans-serif",sans-serif;text-decoration:none}td{max-width:1024px}input,select,textarea{border:0;padding:0}input,select,textarea{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;-ms-box-sizing:border-box}body{background-color:#717678;font-family:"sans-serif",sans-serif!important;font-size:10px!important;color:#525252}*:focus{outline:none}.but2,.but2:active{border:1px solid #cccccc;margin-left:1px;text-shadow:1px 1px 2px #ffffff;vertical-align:middle}.but2{background:#F5F5F5;background:-webkit-gradient(linear,left top,left bottom,from(#F5F5F5),to(#E0E0E0));background:-moz-linear-gradient(top,#F5F5F5,#E0E0E0);background:-o-linear-gradient(top,#F5F5F5,#E0E0E0)}.but1:hover,.but2:hover,.but3:hover,.actbut:hover{background:#E0E0E0;filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#E0E0E0', endColorstr='#F5F5F5');background:-webkit-gradient(linear,left top,left bottom,from(#E0E0E0),to(#F5F5F5));background:-moz-linear-gradient(top,#E0E0E0,#F5F5F5);background:-o-linear-gradient(top,#E0E0E0,#F5F5F5);cursor:pointer}.but2{color:#4F4F4F;padding:0 10px 0 10px;height:20px;font-size:10px}.container{background:#F2F2F2;width:1024px;border:1px solid #777777;-moz-box-shadow:#666666 0 0 8px;-webkit-box-shadow:0 0 8px #666666;box-shadow:0 0 8px #666666}form{display:inline}label{display:inline-block;vertical-align:baseline}.links,.links:active,.links:visited{background-color:transparent;color:#333333;text-shadow:1px 1px 3px #DDDDDD;padding:0;font-size:10px;font-weight:normal;vertical-align:middle;vertical-align:inherit!important}.links:hover{color:#000000;cursor:pointer}.slinks{background-color:transparent;color:#333333;font-size:11px;font-weight:normal}.slinks:hover{cursor:pointer}.sinfo{width:100%}.tdsinfo{background:#AAAAAA;background:-webkit-gradient(linear,left top,left bottom,from(#AAAAAA),to(#BFBFBF));background:-moz-linear-gradient(top,#AAAAAA,#BFBFBF);background:-o-linear-gradient(top,#AAAAAA,#BFBFBF);border-bottom:1px solid #AAAAAA;border-top:1px solid #BBBBBB;padding:4px}.tdsinfo .links{font-size:9px}.topt{background:#BBBBBB;background:-webkit-gradient(linear,left top,left bottom,from(#BBBBBB),to(#CCCCCC));background:-moz-linear-gradient(top,#BBBBBB,#CCCCCC);background:-o-linear-gradient(top,#BBBBBB,#CCCCCC);border-top:1px solid #CDCDCD;color:#333333;text-shadow:1px 1px 5px #DDDDDD;padding-top:10px;font-size:9px;font-weight:bold;vertical-align:middle}.topc{background:#CCCCCC;color:#333333;padding-bottom:10px;vertical-align:middle}.nav{background:#ffffff;background:-webkit-gradient(linear,left top,left bottom,from(#ffffff),to(#f3f3f3));background:-moz-linear-gradient(top,#ffffff,#f3f3f3);background:-o-linear-gradient(top,#ffffff,#f3f3f3);border-bottom:1px solid #f0f0f0;padding:2px 0 2px 2px;width:100%}.footer{width:100%}.tdfooter{background:#CCCCCC;background:-webkit-gradient(linear,left top,left bottom,from(#CCCCCC),to(#AAAAAA));background:-moz-linear-gradient(top,#CCCCCC,#AAAAAA);background:-o-linear-gradient(top,#CCCCCC,#AAAAAA);border-top:1px solid #BBBBBB;padding:3px;color:#333333;text-shadow:1px 1px 5px #DDDDDD;font-size:9px;font-weight:bold;vertical-align:middle}.headnfo{width:100%}.ql{width:100%}.tdql{background-color:transparent;border-top:1px solid #AAAAAA;border-bottom:3px solid #E0E0E0}.ql1,.ql2,.qlback{font-size:10px;font-weight:bold}.ql1{background:#E0E0E0;background:-webkit-gradient(linear,left top,left bottom,from(#fefefe),to(#E0E0E0));background:-moz-linear-gradient(top,#fefefe,#E0E0E0);background:-o-linear-gradient(top,#fefefe,#E0E0E0);border:1px solid #EFEAEF;border-bottom:0;color:#030303;width:100%;height:22px;text-shadow:#cccccc 2px -1px 10px}.ql2{background:#AAAAAA;background:-webkit-gradient(linear,left top,left bottom,from(#CCCCCC),to(#AAAAAA));background:-moz-linear-gradient(top,#CCCCCC,#AAAAAA);background:-o-linear-gradient(top,#CCCCCC,#AAAAAA);color:#222222;border-top:1px solid #DDDDDD;border-left:0;border-right:0;border-bottom:1px solid #EFEAEF;width:100%;height:22px;text-shadow:#DDDDDD 2px -1px 10px}.qlback{background:#AAAAAA;background:-webkit-gradient(linear,left top,left bottom,from(#CCCCCC),to(#AAAAAA));background:-moz-linear-gradient(top,#CCCCCC,#AAAAAA);background:-o-linear-gradient(top,#CCCCCC,#AAAAAA);border-top:1px solid #DDDDDD;border-bottom:1px solid #EFEAEF;color:#222222;width:100%;text-shadow:#DDDDDD 2px -1px 10px;height:22px;cursor:pointer}.ql1:hover{cursor:pointer}.ql2:hover,.qlback:hover{color:#000000;cursor:pointer}.size2,.size3,.size5,.size6,.size7{background-color:#FFFFFF;border:1px solid #CCCCCC;color:#333333;margin:1px;margin-right:0;font-size:10px;text-shadow:1px 1px 5px #dddddd;vertical-align:middle}.size2,.size3,.size5,.size6,.size7{height:20px}.size2{width:65px}.size3{width:200px}.size5{width:100px}.size6{width:150px}.size7{width:40px}.tdhead{background:#efefef;background:-webkit-gradient(linear,left top,left bottom,from(#E0E0E0),to(#efefef));background:-moz-linear-gradient(top,#E0E0E0,#efefef);background:-o-linear-gradient(top,#E0E0E0,#efefef);border-top:1px solid #f3f3f3;border-bottom:1px solid #e0e0e0;border-right:0;color:#030303;padding-left:3px;height:20px;font-size:9px;font-weight:bold}.tdlbl{color:#333333;padding:3px;font-weight:bold;text-shadow:1px 1px 3px #ffffff}.tdlbl{width:150px}.fimg{border:0;padding:0;padding-right:1px;vertical-align:middle}.nw,.rw{background-color:transparent;font-weight:normal}.nw{color:#333333}.rw{color:#008200}.tinj{border:1px solid #CCCCCC;margin:1px;width:300px;height:46px}</style>
 <meta name=referrer content=no-referrer><link rel="shortcut icon" href=data:image/png;base64,><style>.sf-hidden{display:none!important}</style><link rel=canonical href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>><meta http-equiv=content-security-policy content="default-src 'none'; font-src 'self' data:; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self' data:; script-src 'unsafe-inline' data:; object-src 'self' data:; frame-src 'self' data:;"></head>
 <body>
@@ -16,7 +16,7 @@ MielPops!
 <table cellpadding=0 cellspacing=0 border=0 class=sinfo>
 <tbody><tr valign=middle>
 <td align=left class=tdsinfo style=width:33%>
-<form method=GET action=http://whois.domaintools.com/190.192.12.121 target=_blank><input type=submit value="SERVER WHOIS" class=links></form>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<form method=GET action="http://www.domaintools.com/research/traceroute/?query=190.192.12.121" target=_blank><input type=submit value=TRACEROUTE class=links></form></td>
+<form method=GET action=http://whois.domaintools.com/<?php echo FAKE_SITE_IP; ?> target=_blank><input type=submit value="SERVER WHOIS" class=links></form>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<form method=GET action="http://www.domaintools.com/research/traceroute/?query=<?php echo FAKE_SITE_IP; ?>" target=_blank><input type=submit value=TRACEROUTE class=links></form></td>
 <td align=right class=tdsinfo style=width:33%>
 <form method=GET action><input type=submit value="SELF REMOVE" class=links></form>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<form method=GET action><input type=submit value=LOGOUT class=links></form></td>
 </tr>
@@ -110,7 +110,7 @@ NO</td>
 <table cellpadding=0 cellspacing=0 border=0 class=nav>
 <tbody><tr valign=middle>
 <td align=left>
-<form method=GET action><input type=image src=data:image/png;base64, value alt class=fimg></form>&nbsp;<form method=GET action><input type=submit value=/ class=slinks> </form><form method=GET action><input type=submit value=sites class=slinks> / </form><form method=GET action><input type=submit value=abeille-potdemiel.fr class=slinks> / </form><form method=GET action><input type=submit value=www class=slinks> / </form><form method=GET action><input type=submit value=api class=slinks> / </form><form method=GET action><input type=submit value=v1 class=slinks> / </form><form method=GET action><input type=submit value="config%27%22%3E%3C25490%3E" class=slinks> / </form><form method=GET action><input type=submit value=admin class=slinks> </form> (<span class=rw>drwxr-xr-x</span>)</td>
+<form method=GET action><input type=image src=data:image/png;base64, value alt class=fimg></form>&nbsp;<form method=GET action><input type=submit value=/ class=slinks> </form><form method=GET action><input type=submit value=sites class=slinks> / </form><form method=GET action><input type=submit value=<?php echo FAKE_SITE_URL; ?> class=slinks> / </form><form method=GET action><input type=submit value=www class=slinks> / </form><form method=GET action><input type=submit value=api class=slinks> / </form><form method=GET action><input type=submit value=v1 class=slinks> / </form><form method=GET action><input type=submit value="config%27%22%3E%3C25490%3E" class=slinks> / </form><form method=GET action><input type=submit value=admin class=slinks> </form> (<span class=rw>drwxr-xr-x</span>)</td>
 </tr>
 </table>
 <table cellpadding=0 cellspacing=0 border=0 class=headnfo>
@@ -215,7 +215,7 @@ PORTSCAN</td>
 <select name=hsfunc class=size2>
 <option value=glob selected>glob</option>
 <option value=find>find</option>
-</select>:<input type=text name=shpath value=/sites/abeille-potdemiel.fr/www/uploads/api/v1/admin/ class=size3></td>
+</select>:<input type=text name=shpath value=/sites/<?php echo FAKE_SITE_URL; ?>/www/uploads/api/v1/admin/ class=size3></td>
 </tr>
 </table>
 <table cellpadding=0 cellspacing=0 border=0>
@@ -237,7 +237,7 @@ PORTSCAN</td>
 <td align=right class=tdlbl>
 <span style=font-size:9px;color:#333333;font-weight:bold>HOST:PORT RANGE&nbsp; </span></td>
 <td>
-<input type=text name=pscip value=190.192.12.121 class=size5>:<input type=text name=pscps value=0 class=size2>-<input type=text name=pscpe value=65535 class=size2><input type=submit value=Scan class=but2></td>
+<input type=text name=pscip value=<?php echo FAKE_SITE_IP; ?> class=size5>:<input type=text name=pscps value=0 class=size2>-<input type=text name=pscpe value=65535 class=size2><input type=submit value=Scan class=but2></td>
 </tr>
 </table>
 <table cellpadding=0 cellspacing=0 border=0>
@@ -304,7 +304,7 @@ MASS CODE INJECTOR</td>
 <select name=csfunc class=size2>
 <option value=glob selected>glob</option>
 <option value=find>find</option>
-</select>:<input type=text name=cpdir value="/sites/abeille-potdemiel.fr/www/api/v1/config%27%22%3E%3C25490%3E/admin/" class=size3></td>
+</select>:<input type=text name=cpdir value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config%27%22%3E%3C25490%3E/admin/" class=size3></td>
 </tr>
 <tr valign=middle>
 <td align=right class=tdlbl>
@@ -373,7 +373,7 @@ MASS CODE INJECTOR</td>
 <select name=isfunc class=size2>
 <option value=glob selected>glob</option>
 <option value=find>find</option>
-</select>:<input type=text name=injdir value="/sites/abeille-potdemiel.fr/www/api/v1/config%27%22%3E%3C25490%3E/admin/" class=size3></td>
+</select>:<input type=text name=injdir value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config%27%22%3E%3C25490%3E/admin/" class=size3></td>
 </tr>
 <tr valign=top>
 <td align=right class=tdlbl>
@@ -505,7 +505,7 @@ BRUTEFORCE / DICTIONARY ATTACK</td>
 <select name=dsfunc class=size2>
 <option value=glob selected>glob</option>
 <option value=find>find</option>
-</select>:<input type=text name=dvdir value="/sites/abeille-potdemiel.fr/www/api/v1/config%27%22%3E%3C25490%3E/admin/" class=size3></td>
+</select>:<input type=text name=dvdir value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config%27%22%3E%3C25490%3E/admin/" class=size3></td>
 </tr>
 <tr valign=middle>
 <td align=right class=tdlbl>
@@ -539,7 +539,7 @@ BRUTEFORCE / DICTIONARY ATTACK</td>
 <td align=right class=tdlbl>
 <span style=font-size:9px;color:#333333;font-weight:bold>HOST:PORT:SERVICE&nbsp; </span></td>
 <td>
-<input type=text name=brh value=190.192.12.121 class=size5>:<input type=text name=brp value class=size7>:<select name=bservice class=size5>
+<input type=text name=brh value=<?php echo FAKE_SITE_IP; ?> class=size5>:<input type=text name=brp value class=size7>:<select name=bservice class=size5>
 <option value=FTP selected>FTP</option>
 </select></td>
 </tr>

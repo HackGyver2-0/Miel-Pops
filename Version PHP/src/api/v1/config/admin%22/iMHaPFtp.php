@@ -73,8 +73,8 @@ function activate (name) {
 <table id="main">
 <tr>
 	<td colspan="7" id="directory">
-		<a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F">R&eacute;pertoire</a>:
-		<input type="text" name="dir" size="63" value="/sites/abeille-miel.fr/www/api/v1/config/admin%22/" onfocus="activate('directory')" />
+		<a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F">R&eacute;pertoire</a>:
+		<input type="text" name="dir" size="63" value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin%22/" onfocus="activate('directory')" />
 		<input type="submit" name="changedir" value="Changer" onfocus="activate('directory')" />
 	</td>
 </tr>
@@ -97,21 +97,21 @@ function activate (name) {
 </tr>
 <tr class="listing">
 	<th style="text-align: center; vertical-align: middle"><img src="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?image=smiley" alt="smiley" /></th>
-	<th class="filename"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F&amp;sort=filename&amp;reverse=true">Nom fichier</a></th>
-	<th class="size"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F&amp;sort=size">Taille</a></th>
-	<th class="permission_header"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F&amp;sort=permission">Droits</a></th>
-	<th class="owner"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F&amp;sort=owner">Propri&eacute;taire</a></th>
-	<th class="group"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F&amp;sort=group">Groupe</a></th>
+	<th class="filename"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F&amp;sort=filename&amp;reverse=true">Nom fichier</a></th>
+	<th class="size"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F&amp;sort=size">Taille</a></th>
+	<th class="permission_header"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F&amp;sort=permission">Droits</a></th>
+	<th class="owner"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F&amp;sort=owner">Propri&eacute;taire</a></th>
+	<th class="group"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F&amp;sort=group">Groupe</a></th>
 	<th class="G�revler">Fonctions</th>
 </tr>
 <tr class="listing">
 	<td class="checkbox"><input type="checkbox" name="checked0" value="true" onfocus="activate('other')" /></td>
-	<td class="filename" title="mtime: 28.02.25 10:01:40, atime: 28.02.25 10:01:40, ctime: 28.02.25 10:01:40"><img src="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?image=folder" alt="folder" /> [ <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F.">.</a> ]	<td class="size" title="4 kB">4096 B</td>
-	<td class="permission" title="40755"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?action=permission&amp;file=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F.&amp;dir=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F">drwxr-xr-x</a></td>
+	<td class="filename" title="mtime: 28.02.25 10:01:40, atime: 28.02.25 10:01:40, ctime: 28.02.25 10:01:40"><img src="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?image=folder" alt="folder" /> [ <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F.">.</a> ]	<td class="size" title="4 kB">4096 B</td>
+	<td class="permission" title="40755"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?action=permission&amp;file=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F.&amp;dir=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F">drwxr-xr-x</a></td>
 	<td class="owner" title="uid: 48">apache</td>
 	<td class="group" title="gid: 48">apache</td>
 	<td class="G�revler">
-		<input type="hidden" name="file0" value="/sites/abeille-miel.fr/www/api/v1/config/admin%22/." />
+		<input type="hidden" name="file0" value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin%22/." />
 		<select class="small" name="action0" size="1">
 		<option value="">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</option>
 		<option value="create_symlink">Cr&eacute;er lien symbolique</option>
@@ -124,12 +124,12 @@ function activate (name) {
 </tr>
 <tr class="listing">
 	<td class="checkbox"><input type="checkbox" name="checked1" value="true" onfocus="activate('other')" /></td>
-	<td class="filename" title="mtime: 28.02.25 09:59:30, atime: 28.02.25 09:59:31, ctime: 28.02.25 09:59:30"><img src="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?image=folder" alt="folder" /> [ <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F..">..</a> ]	<td class="size" title="4 kB">4096 B</td>
-	<td class="permission" title="40755"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?action=permission&amp;file=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F..&amp;dir=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F">drwxr-xr-x</a></td>
+	<td class="filename" title="mtime: 28.02.25 09:59:30, atime: 28.02.25 09:59:31, ctime: 28.02.25 09:59:30"><img src="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?image=folder" alt="folder" /> [ <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F..">..</a> ]	<td class="size" title="4 kB">4096 B</td>
+	<td class="permission" title="40755"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?action=permission&amp;file=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F..&amp;dir=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F">drwxr-xr-x</a></td>
 	<td class="owner" title="uid: 48">apache</td>
 	<td class="group" title="gid: 48">apache</td>
 	<td class="G�revler">
-		<input type="hidden" name="file1" value="/sites/abeille-miel.fr/www/api/v1/config/admin%22/.." />
+		<input type="hidden" name="file1" value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin%22/.." />
 		<select class="small" name="action1" size="1">
 		<option value="">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</option>
 		<option value="create_symlink">Cr&eacute;er lien symbolique</option>
@@ -142,12 +142,12 @@ function activate (name) {
 </tr>
 <tr class="listing">
 	<td class="checkbox"><input type="checkbox" name="checked2" value="true" onfocus="activate('other')" /></td>
-	<td class="filename" title="mtime: 28.02.25 10:01:19, atime: 28.02.25 10:01:25, ctime: 28.02.25 10:01:19"><img src="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?image=file" alt="file" /> <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?action=view&amp;file=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2FiMHaPFtp.php">iMHaPFtp.php</a>	<td class="size" title="52.5 kB">53740 B</td>
-	<td class="permission" title="100644"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?action=permission&amp;file=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2FiMHaPFtp.php&amp;dir=%2Fsites%2Fabeille-miel.fr%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F">-rw-r--r--</a></td>
+	<td class="filename" title="mtime: 28.02.25 10:01:19, atime: 28.02.25 10:01:25, ctime: 28.02.25 10:01:19"><img src="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?image=file" alt="file" /> <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?action=view&amp;file=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2FiMHaPFtp.php">iMHaPFtp.php</a>	<td class="size" title="52.5 kB">53740 B</td>
+	<td class="permission" title="100644"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?action=permission&amp;file=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2FiMHaPFtp.php&amp;dir=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2Fapi%2Fv1%2Fconfig%2Fadmin%2522%2F">-rw-r--r--</a></td>
 	<td class="owner" title="uid: 48">apache</td>
 	<td class="group" title="gid: 48">apache</td>
 	<td class="G�revler">
-		<input type="hidden" name="file2" value="/sites/abeille-miel.fr/www/api/v1/config/admin%22/iMHaPFtp.php" />
+		<input type="hidden" name="file2" value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin%22/iMHaPFtp.php" />
 		<select class="small" name="action2" size="1">
 		<option value="">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</option>
 		<option value="create_symlink">Cr&eacute;er lien symbolique</option>
@@ -166,7 +166,7 @@ function activate (name) {
 	<td colspan="6">
 		<input type="hidden" name="num" value="3" />
 		<input type="hidden" name="focus" value="" />
-		<input type="hidden" name="olddir" value="/sites/abeille-miel.fr/www/api/v1/config/admin%22/" />
+		<input type="hidden" name="olddir" value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin%22/" />
 		<select class="small" name="action_all" size="1">
 		<option value="">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</option>
 		<option value="Sil">Effacer</option>

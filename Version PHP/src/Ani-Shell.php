@@ -21,10 +21,10 @@ MielPops!
  </td>
  <td>
  <div class=header>
- Linux server1.super770.website 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64<br>
-Your IP : <?php echo $_SERVER['REMOTE_ADDR']; ?> <font color=silver>|</font> Server IP : 982.1.0.148 <br>
+ <?php echo FAKE_SITE_UNAME; ?><br>
+Your IP : <?php echo $_SERVER['REMOTE_ADDR']; ?> <font color=silver>|</font> Server IP : <?php echo FAKE_SITE_IP; ?> <br>
  Safe Mode : OFF<br>
- /sites/abeille-potdemiel.fr/www </div>
+ /sites/<?php echo FAKE_SITE_URL; ?>/www </div>
  </td>
  </tr>
  </tbody>
@@ -64,7 +64,7 @@ Your IP : <?php echo $_SERVER['REMOTE_ADDR']; ?> <font color=silver>|</font> Ser
  </center> <table id=margins>
  <tbody><tr>
  <form method=GET action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?> class=sf-hidden></form>
- <td width=100>PWD<td width=410><input name=dir class=cmd id=mainInput value=/sites/abeille-potdemiel.fr/www/></td>
+ <td width=100>PWD<td width=410><input name=dir class=cmd id=mainInput value=/sites/<?php echo FAKE_SITE_URL; ?>/www/></td>
  <td><input type=submit value=GO class=own></td>
  
  </tr>
@@ -80,1372 +80,1372 @@ Your IP : <?php echo $_SERVER['REMOTE_ADDR']; ?> <font color=silver>|</font> Ser
  <th width=100px class=header>Zip</th>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/index_admin_copy.php">index_admin_copy.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/index_admin_copy.php">index_admin_copy.php</a></td>
  <td class=info>38.59 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/index_admin_copy.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/index_admin_copy.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/index_admin_copy.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/index_admin_copy.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/index_admin_copy.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/index_admin_copy.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/wp-admin"><b>/wp-admin</b></a></td>
+ <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-admin"><b>/wp-admin</b></a></td>
  <td class=info>36.39 MB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/wp-admin">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/wp-admin">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/wp-admin">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-admin">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-admin">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-admin">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_conditions_editor.php">settings_conditions_editor.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_conditions_editor.php">settings_conditions_editor.php</a></td>
  <td class=info>62 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_conditions_editor.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_conditions_editor.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_conditions_editor.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_conditions_editor.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_conditions_editor.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_conditions_editor.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/ren_artisans.php">ren_artisans.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_artisans.php">ren_artisans.php</a></td>
  <td class=info>14.1 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/ren_artisans.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/ren_artisans.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/ren_artisans.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_artisans.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_artisans.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_artisans.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_display.php">settings_display.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_display.php">settings_display.php</a></td>
  <td class=info>115.69 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_display.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_display.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_display.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_display.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_display.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_display.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/wp-signup.php">wp-signup.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-signup.php">wp-signup.php</a></td>
  <td class=info>5.8 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/wp-signup.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/wp-signup.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/wp-signup.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-signup.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-signup.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-signup.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/orders-multistocks.php">orders-multistocks.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/orders-multistocks.php">orders-multistocks.php</a></td>
  <td class=info>35.75 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/orders-multistocks.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/orders-multistocks.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/orders-multistocks.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/orders-multistocks.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/orders-multistocks.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/orders-multistocks.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/payment"><b>/payment</b></a></td>
+ <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/payment"><b>/payment</b></a></td>
  <td class=info>210.56 KB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/payment">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/payment">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/payment">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/payment">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/payment">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/payment">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/transactions_pro.php">transactions_pro.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/transactions_pro.php">transactions_pro.php</a></td>
  <td class=info>37.82 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/transactions_pro.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/transactions_pro.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/transactions_pro.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/transactions_pro.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/transactions_pro.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/transactions_pro.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/.htaccess">.htaccess</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/.htaccess">.htaccess</a></td>
  <td class=info>5.39 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/.htaccess">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/.htaccess">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/.htaccess">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/.htaccess">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/.htaccess">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/.htaccess">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/ren_technics22.php">ren_technics22.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_technics22.php">ren_technics22.php</a></td>
  <td class=info>17.83 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/ren_technics22.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/ren_technics22.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/ren_technics22.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_technics22.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_technics22.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_technics22.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_display_turbo.php">settings_display_turbo.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_display_turbo.php">settings_display_turbo.php</a></td>
  <td class=info>22.26 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_display_turbo.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_display_turbo.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_display_turbo.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_display_turbo.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_display_turbo.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_display_turbo.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/positions-trading.php">positions-trading.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/positions-trading.php">positions-trading.php</a></td>
  <td class=info>85.25 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/positions-trading.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/positions-trading.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/positions-trading.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/positions-trading.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/positions-trading.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/positions-trading.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_autopilot_leads.php">settings_autopilot_leads.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_autopilot_leads.php">settings_autopilot_leads.php</a></td>
  <td class=info>21.58 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_autopilot_leads.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_autopilot_leads.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_autopilot_leads.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_autopilot_leads.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_autopilot_leads.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_autopilot_leads.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/contract-list.php">contract-list.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-list.php">contract-list.php</a></td>
  <td class=info>57.43 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/contract-list.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/contract-list.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/contract-list.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-list.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-list.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-list.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/index.php">index.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/index.php">index.php</a></td>
  <td class=info>2.05 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/index.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/index.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/index.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/index.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/index.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/index.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/cryptopack_upload_file.php">cryptopack_upload_file.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopack_upload_file.php">cryptopack_upload_file.php</a></td>
  <td class=info>5.88 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/cryptopack_upload_file.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/cryptopack_upload_file.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/cryptopack_upload_file.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopack_upload_file.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopack_upload_file.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopack_upload_file.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/multistock-investments.php">multistock-investments.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-investments.php">multistock-investments.php</a></td>
  <td class=info>42.13 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/multistock-investments.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/multistock-investments.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/multistock-investments.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-investments.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-investments.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-investments.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/cryptopacks-canceled.php">cryptopacks-canceled.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopacks-canceled.php">cryptopacks-canceled.php</a></td>
  <td class=info>25.67 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/cryptopacks-canceled.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/cryptopacks-canceled.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/cryptopacks-canceled.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopacks-canceled.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopacks-canceled.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopacks-canceled.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_siteparameters.php">settings_siteparameters.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_siteparameters.php">settings_siteparameters.php</a></td>
  <td class=info>15.38 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_siteparameters.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_siteparameters.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_siteparameters.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_siteparameters.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_siteparameters.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_siteparameters.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/cron.php">cron.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/cron.php">cron.php</a></td>
  <td class=info>48.11 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/cron.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/cron.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/cron.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/cron.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/cron.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/cron.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/scpi-investments-monitor.php">scpi-investments-monitor.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/scpi-investments-monitor.php">scpi-investments-monitor.php</a></td>
  <td class=info>27.87 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/scpi-investments-monitor.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/scpi-investments-monitor.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/scpi-investments-monitor.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/scpi-investments-monitor.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/scpi-investments-monitor.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/scpi-investments-monitor.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/test3.php">test3.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/test3.php">test3.php</a></td>
  <td class=info>1.16 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/test3.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/test3.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/test3.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/test3.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/test3.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/test3.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/contract-editor.php">contract-editor.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-editor.php">contract-editor.php</a></td>
  <td class=info>72.2 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/contract-editor.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/contract-editor.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/contract-editor.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-editor.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-editor.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-editor.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/sidebar_left_new.php">sidebar_left_new.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/sidebar_left_new.php">sidebar_left_new.php</a></td>
  <td class=info>43.84 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/sidebar_left_new.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/sidebar_left_new.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/sidebar_left_new.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/sidebar_left_new.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/sidebar_left_new.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/sidebar_left_new.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/leads-new.php">leads-new.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/leads-new.php">leads-new.php</a></td>
  <td class=info>27.54 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/leads-new.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/leads-new.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/leads-new.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/leads-new.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/leads-new.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/leads-new.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/header_trading.php">header_trading.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/header_trading.php">header_trading.php</a></td>
  <td class=info>18.09 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/header_trading.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/header_trading.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/header_trading.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/header_trading.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/header_trading.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/header_trading.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/translation.php">translation.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/translation.php">translation.php</a></td>
  <td class=info>20 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/translation.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/translation.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/translation.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/translation.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/translation.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/translation.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/platform-statistics.php">platform-statistics.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/platform-statistics.php">platform-statistics.php</a></td>
  <td class=info>15.8 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/platform-statistics.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/platform-statistics.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/platform-statistics.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/platform-statistics.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/platform-statistics.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/platform-statistics.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/modules"><b>/modules</b></a></td>
+ <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/modules"><b>/modules</b></a></td>
  <td class=info>58.11 MB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/modules">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/modules">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/modules">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/modules">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/modules">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/modules">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/sendmail.php">sendmail.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/sendmail.php">sendmail.php</a></td>
  <td class=info>55.29 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/sendmail.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/sendmail.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/sendmail.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/sendmail.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/sendmail.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/sendmail.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/animation.php">animation.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/animation.php">animation.php</a></td>
  <td class=info>1.54 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/animation.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/animation.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/animation.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/animation.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/animation.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/animation.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/Ani-Shell.php">Ani-Shell.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/Ani-Shell.php">Ani-Shell.php</a></td>
  <td class=info>26.84 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/Ani-Shell.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/Ani-Shell.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/Ani-Shell.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/Ani-Shell.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/Ani-Shell.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/Ani-Shell.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/wp-includes"><b>/wp-includes</b></a></td>
+ <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-includes"><b>/wp-includes</b></a></td>
  <td class=info>36.28 MB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/wp-includes">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/wp-includes">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/wp-includes">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-includes">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-includes">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-includes">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_wallet_adresses.php">settings_wallet_adresses.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_wallet_adresses.php">settings_wallet_adresses.php</a></td>
  <td class=info>44.62 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_wallet_adresses.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_wallet_adresses.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_wallet_adresses.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_wallet_adresses.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_wallet_adresses.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_wallet_adresses.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/registration-old.php">registration-old.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/registration-old.php">registration-old.php</a></td>
  <td class=info>12.47 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/registration-old.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/registration-old.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/registration-old.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/registration-old.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/registration-old.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/registration-old.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/trading.php">trading.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/trading.php">trading.php</a></td>
  <td class=info>31.95 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/trading.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/trading.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/trading.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/trading.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/trading.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/trading.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/wp-config.php">wp-config.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-config.php">wp-config.php</a></td>
  <td class=info>2.96 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/wp-config.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/wp-config.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/wp-config.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-config.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-config.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-config.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:green href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/language"><b>/language</b></a></td>
+ <td class=dir><a style=color:green href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/language"><b>/language</b></a></td>
  <td class=info>1.65 MB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/language">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/language">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/language">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/language">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/language">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/language">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/scpi-investments.php">scpi-investments.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/scpi-investments.php">scpi-investments.php</a></td>
  <td class=info>37.29 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/scpi-investments.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/scpi-investments.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/scpi-investments.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/scpi-investments.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/scpi-investments.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/scpi-investments.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/builder"><b>/builder</b></a></td>
+ <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/builder"><b>/builder</b></a></td>
  <td class=info>600.94 MB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/builder">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/builder">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/builder">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/builder">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/builder">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/builder">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_promotion_editor.php">settings_promotion_editor.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_promotion_editor.php">settings_promotion_editor.php</a></td>
  <td class=info>22.3 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_promotion_editor.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_promotion_editor.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_promotion_editor.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_promotion_editor.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_promotion_editor.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_promotion_editor.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/transactions.php">transactions.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/transactions.php">transactions.php</a></td>
  <td class=info>37.95 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/transactions.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/transactions.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/transactions.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/transactions.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/transactions.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/transactions.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/plans_upload_file.php">plans_upload_file.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/plans_upload_file.php">plans_upload_file.php</a></td>
  <td class=info>4.66 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/plans_upload_file.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/plans_upload_file.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/plans_upload_file.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/plans_upload_file.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/plans_upload_file.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/plans_upload_file.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/cryptopacks-customized.php">cryptopacks-customized.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopacks-customized.php">cryptopacks-customized.php</a></td>
  <td class=info>24.29 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/cryptopacks-customized.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/cryptopacks-customized.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/cryptopacks-customized.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopacks-customized.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopacks-customized.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopacks-customized.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/wp-login.php">wp-login.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-login.php">wp-login.php</a></td>
  <td class=info>11.01 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/wp-login.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/wp-login.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/wp-login.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-login.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-login.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-login.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:green href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/uploads"><b>/uploads</b></a></td>
+ <td class=dir><a style=color:green href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/uploads"><b>/uploads</b></a></td>
  <td class=info>829.12 MB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/uploads">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/uploads">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/uploads">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/uploads">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/uploads">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/uploads">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/ajax.php">ajax.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/ajax.php">ajax.php</a></td>
  <td class=info>669.07 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/ajax.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/ajax.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/ajax.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/ajax.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/ajax.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/ajax.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/contract-template.php">contract-template.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-template.php">contract-template.php</a></td>
  <td class=info>52.35 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/contract-template.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/contract-template.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/contract-template.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-template.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-template.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-template.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_client_popups.php">settings_client_popups.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_client_popups.php">settings_client_popups.php</a></td>
  <td class=info>52.34 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_client_popups.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_client_popups.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_client_popups.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_client_popups.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_client_popups.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_client_popups.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/invest-projects.php">invest-projects.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-projects.php">invest-projects.php</a></td>
  <td class=info>51.08 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/invest-projects.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/invest-projects.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/invest-projects.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-projects.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-projects.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-projects.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/aksinet.php">aksinet.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/aksinet.php">aksinet.php</a></td>
  <td class=info>4.22 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/aksinet.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/aksinet.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/aksinet.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/aksinet.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/aksinet.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/aksinet.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/registration.php">registration.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/registration.php">registration.php</a></td>
  <td class=info>6.06 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/registration.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/registration.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/registration.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/registration.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/registration.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/registration.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/investments.php">investments.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/investments.php">investments.php</a></td>
  <td class=info>42.72 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/investments.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/investments.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/investments.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/investments.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/investments.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/investments.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/withdrawal.php">withdrawal.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/withdrawal.php">withdrawal.php</a></td>
  <td class=info>38.76 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/withdrawal.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/withdrawal.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/withdrawal.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/withdrawal.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/withdrawal.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/withdrawal.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/real-estate-projects.php">real-estate-projects.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/real-estate-projects.php">real-estate-projects.php</a></td>
  <td class=info>51.75 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/real-estate-projects.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/real-estate-projects.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/real-estate-projects.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/real-estate-projects.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/real-estate-projects.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/real-estate-projects.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/inner_links.php">inner_links.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/inner_links.php">inner_links.php</a></td>
  <td class=info>7.48 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/inner_links.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/inner_links.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/inner_links.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/inner_links.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/inner_links.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/inner_links.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/voip_install.php">voip_install.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/voip_install.php">voip_install.php</a></td>
  <td class=info>3.17 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/voip_install.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/voip_install.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/voip_install.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/voip_install.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/voip_install.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/voip_install.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/CoinmarketcapSecuredAPI.php">CoinmarketcapSecuredAPI.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/CoinmarketcapSecuredAPI.php">CoinmarketcapSecuredAPI.php</a></td>
  <td class=info>1.82 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/CoinmarketcapSecuredAPI.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/CoinmarketcapSecuredAPI.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/CoinmarketcapSecuredAPI.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/CoinmarketcapSecuredAPI.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/CoinmarketcapSecuredAPI.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/CoinmarketcapSecuredAPI.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/contract-templates.php">contract-templates.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-templates.php">contract-templates.php</a></td>
  <td class=info>50.23 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/contract-templates.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/contract-templates.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/contract-templates.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-templates.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-templates.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/contract-templates.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/wp-blog-header.php">wp-blog-header.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-blog-header.php">wp-blog-header.php</a></td>
  <td class=info>5.81 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/wp-blog-header.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/wp-blog-header.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/wp-blog-header.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-blog-header.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-blog-header.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-blog-header.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/CoinmarketcapProAPI.php">CoinmarketcapProAPI.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/CoinmarketcapProAPI.php">CoinmarketcapProAPI.php</a></td>
  <td class=info>14.88 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/CoinmarketcapProAPI.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/CoinmarketcapProAPI.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/CoinmarketcapProAPI.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/CoinmarketcapProAPI.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/CoinmarketcapProAPI.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/CoinmarketcapProAPI.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/login.php">login.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/login.php">login.php</a></td>
  <td class=info>4.98 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/login.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/login.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/login.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/login.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/login.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/login.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/Classes"><b>/Classes</b></a></td>
+ <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/Classes"><b>/Classes</b></a></td>
  <td class=info>174.41 MB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/Classes">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/Classes">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/Classes">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/Classes">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/Classes">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/Classes">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/css_editor.php">css_editor.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/css_editor.php">css_editor.php</a></td>
  <td class=info>8.05 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/css_editor.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/css_editor.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/css_editor.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/css_editor.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/css_editor.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/css_editor.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/login-new.php">login-new.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/login-new.php">login-new.php</a></td>
  <td class=info>4.03 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/login-new.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/login-new.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/login-new.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/login-new.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/login-new.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/login-new.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/orders-invest.php">orders-invest.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/orders-invest.php">orders-invest.php</a></td>
  <td class=info>30.54 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/orders-invest.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/orders-invest.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/orders-invest.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/orders-invest.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/orders-invest.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/orders-invest.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/index_client.php">index_client.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/index_client.php">index_client.php</a></td>
  <td class=info>34 B</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/index_client.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/index_client.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/index_client.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/index_client.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/index_client.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/index_client.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/header.php">header.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/header.php">header.php</a></td>
  <td class=info>21.08 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/header.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/header.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/header.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/header.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/header.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/header.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/utilisateurs.php">utilisateurs.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/utilisateurs.php">utilisateurs.php</a></td>
  <td class=info>53.36 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/utilisateurs.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/utilisateurs.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/utilisateurs.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/utilisateurs.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/utilisateurs.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/utilisateurs.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/study_clients.php">study_clients.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/study_clients.php">study_clients.php</a></td>
  <td class=info>15.97 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/study_clients.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/study_clients.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/study_clients.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/study_clients.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/study_clients.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/study_clients.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/users-questions.php">users-questions.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/users-questions.php">users-questions.php</a></td>
  <td class=info>9.34 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/users-questions.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/users-questions.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/users-questions.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/users-questions.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/users-questions.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/users-questions.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/achats.php">achats.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/achats.php">achats.php</a></td>
  <td class=info>40.21 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/achats.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/achats.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/achats.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/achats.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/achats.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/achats.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_inc_display_tabs.php">settings_inc_display_tabs.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_display_tabs.php">settings_inc_display_tabs.php</a></td>
  <td class=info>2.97 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_inc_display_tabs.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_inc_display_tabs.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_inc_display_tabs.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_display_tabs.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_display_tabs.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_display_tabs.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/ren_technics.php">ren_technics.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_technics.php">ren_technics.php</a></td>
  <td class=info>51.35 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/ren_technics.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/ren_technics.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/ren_technics.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_technics.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_technics.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_technics.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/new"><b>/new</b></a></td>
+ <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/new"><b>/new</b></a></td>
  <td class=info>79.05 KB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/new">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/new">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/new">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/new">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/new">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/new">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/multistock-investments-copy.php">multistock-investments-copy.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-investments-copy.php">multistock-investments-copy.php</a></td>
  <td class=info>37.19 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/multistock-investments-copy.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/multistock-investments-copy.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/multistock-investments-copy.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-investments-copy.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-investments-copy.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-investments-copy.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_siteparameters_before.php">settings_siteparameters_before.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_siteparameters_before.php">settings_siteparameters_before.php</a></td>
  <td class=info>22.12 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_siteparameters_before.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_siteparameters_before.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_siteparameters_before.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_siteparameters_before.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_siteparameters_before.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_siteparameters_before.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/connection_abeille-potdemiel.fr.php">connection_abeille-potdemiel.fr.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/connection_<?php echo FAKE_SITE_URL; ?>.php">connection_<?php echo FAKE_SITE_URL; ?>.php</a></td>
  <td class=info>5.52 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/connection_abeille-potdemiel.fr.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/connection_abeille-potdemiel.fr.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/connection_abeille-potdemiel.fr.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/connection_<?php echo FAKE_SITE_URL; ?>.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/connection_<?php echo FAKE_SITE_URL; ?>.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/connection_<?php echo FAKE_SITE_URL; ?>.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_inc_topmenu.php">settings_inc_topmenu.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_topmenu.php">settings_inc_topmenu.php</a></td>
  <td class=info>7.54 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_inc_topmenu.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_inc_topmenu.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_inc_topmenu.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_topmenu.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_topmenu.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_topmenu.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_categories_invest.php">settings_categories_invest.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_categories_invest.php">settings_categories_invest.php</a></td>
  <td class=info>24.42 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_categories_invest.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_categories_invest.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_categories_invest.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_categories_invest.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_categories_invest.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_categories_invest.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/statistics.php">statistics.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/statistics.php">statistics.php</a></td>
  <td class=info>100.07 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/statistics.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/statistics.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/statistics.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/statistics.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/statistics.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/statistics.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/ren_technics2.php">ren_technics2.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_technics2.php">ren_technics2.php</a></td>
  <td class=info>41.65 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/ren_technics2.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/ren_technics2.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/ren_technics2.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_technics2.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_technics2.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_technics2.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/index_admin.php">index_admin.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/index_admin.php">index_admin.php</a></td>
  <td class=info>54.55 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/index_admin.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/index_admin.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/index_admin.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/index_admin.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/index_admin.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/index_admin.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/xmrlpc.php">xmrlpc.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/xmrlpc.php">xmrlpc.php</a></td>
  <td class=info>5.7 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/xmrlpc.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/xmrlpc.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/xmrlpc.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/xmrlpc.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/xmrlpc.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/xmrlpc.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/platform-statistics-handler.php">platform-statistics-handler.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/platform-statistics-handler.php">platform-statistics-handler.php</a></td>
  <td class=info>3.75 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/platform-statistics-handler.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/platform-statistics-handler.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/platform-statistics-handler.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/platform-statistics-handler.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/platform-statistics-handler.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/platform-statistics-handler.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_inc_common_js.php">settings_inc_common_js.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_common_js.php">settings_inc_common_js.php</a></td>
  <td class=info>5.71 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_inc_common_js.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_inc_common_js.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_inc_common_js.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_common_js.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_common_js.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_common_js.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/trading_settings.php">trading_settings.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/trading_settings.php">trading_settings.php</a></td>
  <td class=info>469.51 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/trading_settings.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/trading_settings.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/trading_settings.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/trading_settings.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/trading_settings.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/trading_settings.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/CoinmarketcapProAPI2.php">CoinmarketcapProAPI2.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/CoinmarketcapProAPI2.php">CoinmarketcapProAPI2.php</a></td>
  <td class=info>14.52 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/CoinmarketcapProAPI2.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/CoinmarketcapProAPI2.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/CoinmarketcapProAPI2.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/CoinmarketcapProAPI2.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/CoinmarketcapProAPI2.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/CoinmarketcapProAPI2.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/what_to_show_on_platform.php">what_to_show_on_platform.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/what_to_show_on_platform.php">what_to_show_on_platform.php</a></td>
  <td class=info>18.09 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/what_to_show_on_platform.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/what_to_show_on_platform.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/what_to_show_on_platform.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/what_to_show_on_platform.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/what_to_show_on_platform.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/what_to_show_on_platform.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/sidebar_left.php">sidebar_left.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/sidebar_left.php">sidebar_left.php</a></td>
  <td class=info>120.09 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/sidebar_left.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/sidebar_left.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/sidebar_left.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/sidebar_left.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/sidebar_left.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/sidebar_left.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/client-contract-list.php">client-contract-list.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/client-contract-list.php">client-contract-list.php</a></td>
  <td class=info>18.02 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/client-contract-list.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/client-contract-list.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/client-contract-list.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/client-contract-list.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/client-contract-list.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/client-contract-list.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/rate.php">rate.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/rate.php">rate.php</a></td>
  <td class=info>2.2 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/rate.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/rate.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/rate.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/rate.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/rate.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/rate.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/invest-project-investments-monitor.php">invest-project-investments-monitor.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-investments-monitor.php">invest-project-investments-monitor.php</a></td>
  <td class=info>28.19 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/invest-project-investments-monitor.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/invest-project-investments-monitor.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/invest-project-investments-monitor.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-investments-monitor.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-investments-monitor.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-investments-monitor.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/copy_languages.php">copy_languages.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/copy_languages.php">copy_languages.php</a></td>
  <td class=info>3.08 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/copy_languages.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/copy_languages.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/copy_languages.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/copy_languages.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/copy_languages.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/copy_languages.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/blockchain.php">blockchain.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/blockchain.php">blockchain.php</a></td>
  <td class=info>7.61 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/blockchain.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/blockchain.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/blockchain.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/blockchain.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/blockchain.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/blockchain.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/users-categories.php">users-categories.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/users-categories.php">users-categories.php</a></td>
  <td class=info>9.16 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/users-categories.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/users-categories.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/users-categories.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/users-categories.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/users-categories.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/users-categories.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/prospect.php">prospect.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/prospect.php">prospect.php</a></td>
  <td class=info>124.63 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/prospect.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/prospect.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/prospect.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/prospect.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/prospect.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/prospect.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/ren_calendar.php">ren_calendar.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_calendar.php">ren_calendar.php</a></td>
  <td class=info>23.22 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/ren_calendar.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/ren_calendar.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/ren_calendar.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_calendar.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_calendar.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/ren_calendar.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_trading.php">settings_trading.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_trading.php">settings_trading.php</a></td>
  <td class=info>190.12 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_trading.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_trading.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_trading.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_trading.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_trading.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_trading.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/api_voip.php">api_voip.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/api_voip.php">api_voip.php</a></td>
  <td class=info>15.99 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/api_voip.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/api_voip.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/api_voip.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/api_voip.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/api_voip.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/api_voip.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_admin.php">settings_admin.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_admin.php">settings_admin.php</a></td>
  <td class=info>59.25 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_admin.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_admin.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_admin.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_admin.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_admin.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_admin.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_blocks_editor.php">settings_blocks_editor.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_blocks_editor.php">settings_blocks_editor.php</a></td>
  <td class=info>45.82 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_blocks_editor.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_blocks_editor.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_blocks_editor.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_blocks_editor.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_blocks_editor.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_blocks_editor.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_inc_header.php">settings_inc_header.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_header.php">settings_inc_header.php</a></td>
  <td class=info>2.29 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_inc_header.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_inc_header.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_inc_header.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_header.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_header.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_header.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/calendar_copy.php">calendar_copy.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/calendar_copy.php">calendar_copy.php</a></td>
  <td class=info>9.59 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/calendar_copy.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/calendar_copy.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/calendar_copy.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/calendar_copy.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/calendar_copy.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/calendar_copy.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/calendar_ren.php">calendar_ren.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/calendar_ren.php">calendar_ren.php</a></td>
  <td class=info>12.38 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/calendar_ren.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/calendar_ren.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/calendar_ren.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/calendar_ren.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/calendar_ren.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/calendar_ren.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/assets"><b>/assets</b></a></td>
+ <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/assets"><b>/assets</b></a></td>
  <td class=info>178.77 MB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/assets">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/assets">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/assets">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/assets">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/assets">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/assets">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/archiver.php">archiver.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/archiver.php">archiver.php</a></td>
  <td class=info>37.88 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/archiver.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/archiver.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/archiver.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/archiver.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/archiver.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/archiver.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/autopilot_stream.php">autopilot_stream.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/autopilot_stream.php">autopilot_stream.php</a></td>
  <td class=info>3.38 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/autopilot_stream.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/autopilot_stream.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/autopilot_stream.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/autopilot_stream.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/autopilot_stream.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/autopilot_stream.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/client"><b>/client</b></a></td>
+ <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/client"><b>/client</b></a></td>
  <td class=info>138.73 MB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/client">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/client">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/client">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/client">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/client">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/client">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/values.php">values.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/values.php">values.php</a></td>
  <td class=info>14.18 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/values.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/values.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/values.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/values.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/values.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/values.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/cryptopacks.php">cryptopacks.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopacks.php">cryptopacks.php</a></td>
  <td class=info>50.91 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/cryptopacks.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/cryptopacks.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/cryptopacks.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopacks.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopacks.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/cryptopacks.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/equities"><b>/equities</b></a></td>
+ <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/equities"><b>/equities</b></a></td>
  <td class=info>26.51 KB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/equities">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/equities">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/equities">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/equities">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/equities">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/equities">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/plans-turbo.php">plans-turbo.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/plans-turbo.php">plans-turbo.php</a></td>
  <td class=info>47.69 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/plans-turbo.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/plans-turbo.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/plans-turbo.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/plans-turbo.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/plans-turbo.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/plans-turbo.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_categories_scpi.php">settings_categories_scpi.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_categories_scpi.php">settings_categories_scpi.php</a></td>
  <td class=info>23.07 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_categories_scpi.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_categories_scpi.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_categories_scpi.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_categories_scpi.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_categories_scpi.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_categories_scpi.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/leads.php">leads.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/leads.php">leads.php</a></td>
  <td class=info>77.41 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/leads.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/leads.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/leads.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/leads.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/leads.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/leads.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/mail.php">mail.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/mail.php">mail.php</a></td>
  <td class=info>330 B</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/mail.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/mail.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/mail.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/mail.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/mail.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/mail.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/getthumb.php">getthumb.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/getthumb.php">getthumb.php</a></td>
  <td class=info>7.79 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/getthumb.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/getthumb.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/getthumb.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/getthumb.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/getthumb.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/getthumb.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/header_dark.php">header_dark.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/header_dark.php">header_dark.php</a></td>
  <td class=info>18.3 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/header_dark.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/header_dark.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/header_dark.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/header_dark.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/header_dark.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/header_dark.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_inc_htmlhead.php">settings_inc_htmlhead.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_htmlhead.php">settings_inc_htmlhead.php</a></td>
  <td class=info>3.57 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_inc_htmlhead.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_inc_htmlhead.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_inc_htmlhead.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_htmlhead.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_htmlhead.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_inc_htmlhead.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/invest-project-details-pdf.php">invest-project-details-pdf.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-details-pdf.php">invest-project-details-pdf.php</a></td>
  <td class=info>7.96 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/invest-project-details-pdf.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/invest-project-details-pdf.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/invest-project-details-pdf.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-details-pdf.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-details-pdf.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-details-pdf.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/projects.php">projects.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/projects.php">projects.php</a></td>
  <td class=info>48.49 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/projects.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/projects.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/projects.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/projects.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/projects.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/projects.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/invest-project-investments.php">invest-project-investments.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-investments.php">invest-project-investments.php</a></td>
  <td class=info>39.48 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/invest-project-investments.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/invest-project-investments.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/invest-project-investments.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-investments.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-investments.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-investments.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/app.php">app.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/app.php">app.php</a></td>
  <td class=info>3.44 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/app.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/app.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/app.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/app.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/app.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/app.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_access.php">settings_access.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_access.php">settings_access.php</a></td>
  <td class=info>40.11 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_access.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_access.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_access.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_access.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_access.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_access.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/404.php">404.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/404.php">404.php</a></td>
  <td class=info>886 B</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/404.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/404.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/404.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/404.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/404.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/404.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/config.php">config.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/config.php">config.php</a></td>
  <td class=info>732.28 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/config.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/config.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/config.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/config.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/config.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/config.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/ipcs"><b>/ipcs</b></a></td>
+ <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/ipcs"><b>/ipcs</b></a></td>
  <td class=info>7.58 MB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/ipcs">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/ipcs">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/ipcs">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/ipcs">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/ipcs">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/ipcs">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/empty.php">empty.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/empty.php">empty.php</a></td>
  <td class=info>5.68 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/empty.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/empty.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/empty.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/empty.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/empty.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/empty.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_preconfiguration.php">settings_preconfiguration.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_preconfiguration.php">settings_preconfiguration.php</a></td>
  <td class=info>7.4 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_preconfiguration.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_preconfiguration.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_preconfiguration.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_preconfiguration.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_preconfiguration.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_preconfiguration.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_banners_editor.php">settings_banners_editor.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_banners_editor.php">settings_banners_editor.php</a></td>
  <td class=info>35.69 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_banners_editor.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_banners_editor.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_banners_editor.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_banners_editor.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_banners_editor.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_banners_editor.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/plans.php">plans.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/plans.php">plans.php</a></td>
  <td class=info>47.44 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/plans.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/plans.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/plans.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/plans.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/plans.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/plans.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/real-estate-project-details.php">real-estate-project-details.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/real-estate-project-details.php">real-estate-project-details.php</a></td>
  <td class=info>45.13 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/real-estate-project-details.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/real-estate-project-details.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/real-estate-project-details.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/real-estate-project-details.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/real-estate-project-details.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/real-estate-project-details.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_menu.php">settings_menu.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_menu.php">settings_menu.php</a></td>
  <td class=info>55.37 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_menu.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_menu.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_menu.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_menu.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_menu.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_menu.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/products_fp.php">products_fp.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/products_fp.php">products_fp.php</a></td>
  <td class=info>31.45 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/products_fp.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/products_fp.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/products_fp.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/products_fp.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/products_fp.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/products_fp.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/users_popup.php">users_popup.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/users_popup.php">users_popup.php</a></td>
  <td class=info>280.6 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/users_popup.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/users_popup.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/users_popup.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/users_popup.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/users_popup.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/users_popup.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/orders-ipcs.php">orders-ipcs.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/orders-ipcs.php">orders-ipcs.php</a></td>
  <td class=info>31.08 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/orders-ipcs.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/orders-ipcs.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/orders-ipcs.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/orders-ipcs.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/orders-ipcs.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/orders-ipcs.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings.php">settings.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings.php">settings.php</a></td>
  <td class=info>13.92 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/invest-project-details.php">invest-project-details.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-details.php">invest-project-details.php</a></td>
  <td class=info>46.38 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/invest-project-details.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/invest-project-details.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/invest-project-details.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-details.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-details.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/invest-project-details.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/positions-trading2.php">positions-trading2.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/positions-trading2.php">positions-trading2.php</a></td>
  <td class=info>72.2 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/positions-trading2.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/positions-trading2.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/positions-trading2.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/positions-trading2.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/positions-trading2.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/positions-trading2.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_formation.php">settings_formation.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_formation.php">settings_formation.php</a></td>
  <td class=info>20.78 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_formation.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_formation.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_formation.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_formation.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_formation.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_formation.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/test2.php">test2.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/test2.php">test2.php</a></td>
  <td class=info>32.52 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/test2.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/test2.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/test2.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/test2.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/test2.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/test2.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/real-estate-project-details-pdf.php">real-estate-project-details-pdf.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/real-estate-project-details-pdf.php">real-estate-project-details-pdf.php</a></td>
  <td class=info>7.87 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/real-estate-project-details-pdf.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/real-estate-project-details-pdf.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/real-estate-project-details-pdf.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/real-estate-project-details-pdf.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/real-estate-project-details-pdf.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/real-estate-project-details-pdf.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/api.php">api.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/api.php">api.php</a></td>
  <td class=info>5.7 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/api.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/api.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/api.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/api.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/api.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/api.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:green href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/wp-content"><b>/wp-content</b></a></td>
+ <td class=dir><a style=color:green href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-content"><b>/wp-content</b></a></td>
  <td class=info>16.2 KB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/wp-content">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/wp-content">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/wp-content">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-content">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-content">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-content">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/robots.txt">robots.txt</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/robots.txt">robots.txt</a></td>
  <td class=info>830 B</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/robots.txt">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/robots.txt">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/robots.txt">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/robots.txt">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/robots.txt">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/robots.txt">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/m_template.php">m_template.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/m_template.php">m_template.php</a></td>
  <td class=info>4.14 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/m_template.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/m_template.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/m_template.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/m_template.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/m_template.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/m_template.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/users-status.php">users-status.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/users-status.php">users-status.php</a></td>
  <td class=info>9.25 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/users-status.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/users-status.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/users-status.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/users-status.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/users-status.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/users-status.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/footer.php">footer.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/footer.php">footer.php</a></td>
  <td class=info>6.83 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/footer.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/footer.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/footer.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/footer.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/footer.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/footer.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/turbo-trading.php">turbo-trading.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/turbo-trading.php">turbo-trading.php</a></td>
  <td class=info>108.65 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/turbo-trading.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/turbo-trading.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/turbo-trading.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/turbo-trading.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/turbo-trading.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/turbo-trading.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:green href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/favicon.ico">favicon.ico</a></td>
+ <td class=file><a style=color:green href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/favicon.ico">favicon.ico</a></td>
  <td class=info>113.31 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/favicon.ico">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/favicon.ico">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/favicon.ico">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/favicon.ico">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/favicon.ico">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/favicon.ico">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/voip-alpha-1.php">voip-alpha-1.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/voip-alpha-1.php">voip-alpha-1.php</a></td>
  <td class=info>9.13 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/voip-alpha-1.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/voip-alpha-1.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/voip-alpha-1.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/voip-alpha-1.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/voip-alpha-1.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/voip-alpha-1.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/restricted-access.php">restricted-access.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/restricted-access.php">restricted-access.php</a></td>
  <td class=info>5.66 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/restricted-access.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/restricted-access.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/restricted-access.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/restricted-access.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/restricted-access.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/restricted-access.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/del"><b>/del</b></a></td>
+ <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/del"><b>/del</b></a></td>
  <td class=info>84.46 KB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/del">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/del">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/del">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/del">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/del">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/del">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/multistock-investments-monitor.php">multistock-investments-monitor.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-investments-monitor.php">multistock-investments-monitor.php</a></td>
  <td class=info>27.87 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/multistock-investments-monitor.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/multistock-investments-monitor.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/multistock-investments-monitor.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-investments-monitor.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-investments-monitor.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-investments-monitor.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/calendar.php">calendar.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/calendar.php">calendar.php</a></td>
  <td class=info>12.31 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/calendar.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/calendar.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/calendar.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/calendar.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/calendar.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/calendar.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/wp-trackback.php">wp-trackback.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-trackback.php">wp-trackback.php</a></td>
  <td class=info>5.8 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/wp-trackback.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/wp-trackback.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/wp-trackback.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-trackback.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-trackback.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-trackback.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_restrict_access.php">settings_restrict_access.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_restrict_access.php">settings_restrict_access.php</a></td>
  <td class=info>9.02 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_restrict_access.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_restrict_access.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_restrict_access.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_restrict_access.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_restrict_access.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_restrict_access.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/getChartData.php">getChartData.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/getChartData.php">getChartData.php</a></td>
  <td class=info>16.04 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/getChartData.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/getChartData.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/getChartData.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/getChartData.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/getChartData.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/getChartData.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/trading_commissions.php">trading_commissions.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/trading_commissions.php">trading_commissions.php</a></td>
  <td class=info>19.15 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/trading_commissions.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/trading_commissions.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/trading_commissions.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/trading_commissions.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/trading_commissions.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/trading_commissions.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/add_to_fond.php">add_to_fond.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/add_to_fond.php">add_to_fond.php</a></td>
  <td class=info>39.94 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/add_to_fond.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/add_to_fond.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/add_to_fond.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/add_to_fond.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/add_to_fond.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/add_to_fond.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/cash_version.php">cash_version.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/cash_version.php">cash_version.php</a></td>
  <td class=info>40 B</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/cash_version.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/cash_version.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/cash_version.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/cash_version.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/cash_version.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/cash_version.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/apiMarketing.php">apiMarketing.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/apiMarketing.php">apiMarketing.php</a></td>
  <td class=info>8.91 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/apiMarketing.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/apiMarketing.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/apiMarketing.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/apiMarketing.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/apiMarketing.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/apiMarketing.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/forgot-password.php">forgot-password.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/forgot-password.php">forgot-password.php</a></td>
  <td class=info>7.64 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/forgot-password.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/forgot-password.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/forgot-password.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/forgot-password.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/forgot-password.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/forgot-password.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/multistock-interests-monitor.php">multistock-interests-monitor.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-interests-monitor.php">multistock-interests-monitor.php</a></td>
  <td class=info>22.29 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/multistock-interests-monitor.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/multistock-interests-monitor.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/multistock-interests-monitor.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-interests-monitor.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-interests-monitor.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/multistock-interests-monitor.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/start.php">start.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/start.php">start.php</a></td>
  <td class=info>1.08 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/start.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/start.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/start.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/start.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/start.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/start.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/wp-comments-post.php">wp-comments-post.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-comments-post.php">wp-comments-post.php</a></td>
  <td class=info>5.79 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/wp-comments-post.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/wp-comments-post.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/wp-comments-post.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-comments-post.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-comments-post.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/wp-comments-post.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_funds.php">settings_funds.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_funds.php">settings_funds.php</a></td>
  <td class=info>22.38 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_funds.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_funds.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_funds.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_funds.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_funds.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_funds.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/settings_testimonials_editor.php">settings_testimonials_editor.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_testimonials_editor.php">settings_testimonials_editor.php</a></td>
  <td class=info>20.57 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/settings_testimonials_editor.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/settings_testimonials_editor.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/settings_testimonials_editor.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_testimonials_editor.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_testimonials_editor.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/settings_testimonials_editor.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/abeille-potdemiel.fr/www/achats_fp.php">achats_fp.php</a></td>
+ <td class=file><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?open=/sites/<?php echo FAKE_SITE_URL; ?>/www/achats_fp.php">achats_fp.php</a></td>
  <td class=info>33.09 KB</td>
  <td class=info>-rwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/abeille-potdemiel.fr/www/achats_fp.php">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/achats_fp.php">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/achats_fp.php">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete=/sites/<?php echo FAKE_SITE_URL; ?>/www/achats_fp.php">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/achats_fp.php">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/achats_fp.php">Download (zip)</a></td>
  </tr>
  <tr>
- <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/abeille-potdemiel.fr/www/templates"><b>/templates</b></a></td>
+ <td class=dir><a style=color:yellow href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/templates"><b>/templates</b></a></td>
  <td class=info>2.58 MB</td>
  <td class=info>drwxrwxr-x</td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/abeille-potdemiel.fr/www/templates">Delete</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/abeille-potdemiel.fr/www/templates">Rename</a></td>
- <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/abeille-potdemiel.fr/www/templates">Download (zip)</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?delete_dir=/sites/<?php echo FAKE_SITE_URL; ?>/www/templates">Delete</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?rename=/sites/<?php echo FAKE_SITE_URL; ?>/www/templates">Rename</a></td>
+ <td class=info><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?zip=/sites/<?php echo FAKE_SITE_URL; ?>/www/templates">Download (zip)</a></td>
  </tr>
  </table>
  

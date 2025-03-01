@@ -97,7 +97,7 @@ function pinUp(URL) {
 			<td valign="top" width="70%">
 				<h2>. Hima . </h2>
 				<div><b>Operative System</b>: Linux</div>
-				<div><b>Uname</b>: server1.super770.website 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64</div>
+				<div><b>Uname</b>: <?php echo FAKE_SITE_UNAME; ?></div>
 				<div><b>PHP</b>: 7.3.33</div>
 				<div><b>S4f3 M0d3</b>: 
 				OFF				</div>
@@ -120,7 +120,7 @@ function pinUp(URL) {
 					Output:					<br>
 					<textarea class="output" readonly="readonly"></textarea></p>
 					<input type="hidden" name="cmdcheck" value="1">
-					<input type="hidden" name="keepdir" value="/sites/abeille-miel.fr/www/api/v1/config/service">
+					<input type="hidden" name="keepdir" value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/service">
 					</form>
 				</div>
 			</td>
@@ -128,7 +128,7 @@ function pinUp(URL) {
 				<div class="field">
 					<fieldset>
 						<legend>Ch4ng3 D!r3ct0ry</legend>
-						<div>Curr3nt D!r3ct0ry: <i>/sites/abeille-miel.fr/www/api/v1/config/service</i></div>
+						<div>Curr3nt D!r3ct0ry: <i>/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/service</i></div>
 												<form name="chdir" method="get" action="">
 							<input type="text" class="directory" name="changedir">
 							<input type="hidden" name="dircheck" value="1">
@@ -141,7 +141,7 @@ function pinUp(URL) {
 						<legend>Upl04d a F!l3</legend>
 												<form name="upfile" enctype="multipart/form-data" method="get" action="">
 							<div>Directory:</div>
-							<div><input type="text" class="directory" name="upfiledir" value="/sites/abeille-miel.fr/www/api/v1/config/service"></div>
+							<div><input type="text" class="directory" name="upfiledir" value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/service"></div>
 							<div>Choose File:</div>
 							<div><input type="file" class="directory" name="upfile"></div>
 							<div style="margin-top: 3px;"><input type="submit" name="submit" class="submit" value="Upload"></div>
@@ -153,7 +153,7 @@ function pinUp(URL) {
 						<legend>Cr34t3 N3w F!l3</legend>
 												<form name="mkfile" method="get" action="">
 							<div>File name:</div>
-							<div><input type="text" class="directory" name="createfile" value="/sites/abeille-miel.fr/www/api/v1/config/service/"></div>
+							<div><input type="text" class="directory" name="createfile" value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/service/"></div>
 							<div>File content:</div>
 							<div><textarea class="output" name="createfilecnt" style="height: 150px;"></textarea></div>
 							<div><input type="submit" name="submit" class="submit" value="Create"></div>

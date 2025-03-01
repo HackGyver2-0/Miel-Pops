@@ -44,12 +44,12 @@ MielPops!
  <tr>
  <td colspan=7 align=left><br>
  <ol>
- <b><font color=#830000>1. OS - </font></b><font color=#830000>Linux server1.super770.website 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64</font><br><br>
+ <b><font color=#830000>1. OS - </font></b><font color=#830000><?php echo FAKE_SITE_UNAME; ?></font><br><br>
  <b><font color=#830000>2. Версия PHP - </font></b><font color=#830000>7.3.33</font><br><br>
  <b><font color=#830000>3.</font></b><font color=#830000> <b><font color=#830000>User</font></b> - apache <b><font color=#830000>|| User ID</font></b> - 48 <b><font color=#830000>|| Group ID</font></b> - 48</font><br><br>
  <b><font color=#830000>4. Server Software - </font></b><font color=#830000>Apache</font><br><br>
  <b><font color=#830000>5. Request Method - </font></b><font color=#830000>GET</font><br><br>
- <b><font color=#830000>6. Server IP - </font></b><font color=#830000>190.190.1.129</font><br><br>
+ <b><font color=#830000>6. Server IP - </font></b><font color=#830000><?php echo FAKE_SITE_IP; ?></font><br><br>
  <b><font color=#830000>7. Your IP - </font></b><font color=#830000><?php echo $_SERVER['REMOTE_ADDR']; ?></font><br><br>
  <b><font color=#830000>8. X Forwarded For IP - </font></b><font color=#830000></font><br><br>
 </ol></td>

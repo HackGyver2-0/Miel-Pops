@@ -1,12 +1,18 @@
 <?php
-
 error_reporting(E_ALL & ~E_NOTICE);
 
+// BDD
 const DB_HOST = 'localhost';
 const DB_USER = 'mielpops';
 const DB_PASS = 'mielpops';
 const DB_NAME = 'mielpops';
 
+// Config page de trappes
+const FAKE_SITE_URL = "abeille-potdemiel.fr"; // Une fausse URL pour définire des informations dans les backdoor fictives.
+const FAKE_SITE_IP = "198.10.140.73";  // Une fausse IP pour définire des informations dans les backdoor fictives.
+const FAKE_SITE_UNAME = "Linux server1.super770.website 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64"; // Un faux UNAME -a pour définire des informations dans les backdoor fictives.
+
+// Notification telegram
 define('TELEGRAM_NOTIFICATIONS', false); // false pour désactiver, true pour activé
 define('TELEGRAM_BOT_TOKEN', 'TON_BOT_TOKEN');
 define('TELEGRAM_CHAT_ID', 'TON_CHAT_ID');

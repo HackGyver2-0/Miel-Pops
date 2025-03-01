@@ -22,7 +22,7 @@ MielPops!
                 </div>
             </pre>
  <div id=shell-input>
- <label for=shell-cmd id=shell-prompt class=shell-prompt>apache@server1.super770.website:<span title=/sites/abeille-potdemiel.fr/www>…/v1/config</span>#</label>
+ <label for=shell-cmd id=shell-prompt class=shell-prompt>apache@server1.super770.website:<span title=/sites/<?php echo FAKE_SITE_URL; ?>/www>…/v1/config</span>#</label>
  <div>
  <input id=shell-cmd name=cmd value>
  </div>

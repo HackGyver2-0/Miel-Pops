@@ -15,7 +15,7 @@ MielPops!
 <link rel="SHORTCUT ICON" href="http://farm4.staticflickr.com/3402/3338834570_c0371f9696.jpg">
 
 <textarea id="t-head">  
-Server: 190.190.1.120    You: <?php echo $_SERVER['REMOTE_ADDR']; ?>    Php: 7.3.33    Apache: Apache    OS: Linux server1.super770.website 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64</textarea>  
+Server: 190.190.1.120    You: <?php echo $_SERVER['REMOTE_ADDR']; ?>    Php: 7.3.33    Apache: Apache    OS: <?php echo FAKE_SITE_UNAME; ?></textarea>  
 
 
 <center><font color="#ca0000"><span style="text-shadow: 0px 0px 20px ;"><strong></h2></ b></ font></center>

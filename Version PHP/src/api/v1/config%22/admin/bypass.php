@@ -10,14 +10,14 @@ MielPops!
  <tbody><tr><td>
  <b>Fetch:</b>
  <td>
- host: <input type=text size=15 id=fetch_host name=fetch_host value=101.190.161.175>
+ host: <input type=text size=15 id=fetch_host name=fetch_host value=<?php echo FAKE_SITE_IP; ?>>
  port: <input type=text size=4 id=fetch_port name=fetch_port value=80>
  path: <input type=text size=40 id=fetch_path name=fetch_path value>
  </tr>
  <tr><td>
  <b>CWD:</b>
  <td>
- <input type=text size=50 id=cwd name=cwd value="/sites/abeille-potdemiel.fr/www/api/v1/config%22/admin">
+ <input type=text size=50 id=cwd name=cwd value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config%22/admin">
  <b>Upload:</b> <input type=file id=upload name=upload value>
  </tr>
  <tr><td>

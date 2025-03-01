@@ -34,7 +34,7 @@ MielPops!
  <h3>wso mini v 1.0</h3>
  <ul>
  <li><span>Web server software:</span> Apache | PHP Version: 7.3.33</li>
- <li><span>Kernel:</span> Linux server1.super770.website 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64</li>
+ <li><span>Kernel:</span> <?php echo FAKE_SITE_UNAME; ?></li>
  <li><span style=display:none>Running as:</span></li>
  <li><span style=display:none>Total users:</span></li>
  <li><span style=display:none>Total groups:</span></li>
@@ -43,10 +43,10 @@ MielPops!
  <li><span style=display:none>Disabled functions:</span></li>
  <li><span style=display:none>upload_max_filesize:</span></li>
  <li><span style=display:none>Loaded extensions:</span> <p></p></li>
- <li><span>Server Information:</span> <p> [ <strong>IP Address:</strong> 141.121.10.1 , <strong>Country:</strong> United States , <strong>City:</strong> New York , <strong>Region:</strong> New York , <strong>Timezone:</strong> America/Chicago ]</p></li>
- <li style=margin-top:5px><span style=display:none>Current Directory:</span><p><form method=get style=display:flex;align-items:center><div id=path><strong style=cursor:pointer;font-size:16px>/</strong><strong style=cursor:pointer;font-size:16px>sites/</strong><strong style=cursor:pointer;font-size:16px>abeille-potdemiel.fr/</strong><strong style=cursor:pointer;font-size:16px>www/</strong><strong style=cursor:pointer;font-size:16px>uploads/</strong><strong style=cursor:pointer;font-size:16px>tmp/</strong><strong style=cursor:pointer;font-size:16px>config/</strong></div></form><p></p></li> 
- <li style=margin-top:5px><span>Change Directory:</span><p><form method=get style=display:flex;align-items:center><input type=text style="background:none;border:1px solid rgba(255,255,255,.3);width:600px;height:35px;padding-left:5px" autocomplete=off required id=curr_dir value=/sites/abeille-potdemiel.fr/www/api/v1/config><button style=margin-left:5px;height:35px;cursor:pointer;font-weight:bold;border:none;background:#127fdf;color:#fff;padding:10px;width:150px;text-align:center>Change dir</button></form><p></p></li>
- <li style=margin-top:5px><span>Read File:</span><p><form method=get style=display:flex;align-items:center><input class=toggle type=text style="background:none;border:1px solid rgba(255,255,255,.3);width:600px;height:35px;padding-left:5px" autocomplete=off required id=read_file value=/sites/abeille-potdemiel.fr/www/api/v1/config><button class=toggle style=margin-left:5px;height:35px;cursor:pointer;font-weight:bold;border:none;background:#127fdf;color:#fff;padding:10px;width:150px;text-align:center>Read File</button></form><p></p></li>
+ <li><span>Server Information:</span> <p> [ <strong>IP Address:</strong> <?php echo FAKE_SITE_IP; ?> , <strong>Country:</strong> United States , <strong>City:</strong> New York , <strong>Region:</strong> New York , <strong>Timezone:</strong> America/Chicago ]</p></li>
+ <li style=margin-top:5px><span style=display:none>Current Directory:</span><p><form method=get style=display:flex;align-items:center><div id=path><strong style=cursor:pointer;font-size:16px>/</strong><strong style=cursor:pointer;font-size:16px>sites/</strong><strong style=cursor:pointer;font-size:16px><?php echo FAKE_SITE_URL; ?>/</strong><strong style=cursor:pointer;font-size:16px>www/</strong><strong style=cursor:pointer;font-size:16px>uploads/</strong><strong style=cursor:pointer;font-size:16px>tmp/</strong><strong style=cursor:pointer;font-size:16px>config/</strong></div></form><p></p></li> 
+ <li style=margin-top:5px><span>Change Directory:</span><p><form method=get style=display:flex;align-items:center><input type=text style="background:none;border:1px solid rgba(255,255,255,.3);width:600px;height:35px;padding-left:5px" autocomplete=off required id=curr_dir value=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config><button style=margin-left:5px;height:35px;cursor:pointer;font-weight:bold;border:none;background:#127fdf;color:#fff;padding:10px;width:150px;text-align:center>Change dir</button></form><p></p></li>
+ <li style=margin-top:5px><span>Read File:</span><p><form method=get style=display:flex;align-items:center><input class=toggle type=text style="background:none;border:1px solid rgba(255,255,255,.3);width:600px;height:35px;padding-left:5px" autocomplete=off required id=read_file value=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config><button class=toggle style=margin-left:5px;height:35px;cursor:pointer;font-weight:bold;border:none;background:#127fdf;color:#fff;padding:10px;width:150px;text-align:center>Read File</button></form><p></p></li>
  </ul>
  </div>
  <div class=inner>

@@ -31,7 +31,7 @@ font: 8pt Verdana;
 }
 </style>
 <body><center>###<a href='zaco.php'>cmd</a>###<a href='<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>&code?mysql'>mysql</a>###<a href='<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>&code?eval'>eval</a>###</center><form method='get' name='main_form'>
-<input name='work_dir' value='/sites/abeille-potdemiel.fr/www/api/v1/config/server/' type=text size=120>
+<input name='work_dir' value='/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/server/' type=text size=120>
 <input name='page' value='cmd' type=hidden>
 <input type=submit value='go'>
 </form>
@@ -56,9 +56,9 @@ font: 8pt Verdana;
 <input name='action' value='download' type=submit onclick="work_dir.value=document.main_form.work_dir.value;">
 </form>
 <pre>
-<strong>Listing /sites/abeille-potdemiel.fr/www/api/v1/config/server/</strong><hr><a href='#' onclick='document.list.work_dir.value="/sites/abeille-potdemiel.fr/www/api/v1/config/server/.";document.list.submit();'><b>.</b></a>                                                 rwxrwxrwx                         8192B Mar 01 2025 13:07:56
-<a href='#' onclick='document.list.work_dir.value="/sites/abeille-potdemiel.fr/www/api/v1/config/server/..";document.list.submit();'><b>..</b></a>                                                rwxrwxrwx                         4096B May 09 2016 09:42:54
-<a <a href='#' onclick='document.list.work_dir.value="/sites/abeille-potdemiel.fr/www/api/v1/config/server/zaco.php";document.list.submit();'>zaco.php</a>                                          rw-rw-rw-                        69486B May 09 2016 09:42:54
+<strong>Listing /sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/server/</strong><hr><a href='#' onclick='document.list.work_dir.value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/server/.";document.list.submit();'><b>.</b></a>                                                 rwxrwxrwx                         8192B Mar 01 2025 13:07:56
+<a href='#' onclick='document.list.work_dir.value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/server/..";document.list.submit();'><b>..</b></a>                                                rwxrwxrwx                         4096B May 09 2016 09:42:54
+<a <a href='#' onclick='document.list.work_dir.value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/server/zaco.php";document.list.submit();'>zaco.php</a>                                          rw-rw-rw-                        69486B May 09 2016 09:42:54
 </pre><hr><form name='list' method=post>
 <input name='work_dir' type=hidden size=120><br>
 <input name='page' value='cmd' type=hidden>
