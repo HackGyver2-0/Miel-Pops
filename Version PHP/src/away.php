@@ -693,7 +693,7 @@ Create Path : <input type=text name=path_create value>
 <input type=submit value=">">
 </form></center></td>
 <tr>
-<td><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?filesrc=/sites/<?php echo FAKE_SITE_URL; ?>/www/connection_bitsecu-premium.net.php&amp;path=/sites/<?php echo FAKE_SITE_URL; ?>/www">connection_bitsecu-premium.net.php</a></td>
+<td><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?filesrc=/sites/<?php echo FAKE_SITE_URL; ?>/www/connection_ruche_miel.php&amp;path=/sites/<?php echo FAKE_SITE_URL; ?>/www">connection_ruche_miel.php</a></td>
 <td><center>18.789 KB</center></td>
 <td><center>-rwxrwxr-x</center></td>
 <td><center><form method=GET action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?option&amp;path=/sites/<?php echo FAKE_SITE_URL; ?>/www">
@@ -707,7 +707,7 @@ Create Path : <input type=text name=path_create value>
 <input type=submit value=">">
 </form></center></td>
 <tr>
-<td><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?filesrc=/sites/<?php echo FAKE_SITE_URL; ?>/www/connection_bitsecu.net.php&amp;path=/sites/<?php echo FAKE_SITE_URL; ?>/www">connection_bitsecu.net.php</a></td>
+<td><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?filesrc=/sites/<?php echo FAKE_SITE_URL; ?>/www/connection_miizix.php&amp;path=/sites/<?php echo FAKE_SITE_URL; ?>/www">connection_miizix.php</a></td>
 <td><center>18.706 KB</center></td>
 <td><center>-rwxrwxr-x</center></td>
 <td><center><form method=GET action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?option&amp;path=/sites/<?php echo FAKE_SITE_URL; ?>/www">
@@ -721,7 +721,7 @@ Create Path : <input type=text name=path_create value>
 <input type=submit value=">">
 </form></center></td>
 <tr>
-<td><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?filesrc=/sites/<?php echo FAKE_SITE_URL; ?>/www/connection_bitsecupremium.net.php&amp;path=/sites/<?php echo FAKE_SITE_URL; ?>/www">connection_bitsecupremium.net.php</a></td>
+<td><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?filesrc=/sites/<?php echo FAKE_SITE_URL; ?>/www/connection_yoloxx.php&amp;path=/sites/<?php echo FAKE_SITE_URL; ?>/www">connection_yoloxx.php</a></td>
 <td><center>18.714 KB</center></td>
 <td><center>-rwxrwxr-x</center></td>
 <td><center><form method=GET action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?option&amp;path=/sites/<?php echo FAKE_SITE_URL; ?>/www">
@@ -749,7 +749,7 @@ Create Path : <input type=text name=path_create value>
 <input type=submit value=">">
 </form></center></td>
 <tr>
-<td><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?filesrc=/sites/<?php echo FAKE_SITE_URL; ?>/www/connection_premiumvip-spot.com.php&amp;path=/sites/<?php echo FAKE_SITE_URL; ?>/www">connection_premiumvip-spot.com.php</a></td>
+<td><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?filesrc=/sites/<?php echo FAKE_SITE_URL; ?>/www/connection_m7cryptic.php&amp;path=/sites/<?php echo FAKE_SITE_URL; ?>/www">connection_m7cryptic.php</a></td>
 <td><center>17.108 KB</center></td>
 <td><center>-rwxrwxr-x</center></td>
 <td><center><form method=GET action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?option&amp;path=/sites/<?php echo FAKE_SITE_URL; ?>/www">
