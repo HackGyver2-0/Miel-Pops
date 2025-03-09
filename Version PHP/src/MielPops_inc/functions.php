@@ -338,24 +338,49 @@ function generateRSS() {
     global $pdo;
 
     header('Content-Type: application/rss+xml; charset=UTF-8');
-	
-    // Détection de l'URL actuelle
-    $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https" : "http";
-    $host = $_SERVER['HTTP_HOST'];
-    $uri = $_SERVER['REQUEST_URI'];
-    $selfURL = "$protocol://$host$uri";
 
     echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
-    echo "<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\">\n";
+
+    // Inclure la feuille de style XSL directement dans le RSS
+    echo "<?xml-stylesheet type=\"text/xsl\" href=\"data:text/xml,";
+    echo rawurlencode('<?xml version="1.0" encoding="UTF-8"?>');
+    echo rawurlencode('
+    <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+        <xsl:template match="/">
+            <html>
+                <head>
+                    <title>MielPops - Flux RSS</title>
+                    <meta charset="UTF-8"/>
+                    <style>
+                        body { font-family: Arial, sans-serif; }
+                        h2 { color: #4285F4; }
+                        .item { margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+                        .title { font-weight: bold; }
+                        .date { color: gray; font-size: 12px; }
+                    </style>
+                </head>
+                <body>
+                    <h2>MielPops - Derniers Logs</h2>
+                    <xsl:apply-templates select="rss/channel/item"/>
+                </body>
+            </html>
+        </xsl:template>
+
+        <xsl:template match="item">
+            <div class="item">
+                <span class="title"><xsl:value-of select="title"/></span><br/>
+                <span class="date"><xsl:value-of select="pubDate"/></span><br/>
+                <p><xsl:value-of select="description"/></p>
+            </div>
+        </xsl:template>
+    </xsl:stylesheet>');
+    echo "\"?>\n";
+
+    // Début du flux RSS
+    echo "<rss version=\"2.0\">\n";
     echo "<channel>\n";
-    echo "<atom:link href=\"". $selfURL . "\" rel=\"self\" type=\"application/rss+xml\" />\n";
     echo "<title>MielPops - Nouveaux Logs</title>\n";
-    echo "<link>". $selfURL . "</link>\n";
-    echo "<image>\n";
-    echo "<url>". substr($selfURL, 0, -7) . "imgs/rss.png</url>\n"; //shenanigan ici! on substract pour enlevé "_rss.php" de selfURL et on ajoute imgs/rss.png pour formé le bon link.
-    echo "<title>MielPops - Nouveaux Logs</title>\n";
-    echo "<link>". $selfURL . "</link>\n";
-    echo "</image>	\n";
+    echo "<link></link>\n";
     echo "<description>Les 40 derniers logs enregistrés</description>\n";
     echo "<language>fr</language>\n";
 
@@ -365,19 +390,23 @@ function generateRSS() {
 
     while ($log = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $title = "MielPops Log ID " . $log['id'];
-        $description = "Date: " . $log['created_at'] . " | IP: " . $log['ip'] . " | Pays: " . strtoupper($log['country']) . " | Hôte: " . $log['host'] . " | Exploit: " . $log['exploit_path'] . " | User-Agent: " . $log['user_agent'];
-        // Formatage de la date en RSS (RFC 822)
+        $description = "Date: " . $log['created_at'] . " | IP: " . $log['ip'] . " | Pays: " . strtoupper($log['country']) . 
+                       " | Hôte: " . $log['host'] . " | Exploit: " . $log['exploit_path'] . 
+                       " | User-Agent: " . $log['user_agent'];
+
         $pubDate = date(DATE_RSS, strtotime($log['created_at']));
 
         echo "<item>\n";
         echo "<title>" . htmlspecialchars($title) . "</title>\n";
         echo "<description>" . htmlspecialchars($description) . "</description>\n";
         echo "<pubDate>" . $pubDate . "</pubDate>\n";
-		echo "<guid isPermaLink=\"false\">HGMPID00" . $log['id'] . "</guid>\n";
+        echo "<guid isPermaLink=\"false\">HGMPID00" . $log['id'] . "</guid>\n";
         echo "</item>\n";
     }
+
     echo "</channel>\n";
     echo "</rss>\n";
+    exit;
 }
 
 // Les fonctions suivantes sont pour les statistiques du honeypot

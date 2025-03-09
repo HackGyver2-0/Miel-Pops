@@ -2,12 +2,98 @@
 require_once 'MielPops_inc/config.php';
 require_once 'MielPops_inc/functions.php';
 
+session_start();
+
+// Vérifier si un mot de passe est défini dans config.php
+if (!empty(ADMIN_PASSWORD)) {
+    // Vérifier si l'utilisateur est déjà connecté
+    if (empty($_SESSION['logged_in'])) {
+        // Vérifier si un mot de passe a été soumis
+        if (!empty($_POST['password'])) {
+            if ($_POST['password'] === ADMIN_PASSWORD) {
+                $_SESSION['logged_in'] = true;
+                header("Location: {$_SERVER['PHP_SELF']}");
+                exit;
+            } else {
+                $error = "Mot de passe incorrect.";
+            }
+        }
+
+        // Afficher le formulaire de connexion
+        echo '
+        <!DOCTYPE html>
+        <html lang="fr">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Authentification</title>
+            <link rel="icon" type="image/png" href="MielPops_imgs/favicon.png" />
+            <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+            <link href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css" rel="stylesheet" />
+            <style>
+                body { font-family: "Press Start 2P"; font-size: 10px; display: flex; justify-content: center; align-items: center; height: 100vh; }
+                .login-container { text-align: center; }
+            </style>
+        </head>
+        <body>
+            <div class="login-container">
+                <img src="MielPops_imgs/logo.png"></br></br>
+                <form method="POST">
+                    <h2>🔒 Accès sécurisé</h2>
+                    <p>Veuillez entrer le mot de passe :</p>
+                    <input type="password" name="password" class="nes-input">
+                    <br><br>
+                    <button type="submit" class="nes-btn is-primary">Se connecter</button>
+                    <br><br>';
+                    if (!empty($error)) {
+                        echo '<p class="nes-text is-error">'.$error.'</p>';
+                    }
+        echo '
+                </form>
+            </div>
+        </body>
+        </html>';
+        exit;
+    }
+}
+
+// Déconnexion
+if (isset($_GET['logout'])) {
+    session_destroy();
+    header("Location: {$_SERVER['PHP_SELF']}");
+    exit;
+}
+
 // Fonctions pour les stats, appelée depuis inc/functions.php 
 $total_logs = countTotalLogs();
 $mapData = getMapData();
 $Yearzdata = getLogsByMonth();
 $chartDataIPs = getTopIPs();
 $exploitData = getTopExploitPaths();
+
+// L'export des logs
+if (!empty($_GET['export'])) {
+    switch ($_GET['export']) {
+        case 'csv':
+            exportLogsCSV();
+            break;
+        case 'json':
+            exportLogsJSON();
+            break;
+        case 'xml':
+            exportLogsXML();
+            break;
+        case 'sql':
+            exportLogsSQL();
+            break;
+        case 'rss':
+            generateRSS();
+            break;
+        default:
+            die("Format d'export inconnu.");
+    }
+    exit; // Stoppe l'exécution après l'export
+}
 
 // La pagination et la recherche 
 $page = max(intval($_GET['page'] ?? 1), 1);
@@ -173,12 +259,15 @@ $logs = getLogs($search, $page);
   
 	<center><img src="MielPops_imgs/logo.png"></br></br>
 	<a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>"><button type="button" class="nes-btn is-primary">Accueil MielPops</button></a>
-	<a href="MielPops_inc/MielPops_export_logs_CSV.php"><button type="button" class="nes-btn is-primary">Export CSV</button></a>
-	<a href="MielPops_inc/MielPops_export_logs_XML.php"><button type="button" class="nes-btn is-primary">Export XML</button></a>
-	<a href="MielPops_inc/MielPops_export_logs_SQL.php"><button type="button" class="nes-btn is-primary">Export SQL</button></a>
-	<a href="MielPops_inc/MielPops_export_logs_JSON.php"><button type="button" class="nes-btn is-primary">Export .JSON</button></a>
-	<a href="MielPops_RSS.php"><button type="button" class="nes-btn is-primary">Flux RSS</button></a>
+    <a href="?export=csv"><button type="button" class="nes-btn is-primary">Export CSV</button></a>
+    <a href="?export=xml"><button type="button" class="nes-btn is-primary">Export XML</button></a>
+    <a href="?export=sql"><button type="button" class="nes-btn is-primary">Export SQL</button></a>
+    <a href="?export=json"><button type="button" class="nes-btn is-primary">Export .JSON</button></a>
+    <a href="?export=rss"><button type="button" class="nes-btn is-primary">Flux RSS</button></a>
     <button type="button" class="nes-btn is-warning" onclick="document.getElementById('dialog-rounded').showModal();">API INFO</button>
+	<?php if (!empty(ADMIN_PASSWORD)): ?>
+    <a href="?logout=true"><button type="button" class="nes-btn is-error">Déconnexion</button></a>
+    <?php endif; ?>
 	</br>
 	</center>
 
@@ -274,6 +363,7 @@ $logs = getLogs($search, $page);
 </section>
 
 <center>
+<p>Mielpops v<?php echo MIELPOPS_VERSION; ?></p>
 <a href="https://github.com/HackGyver2-0" class="nes-badge"><span class="is-warning">Github</span></a>
 <a href="https://hackgyver.fr" class="nes-badge"><span class="is-dark">WebSite</span></a>
 <a href="https://www.facebook.com/HackGyver/" class="nes-badge"><span class="is-success">Facebook</span></a>
