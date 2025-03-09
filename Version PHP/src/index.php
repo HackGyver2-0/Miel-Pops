@@ -39,7 +39,7 @@ if (!empty(ADMIN_PASSWORD)) {
             <div class="login-container">
                 <img src="MielPops_imgs/logo.png"></br></br>
                 <form method="POST">
-                    <h2>🔒 Accès sécurisé</h2>
+                    <h2>🔒 Accès restreint</h2>
                     <p>Veuillez entrer le mot de passe :</p>
                     <input type="password" name="password" class="nes-input">
                     <br><br>
