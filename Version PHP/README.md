@@ -80,17 +80,17 @@ Les technologies externes utilisées pour la lecture des journaux de trappe :
 - [Day.js](https://day.js.org/en/) pour l'horodatage des attaques
 - [MaxMind GeoIP](https://github.com/maxmind/geoip-api-php/tree/main) pour la géolocalisation des IPs (module interne au projet)
 
-## 🚀 BUILDING
+## 🚀 Construction du projet
 
 Il y a un Docker disponible pour ceux qui ne souhaitent pas installer un environnement WAMP.  
 Sinon, pour une installation locale, vous aurez besoin des classiques : Apache, PHP, MySQL.  
 N'oubliez pas de configurer le fichier `MielPops_inc/config.php` pour lier votre base de données et d'importer le fichier **database.sql** pour créer la table de journalisation.
 
-## 💡 TODO / PLANNED UPDATES
+## 💡 Tâches à réaliser / mises à jour planifiées
 
-- Aucun pour le moment.
+- Aucune pour le moment.
 
-## 🎯 CHANGELOG
+## 🎯 Journal des modifications
 
 ### v0.11
 - Ajout d'une option de mot de passe pour restreindre l'accès au honeypot, définissable dans `MielPops_inc/config.php`
