@@ -8,18 +8,26 @@ session_start();
 if (!empty(ADMIN_PASSWORD)) {
     // Vérifier si l'utilisateur est déjà connecté
     if (empty($_SESSION['logged_in'])) {
-        // Vérifier si un mot de passe a été soumis
-        if (!empty($_POST['password'])) {
-            if ($_POST['password'] === ADMIN_PASSWORD) {
-                $_SESSION['logged_in'] = true;
-                header("Location: {$_SERVER['PHP_SELF']}");
-                exit;
-            } else {
-                $error = "Mot de passe incorrect.";
+        // Vérification du captcha en premier
+        if (!empty($_POST['captcha'])) {
+            if ($_POST['captcha'] != $_SESSION['captcha']) {
+                $error = "Captcha incorrect.";
+            } elseif (!empty($_POST['password'])) {
+                // Si le captcha est bon, on vérifie le mot de passe
+                if ($_POST['password'] === ADMIN_PASSWORD) {
+                    $_SESSION['logged_in'] = true;
+                    header("Location: {$_SERVER['PHP_SELF']}");
+                    exit;
+                } else {
+                    $error = "Mot de passe incorrect.";
+                }
             }
         }
 
-        // Afficher le formulaire de connexion
+        // Définit le css 'is-error' sur la bonne input en fonction du messsage d'erreur.
+        $passwordErrorClass = (!empty($error) && strpos($error, 'Mot de passe') !== false) ? ' is-error' : '';
+        $captchaErrorClass = (!empty($error) && strpos($error, 'Captcha') !== false) ? ' is-error' : '';
+
         echo '
         <!DOCTYPE html>
         <html lang="fr">
@@ -28,21 +36,40 @@ if (!empty(ADMIN_PASSWORD)) {
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <title>Authentification</title>
             <link rel="icon" type="image/png" href="MielPops_imgs/favicon.png" />
-            <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+            <link href="https://fonts.googleapis.com/css?family=Press+Start 2P" rel="stylesheet">
             <link href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css" rel="stylesheet" />
             <style>
-                body { font-family: "Press Start 2P"; font-size: 10px; display: flex; justify-content: center; align-items: center; height: 100vh; }
-                .login-container { text-align: center; }
+                body { font-family: "Press Start 2P"; font-size: 10px; display: flex; justify-content: center; align-items: center; height: 100vh; } 
+                .login-container { text-align: center; } 
+                .input-container { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; } 
+                .nes-input { width: 220px; } 
+                .captcha-container { display: flex; align-items: center; gap: 10px; } 
+                .captcha-container input { width: 170px; text-align: center; } 
+                .captcha-container img { width: 90px; height: 30px; border: 1px solid #ccc; }
             </style>
         </head>
         <body>
             <div class="login-container">
-                <img src="MielPops_imgs/logo.png"></br></br>
+                <img src="MielPops_imgs/logo.png"><br><br>
                 <form method="POST">
                     <h2>🔒 Accès restreint</h2>
-                    <p>Veuillez entrer le mot de passe :</p>
-                    <input type="password" name="password" class="nes-input">
-                    <br><br>
+
+                    <!-- Mot de passe -->
+                    <div class="input-container">
+                        <label for="password">Mot de passe :</label>
+                        <input type="password" id="password" name="password" class="nes-input' . $passwordErrorClass . '" required>
+                    </div>
+
+                    <!-- Captcha -->
+                    <div class="input-container">
+                        <label for="captcha">Captcha :</label>
+                        <div class="captcha-container">
+                            <input type="text" id="captcha" name="captcha" class="nes-input' . $captchaErrorClass . '" required>
+                            <img src="?captcha=true" alt="Captcha">
+                        </div>
+                    </div>
+
+                    <br>
                     <button type="submit" class="nes-btn is-primary">Se connecter</button>
                     <br><br>';
                     if (!empty($error)) {

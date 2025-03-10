@@ -92,6 +92,9 @@ N'oubliez pas de configurer le fichier `MielPops_inc/config.php` pour lier votre
 
 ## 🎯 Journal des modifications
 
+### v0.12
+- Ajout de captcha sur le formulaire de login.
+
 ### v0.11
 - Ajout d'une option de mot de passe pour restreindre l'accès au honeypot, définissable dans `MielPops_inc/config.php`
 - Suppression des pages d'exports, désormais intégrés directement dans la page principale.

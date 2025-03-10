@@ -130,6 +130,30 @@ function getLogs(string $search, int $page = 1)
     ];
 }
 
+function generateCaptcha() {
+    session_start();
+    // Alors c'est un code piqué de https://blog.alphorm.com/creer-un-captcha-securise-en-php-8
+    //Création d'un code alétoire
+	$_SESSION['captcha'] = substr(md5(rand()),0,5);
+    $captcha = $_SESSION['captcha'];
+    //Création d'une image virtuelle
+    $img = imagecreate(80, 30);
+    $bgColor = imagecolorallocate($img, 0, 0, 0); // Fond noir
+    $textColor = imagecolorallocate($img, 255, 255, 255); // Texte blanc
+    //Lier le code aléatoire à l'image
+    imagestring($img, 5, 15, 8, $captcha, $textColor);
+    //Afficher l'image virtuelle
+    header('Content-Type: image/png');
+    imagepng($img);
+    imagedestroy($img);
+    exit();
+}
+
+// Vérifie si on appelle le captcha directement
+if (isset($_GET['captcha'])) {
+    generateCaptcha();
+}
+
 function sendTelegramNotification($ip, $country, $host, $path)
 {
     if (!TELEGRAM_NOTIFICATIONS) {
