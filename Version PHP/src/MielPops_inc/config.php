@@ -7,7 +7,7 @@ const DB_USER = 'mielpops';
 const DB_PASS = 'mielpops';
 const DB_NAME = 'mielpops';
 
-const MIELPOPS_VERSION = '0.12'; // La version de votre honeypot.
+const MIELPOPS_VERSION = '0.13'; // La version de votre honeypot.
 
 // Config Honeypot ouvert-fermé
 const ADMIN_PASSWORD = ''; // Laisser vide pour rendre la page publique
@@ -16,6 +16,10 @@ const ADMIN_PASSWORD = ''; // Laisser vide pour rendre la page publique
 const FAKE_SITE_URL = "abeille-potdemiel.fr";
 const FAKE_SITE_IP = "198.10.140.73";
 const FAKE_SITE_UNAME = "Linux server1.super770.website 3.10.0-1160.114.2.el7.x86_64 #1 SMP Wed Mar 20 15:54:52 UTC 2024 x86_64";
+
+// upload de script malveilliants
+const UPLOADS_DIR = "uploads/"; // 📂 Dossier où stocker les fichiers
+const ZIP_PASSWORD = "infected"; // 🔒 Mot de passe de l'archive ZIP
 
 // Config notification vers Telegram
 define('TELEGRAM_NOTIFICATIONS', false); // false pour désactiver, true pour activé

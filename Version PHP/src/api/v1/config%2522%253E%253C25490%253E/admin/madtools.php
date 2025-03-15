@@ -55,7 +55,7 @@ MielPops!
  </div>
  
  <div class="file-manager-upload mt-3">
- <form method=GET enctype=multipart/form-data>
+ <form method=POST enctype=multipart/form-data>
  
  
  <div class=custom-file>

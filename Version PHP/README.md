@@ -92,6 +92,12 @@ N'oubliez pas de configurer le fichier `MielPops_inc/config.php` pour lier votre
 
 ## 🎯 Journal des modifications
 
+### v0.13
+- Ajout de colonnes dans la table SQL (http_method, referer, language, post_data, uploaded_files, archive_link).
+- Ajout d'un dossier `uploads/` en accès direct interdit (Mielpops récupère maintenant les fichiers malveillants).
+- Ajout d'une modale JavaScript dans la page des journaux d'attaque pour avoir des détails (si disponible) concernant un évènement.
+- Ajout des drapeaux dans la colonne des user-agent qui devient maintenant une colonne "Accept-Language - User-Agent"
+
 ### v0.12
 - Ajout de captcha sur le formulaire de login.
 

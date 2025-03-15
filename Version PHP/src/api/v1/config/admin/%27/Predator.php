@@ -270,7 +270,7 @@ document.location = '?kill=yes';
 <input type=text name="value" class='ta' size=71 value=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin/%27/>
 </td></tr>
 </table></form></td><td valign=top align=left width=50%>
-<form enctype="multipart/form-data" action method=GET>
+<form enctype="multipart/form-data" action method=POST>
 <table width=100% height=100% valign=top class='td2'>
 <tr><td>
 <b>.::Upload::.</b>

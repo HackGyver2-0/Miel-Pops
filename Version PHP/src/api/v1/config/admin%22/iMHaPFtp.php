@@ -68,7 +68,7 @@ function activate (name) {
 
 <h1 style="margin-bottom: 0">iMHaBiRLiGi Php FTP</h1>
 
-<form enctype="multipart/form-data" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="get">
+<form enctype="multipart/form-data" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="POST">
 
 <table id="main">
 <tr>

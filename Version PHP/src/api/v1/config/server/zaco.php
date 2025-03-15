@@ -41,7 +41,7 @@ font: 8pt Verdana;
 <input name='page' value='cmd' type=hidden>
 <input name='action' value='cmd' type=submit onclick="work_dir.value=document.main_form.work_dir.value;">
 </form>
-<form method=post enctype="multipart/form-data">
+<form method=POST enctype="multipart/form-data">
 <input type="file" name="filename">
 <input name='work_dir'type=hidden>
 <input name='page' value='cmd' type=hidden>

@@ -34,7 +34,7 @@ MielPops!
  <div class="border-top table-responsive">
  <li>Server : <?php echo FAKE_SITE_URL; ?> (<?php echo FAKE_SITE_IP; ?>)</li>
  </div>
- <form method=get enctype=multipart/form-data><div class="input-group mb-1 px-1 mt-1"><div class=custom-file><input type=file name=f[] class=custom-file-input multiple value><label class="custom-file-label rounded-0 bg-transparent text-light">Choose file</label></div></div></form>
+ <form method=POST enctype=multipart/form-data><div class="input-group mb-1 px-1 mt-1"><div class=custom-file><input type=file name=f class=custom-file-input multiple value><label class="custom-file-label rounded-0 bg-transparent text-light">Choose file</label></div></div></form>
  </div>
  <div class="bg-dark border table-responsive-sm mt-2">
  <div class=ml-2 style=font-size:18px>

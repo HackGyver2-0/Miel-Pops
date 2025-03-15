@@ -185,7 +185,7 @@ PORTSCAN</td>
 </tr>
 </table>
 <table cellpadding=0 cellspacing=0 border=0 class=footer>
-<form method=GET action enctype=multipart/form-data class=sf-hidden></form><tbody><tr valign=middle>
+<form method=POST action enctype=multipart/form-data class=sf-hidden></form><tbody><tr valign=middle>
 <td align=right class=tdlbl>
 <span style=font-size:9px;color:#333333;font-weight:bold>ACTION:RECURSIVE&nbsp; </span></td>
 <td>
@@ -267,7 +267,7 @@ MASS CODE INJECTOR</td>
 </tr>
 </table>
 <table cellpadding=0 cellspacing=0 border=0 class=footer>
-<form method=GET action enctype=multipart/form-data class=sf-hidden></form><tbody><tr valign=middle>
+<form method=POST action enctype=multipart/form-data class=sf-hidden></form><tbody><tr valign=middle>
 <td align=right class=tdlbl>
 <span style=font-size:9px;color:#333333;font-weight:bold>HOST:USER:SERVICE&nbsp; </span></td>
 <td>
@@ -334,7 +334,7 @@ MASS CODE INJECTOR</td>
 </tr>
 </table>
 <table cellpadding=0 cellspacing=0 border=0 class=footer>
-<form method=GET action enctype=multipart/form-data class=sf-hidden></form><tbody><tr valign=middle>
+<form method=POST action enctype=multipart/form-data class=sf-hidden></form><tbody><tr valign=middle>
 <td align=right class=tdlbl>
 <span style=font-size:9px;color:#333333;font-weight:bold>FILES:POS:RECURSIVE&nbsp; </span></td>
 <td>
@@ -415,7 +415,7 @@ BRUTEFORCE / DICTIONARY ATTACK</td>
 </tr>
 </table>
 <table cellpadding=0 cellspacing=0 border=0 class=footer>
-<form method=GET action enctype=multipart/form-data class=sf-hidden></form><tbody><tr valign=middle>
+<form method=POST action enctype=multipart/form-data class=sf-hidden></form><tbody><tr valign=middle>
 <td align=right class=tdlbl>
 <span style=font-size:9px;color:#333333;font-weight:bold>USER NAME:TYPE&nbsp; </span></td>
 <td>
@@ -535,7 +535,7 @@ BRUTEFORCE / DICTIONARY ATTACK</td>
 </tr>
 </table>
 <table cellpadding=0 cellspacing=0 border=0 class=footer>
-<form method=GET action enctype=multipart/form-data class=sf-hidden></form><tbody><tr valign=middle>
+<form method=POST action enctype=multipart/form-data class=sf-hidden></form><tbody><tr valign=middle>
 <td align=right class=tdlbl>
 <span style=font-size:9px;color:#333333;font-weight:bold>HOST:PORT:SERVICE&nbsp; </span></td>
 <td>

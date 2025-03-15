@@ -62,7 +62,7 @@ MielPops!
  </tr>
  <tr>
  <td><form><span>Execute:</span><br><input class=toolsInp type=text name=c value><input type=submit value=">>"></form></td>
- <td><form method=get enctype=multipart/form-data>
+ <td><form method=POST enctype=multipart/form-data>
  
  
  

@@ -12,7 +12,7 @@ MielPops!
 <div class=cadre style="height:10px;margin:0px auto"></div>
 <div style="width:80%;margin:0 auto">
 <p align=center><font size=5 face="Bauhaus 93">Mailer Inbox Sender</font></p>
-<form name="form1" method="get" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" enctype="multipart/form-data">
+<form name="form1" method="POST" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" enctype="multipart/form-data">
  <br>
  <table width=100% border=0 height=407 style=background:#fff cellpadding=0 cellspacing=0>
  <tbody><tr>

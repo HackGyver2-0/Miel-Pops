@@ -197,7 +197,7 @@ MielPops!
  <img src=data:, title=Export alt=Export class="icon ic_b_export sf-hidden">
  Exporting databases from the current server </h2>
 </div>
-<form method=gget action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?pma=export.php name=dump class=disableAjax> 
+<form method=get action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?pma=export.php name=dump class=disableAjax> 
  <div class=exportoptions id=quick_or_custom>
  <h3>Export method:</h3>
  <ul>

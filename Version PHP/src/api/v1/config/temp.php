@@ -125,8 +125,8 @@ MielPops!
 <td colspan=4><form><span><span class=footer_text>Execute :</span><br><input class=foottable type=text name=c value=" "> <input type=submit value=" "></span></form></td>
 </tr>
 <tr>
-<td colspan=4><form name=footer_form method=get enctype=multipart/form-data>
-<span class=footer_text>Upload file: </span><span><button id=addup><b>+</b></button></span><p id=pfooterup><label class=inputfile for=footerup><span id=__fnameup></span> <strong>&nbsp;&nbsp;Choose a file</strong></label><input id=footerup class="toolsInp sf-hidden" type=file name=f[] value></p><input type=submit name=submit value=" "></form><br><span class=copyright>[ ./AlfaTeam © 2012-2025 ]</span></td>
+<td colspan=4><form name=footer_form method=POST enctype=multipart/form-data>
+<span class=footer_text>Upload file: </span><span><button id=addup><b>+</b></button></span><p id=pfooterup><label class=inputfile for=footerup><span id=__fnameup></span> <strong>&nbsp;&nbsp;Choose a file</strong></label><input id=footerup class="toolsInp sf-hidden" type=file name=f value></p><input type=submit name=submit value=" "></form><br><span class=copyright>[ ./AlfaTeam © 2012-2025 ]</span></td>
 </tr>
 </table>
 </div>

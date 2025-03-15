@@ -17,7 +17,7 @@ MielPops!
  <div class=dir>
  <a href=https://<?php echo FAKE_SITE_URL; ?>/>/</a><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites">sites</a>/<a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>"><?php echo FAKE_SITE_URL; ?></a>/<a href=#>www</a>/<a href=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?> [ Home ]</a><br><br><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www&amp;wibu=wibufolder" class=button1>Create Folder</a><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?dir=/sites/<?php echo FAKE_SITE_URL; ?>/www&amp;wibu=wibufile" class=button1>Create File</a><br><br>
 <center>
- <form enctype=multipart/form-data method=get>
+ <form enctype=multipart/form-data method=POST>
  <input type=file name=file value>
  <input type=submit name=submit value=submit>
 </form>

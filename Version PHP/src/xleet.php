@@ -24,9 +24,12 @@ MielPops!
  <td><form><span>Make file:</span> <font color=red>(Not writable)</font><br><input class=toolsInp type=text name=f required value><input type=submit value=submit></form></td>
  <tr>
  <td><form><span>Execute:</span><br><input class=toolsInp type=text name=c value><input type=submit value=submit></form></td>
- <td><form method="get" enctype="multipart/form-data">
- 
- <span>Upload file:</span> <font color=red>(Not writable)</font><br><input class=toolsInp type=file name=f[] multiple value><input type=submit value=submit></form><br></td>
+ <td><form method="POST" action="" enctype="multipart/form-data">
+  <span>Upload file:</span>
+  <span style="color: red;">(Not writable)</span><br>
+  <input class="toolsInp" type="file" name="f" >
+  <input type="submit" value="Submit">
+</form><br></td>
  </table></div>
  
  

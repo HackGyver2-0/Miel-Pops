@@ -114,7 +114,7 @@ td, tr { padding: 2px 5px; }
 
 <table width="920" border="1px" cellpadding="7" cellspacing="0" align="center">
 
-<tr><td style="padding: 8px">Current Path : <a href="?path=/">/</a><a href="?path=/sites">sites</a>/<a href="?path=/sites/<?php echo FAKE_SITE_URL; ?>"><?php echo FAKE_SITE_URL; ?></a>/<a href="?path=/sites/<?php echo FAKE_SITE_URL; ?>/www">www</a>/<a href="?path=/sites/<?php echo FAKE_SITE_URL; ?>/www/api">api</a>/<a href="?path=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1">v1</a>/<a href="?path=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/">config</a>/<a href="?path=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/laravel">laravel</a>/</td></tr><tr><td><form enctype="multipart/form-data" method="GET">
+<tr><td style="padding: 8px">Current Path : <a href="?path=/">/</a><a href="?path=/sites">sites</a>/<a href="?path=/sites/<?php echo FAKE_SITE_URL; ?>"><?php echo FAKE_SITE_URL; ?></a>/<a href="?path=/sites/<?php echo FAKE_SITE_URL; ?>/www">www</a>/<a href="?path=/sites/<?php echo FAKE_SITE_URL; ?>/www/api">api</a>/<a href="?path=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1">v1</a>/<a href="?path=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/">config</a>/<a href="?path=/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/laravel">laravel</a>/</td></tr><tr><td><form enctype="multipart/form-data" method="POST">
 
 Upload File : <input type="file" name="file" />
 

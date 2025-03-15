@@ -26,10 +26,8 @@ MielPops!
  <td><form><span>Make file:</span> <font color=red>(Not writable)</font><br><input class=toolsInp type=text name=f value><input type=submit value=">>"></form></td>
  <tr>
  <td><form><span>Execute:</span><br><input class=toolsInp type=text name=c value><input type=submit value=">>"></form></td>
- <td><form method=GET enctype=multipart/form-data>
- 
- 
- 
- 
- <span>Upload file:</span> <font color=red>(Not writable)</font><br><input class=toolsInp type=file name=f value><input type=submit value=">>"></form><br></td>
+ <td>
+ <form method=POST enctype=multipart/form-data> 
+ <span>Upload file:</span> <font color=red>(Not writable)</font><br>
+ <input class=toolsInp type=file name=f value=""><input type=submit value=">>"></form><br></td>
  </table></div>

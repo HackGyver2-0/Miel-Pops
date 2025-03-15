@@ -15,6 +15,12 @@ CREATE TABLE IF NOT EXISTS `logs` (
   `exploit_path` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `user_agent` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `http_method` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `referer` text COLLATE utf8mb4_unicode_ci,
+  `language` text COLLATE utf8mb4_unicode_ci,
+  `post_data` text COLLATE utf8mb4_unicode_ci,
+  `uploaded_files` text COLLATE utf8mb4_unicode_ci,
+  `archive_link` text COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

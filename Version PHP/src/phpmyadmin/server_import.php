@@ -198,7 +198,7 @@ MielPops!
 <div id=importmain>
  <img src=data:, width=16 height=16 alt="ajax clock" class="hide sf-hidden">
  
- <form id=import_file_form action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?pma=import.php method=gget enctype=multipart/form-data name=import class=ajax>
+ <form id=import_file_form action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?pma=import.php method=POST enctype=multipart/form-data name=import class=ajax>
  
  
  

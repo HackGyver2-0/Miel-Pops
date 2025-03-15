@@ -122,6 +122,11 @@ if (!empty($_GET['export'])) {
     exit; // Stoppe l'exécution après l'export
 }
 
+// Gestion du téléchargement d’archives ZIP
+if (isset($_GET['download'])) {
+    downloadFile($_GET['download']);
+}
+
 // La pagination et la recherche 
 $page = max(intval($_GET['page'] ?? 1), 1);
 $search = trim($_GET['search'] ?? '');
@@ -314,7 +319,7 @@ $logs = getLogs($search, $page);
           <th width="220px">Date</th>
           <th width="440px">IP</th>
           <th>Chemin</th>
-          <th>User-Agent</th>
+          <th>Accept-Language - User-Agent</th>
         </tr>
 
         <?php foreach ($logs->items as $log):
@@ -333,10 +338,25 @@ $logs = getLogs($search, $page);
                 title="<?php echo strtoupper($log->country) ?>" />
               <span class="helpz" title="<?php echo htmlspecialchars($log->host) ?>"><?php echo htmlspecialchars($log->ip) ?></span>
             </td>
+<td>
+    <?php if (!empty($log->post_data) || !empty($log->uploaded_files) || !empty($log->archive_link)): ?>
+        <a href="#" onclick="openLogDetails(
+            '<?php echo $log->id; ?>', 
+            '<?php echo htmlspecialchars($log->http_method); ?>', 
+            '<?php echo htmlspecialchars(addslashes($log->post_data)); ?>', 
+            '<?php echo htmlspecialchars(addslashes($log->uploaded_files)); ?>',
+            '<?php echo htmlspecialchars(addslashes($log->archive_link)); ?>'
+        ); return false;">
+            🔍</a> <?php endif; ?>
+	    <?php if (!empty($log->uploaded_files)): ?>📂<?php endif; ?>
+	<?php echo htmlspecialchars($log->exploit_path); ?>
+</td>
             <td>
-              <?php echo htmlspecialchars($log->exploit_path) ?>
-            </td>
-            <td>
+			<?php
+			$language_code = !empty($log->language) ? strtolower(substr($log->language, 0, 2)) : 'xx';
+			$language_full = !empty($log->language) ? htmlspecialchars($log->language, ENT_QUOTES, 'UTF-8') : 'Inconnu';
+			?>
+            <img src="MielPops_imgs/flags/<?php echo $language_code; ?>.png" title="<?php echo $language_full; ?>" />
               <img src="MielPops_imgs/browsers/<?php echo strtolower($browser) ?>.png" alt="<?php echo $browser ?>" title="<?php echo $browser ?>" width="16px" height="16px">
               <img src="MielPops_imgs/os/<?php echo strtolower($os) ?>.png" alt="<?php echo $os ?>" title="<?php echo $os ?>" width="16px" height="16px">
               <?php echo htmlspecialchars(substr($log->user_agent, 0, 25) . "...") ?>  
@@ -397,6 +417,28 @@ $logs = getLogs($search, $page);
 </center>
   </div>
 
+<dialog class="nes-dialog is-rounded" id="log-details-modal">
+    <form method="dialog">
+        <p class="title">📜 Détails de la requête</p>
+        <p><strong>Méthode :</strong> <span id="log-method"></span></p>
+        <p><strong>Données :</strong> <pre id="log-data"></pre></p>
+<div id="file-section">
+    <p><strong>Fichiers uploadés :</strong></p>
+    <pre id="log-files">Aucun fichier</pre>
+</div>
+
+<div id="archive-section">
+    <p><strong>Archive ZIP :</strong></p>
+    <p id="log-archive">
+        <a href="#" target="_blank">Aucun fichier</a>
+    </p>
+</div>
+        <menu class="dialog-menu">
+            <button class="nes-btn is-success">Fermer</button>
+        </menu>
+    </form>
+</dialog>
+
   <dialog class="nes-dialog is-rounded" id="dialog-rounded">
     <form method="dialog">
       <p class="title">Utilisation de l'API</p>
@@ -423,6 +465,57 @@ $logs = getLogs($search, $page);
       e.textContent = relativeTime;
     }
   </script>
+  
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+function openLogDetails(id, method, data, files, archive) {
+    
+    document.getElementById('log-method').textContent = method || "Inconnu";
+
+    // 🛠️ Gérer les données POST
+    try {
+        let parsedData = JSON.parse(data);
+        document.getElementById('log-data').textContent = JSON.stringify(parsedData, null, 4);
+    } catch (e) {
+        document.getElementById('log-data').textContent = data ? data : "Aucune donnée";
+    }
+
+    // 🛠️ Gérer l'affichage des fichiers uploadés
+    let fileSection = document.getElementById('file-section');
+    let fileElement = document.getElementById('log-files');
+
+    try {
+        let parsedFiles = JSON.parse(files);
+        if (parsedFiles.length > 0) {
+            let fileList = parsedFiles.map(file => `📂 ${file.name} (${file.type}, ${file.size} bytes)`).join("\n");
+            fileElement.textContent = fileList;
+            fileSection.style.display = "block"; // Afficher la section
+        } else {
+            fileSection.style.display = "none"; // Cacher la section
+        }
+    } catch (e) {
+        fileSection.style.display = "none"; // Cacher la section
+    }
+
+    // 🛠️ Gérer l'affichage de l'archive ZIP
+    let archiveSection = document.getElementById('archive-section');
+    let archiveElement = document.getElementById('log-archive').querySelector('a');
+
+    if (archive && archive !== "null" && archive !== "undefined" && archive.trim() !== "") {
+        archiveElement.href = "?download=" + archive;
+        archiveElement.textContent = "📥 Télécharger l'archive (mot de passe : infected)";
+        archiveSection.style.display = "block"; // Afficher la section
+    } else {
+        archiveSection.style.display = "none"; // Cacher la section
+    }
+
+    document.getElementById('log-details-modal').showModal();
+}
+
+    window.openLogDetails = openLogDetails; // Rend la fonction accessible globalement
+});
+</script>
+
 </body>
 
 </html>

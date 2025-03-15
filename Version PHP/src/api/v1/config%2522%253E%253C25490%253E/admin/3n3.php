@@ -52,7 +52,7 @@ MielPops!
  </form>
  </div>
  <div class=p-2>
- <form action method=get enctype=multipart/form-data>
+ <form action method=POST enctype=multipart/form-data>
  <div class=row>
  <div class="col-md-9 mb-3">
  <input type=file class="form-control form-control-sm" name=uploadfile[] multiple id=inputGroupFile04 aria-describedby=inputGroupFileAddon04 aria-label=Upload value>

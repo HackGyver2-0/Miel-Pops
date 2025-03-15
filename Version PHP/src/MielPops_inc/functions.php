@@ -37,39 +37,91 @@ function insert_log()
     global $pdo;
 
     $ip = get_client_ip();
-    $path = $_SERVER['REQUEST_URI'];
-    $userAgent = $_SERVER['HTTP_USER_AGENT'];
+    $path = $_SERVER['REQUEST_URI'] ?? 'unknown';
+    $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? 'unknown';
     $host = gethostbyaddr($ip);
     $country = get_country_code($ip);
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'unknown';
+    $referer = $_SERVER['HTTP_REFERER'] ?? 'unknown';
+    $language = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? 'unknown';
 
-    $sql = "INSERT INTO logs (ip, country, host, exploit_path, user_agent) 
-            VALUES (:ip, :country, :host, :exploit_path, :user_agent)";
+    // Récupérer les données POST
+    $post_data = !empty($_POST) ? json_encode($_POST) : null;
+
+    // Récupérer les fichiers uploadés et les archiver
+    $uploaded_files = [];
+    $archive_path = null;
+
+    if (!empty($_FILES)) {
+        $zip = new ZipArchive();
+        $md5_filename = md5(time() . rand()) . ".zip";
+        $archive_path = UPLOADS_DIR . $md5_filename; // 📂 Dossier défini dans config.php
+
+        if ($zip->open($archive_path, ZipArchive::CREATE) === true) {
+            $zip->setPassword(ZIP_PASSWORD); // 🔒 Mot de passe défini dans config.php
+
+            foreach ($_FILES as $file) {
+                if ($file['error'] === UPLOAD_ERR_OK) {
+                    $original_filename = basename($file['name']);
+                    $tmp_path = $file['tmp_name'];
+
+                    // Lire le contenu du fichier
+                    $file_content = file_get_contents($tmp_path);
+
+                    // Ajouter le fichier au ZIP (chiffré)
+                    $zip->addFile($tmp_path, $original_filename);
+                    $zip->setEncryptionName($original_filename, ZipArchive::EM_AES_256);
+
+                    // Stocker les infos du fichier
+                    $uploaded_files[] = [
+                        'name' => $original_filename,
+                        'type' => $file['type'],
+                        'size' => $file['size'],
+                        'hash' => md5($file_content)
+                    ];
+                }
+            }
+            $zip->close();
+        }
+    }
+
+    // Convertir en JSON pour la base de données
+    $files_data = !empty($uploaded_files) ? json_encode($uploaded_files) : null;
+    $archive_link = !empty($uploaded_files) ? $archive_path : null;
+
+    // Insertion dans la base de données
+    $sql = "INSERT INTO logs (ip, country, host, exploit_path, user_agent, http_method, referer, language, post_data, uploaded_files, archive_link) 
+            VALUES (:ip, :country, :host, :exploit_path, :user_agent, :http_method, :referer, :language, :post_data, :uploaded_files, :archive_link)";
 
     $stmt = $pdo->prepare($sql);
 
     $data = [
-        'ip' => $ip,
-        'country' => $country,
-        'host' => $host,
-        'exploit_path' => $path,
-        'user_agent' => $userAgent,
+        'ip'             => $ip,
+        'country'        => $country,
+        'host'           => $host,
+        'exploit_path'   => $path,
+        'user_agent'     => $userAgent,
+        'http_method'    => $method,
+        'referer'        => $referer,
+        'language'       => $language,
+        'post_data'      => $post_data,
+        'uploaded_files' => $files_data,
+        'archive_link'   => $archive_link
     ];
 
     try {
         $stmt->execute($data);
-		
-        // Si Telegram est activé dans config.php, on envoie la notif
-        if (TELEGRAM_NOTIFICATIONS) {
+
+        // Notification Telegram si activée
+        if (defined('TELEGRAM_NOTIFICATIONS') && TELEGRAM_NOTIFICATIONS) {
             sendTelegramNotification($ip, $country, $host, $path);
         }
 
         return true;
-		
     } catch (PDOException $e) {
+        error_log("Erreur lors de l'insertion du log : " . $e->getMessage());
         return false;
     }
-
-    return true;
 }
 
 /**
@@ -128,6 +180,23 @@ function getLogs(string $search, int $page = 1)
         'totalItems' => $total_logs,
         'pages' => $total_pages,
     ];
+}
+
+function downloadFile($filename)
+{
+    $filename = basename($filename); // Sécurisation du nom de fichier
+    $filepath = UPLOADS_DIR . $filename; // Chemin du fichier
+
+    if (!file_exists($filepath)) {
+        die("Fichier introuvable.");
+    }
+
+    // Forcer le téléchargement sécurisé
+    header("Content-Type: application/zip");
+    header("Content-Disposition: attachment; filename=\"$filename\"");
+    header("Content-Length: " . filesize($filepath));
+    readfile($filepath);
+    exit;
 }
 
 function generateCaptcha() {

@@ -26,7 +26,7 @@ MielPops!
  <td><form><span>Make file:</span> <font color=green>(Writeable)</font><br><input class=toolsInp type=text name=f value><input type=submit value=">>"></form></td>
  <tr>
  <td><form><span>Execute:</span><br><input class=toolsInp type=text name=c value><input type=submit value=">>"></form></td>
- <td><form method=get enctype=multipart/form-data>
+ <td><form method=POST enctype=multipart/form-data>
  
  
  
