@@ -156,8 +156,4 @@ Un conteneur est disponible pour éviter d’installer manuellement un serveur w
 
 ---
 
-## 🎯 **Conclusion**  
-
-MielPops est un **outil d'analyse de menaces web** qui permet aux administrateurs de **suivre les tendances d’attaque** et de **mieux comprendre les techniques utilisées**.  
-
 📬 **Contributions et retours** bienvenus pour améliorer le projet ! 🚀
