@@ -348,12 +348,12 @@ $logs = getLogs($search, $page);
             '<?php echo htmlspecialchars(addslashes($log->archive_link)); ?>'
         ); return false;">
             🔍</a> <?php endif; ?>
-	    <?php if (!empty($log->uploaded_files)): ?>📂<?php endif; ?>
+	    <?php if (!empty($log->uploaded_files)): ?>💾️<?php endif; ?>
 	<?php echo htmlspecialchars($log->exploit_path); ?>
 </td>
             <td>
 			<?php
-			$language_code = !empty($log->language) ? strtolower(substr($log->language, 0, 2)) : 'xx';
+			$language_code = !empty($log->language) ? strtolower(substr($log->language, 3, 2)) : 'xx';
 			$language_full = !empty($log->language) ? htmlspecialchars($log->language, ENT_QUOTES, 'UTF-8') : 'Inconnu';
 			?>
             <img src="MielPops_imgs/flags/<?php echo $language_code; ?>.png" title="<?php echo $language_full; ?>" />
@@ -487,7 +487,7 @@ function openLogDetails(id, method, data, files, archive) {
     try {
         let parsedFiles = JSON.parse(files);
         if (parsedFiles.length > 0) {
-            let fileList = parsedFiles.map(file => `📂 ${file.name} (${file.type}, ${file.size} bytes)`).join("\n");
+            let fileList = parsedFiles.map(file => `💾️ ${file.name} (${file.type}, ${file.size} bytes)`).join("\n");
             fileElement.textContent = fileList;
             fileSection.style.display = "block"; // Afficher la section
         } else {

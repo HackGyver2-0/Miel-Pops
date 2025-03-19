@@ -43,7 +43,7 @@ function insert_log()
     $country = get_country_code($ip);
     $method = $_SERVER['REQUEST_METHOD'] ?? 'unknown';
     $referer = $_SERVER['HTTP_REFERER'] ?? 'unknown';
-    $language = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? 'unknown';
+    $language = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''; //empty
 
     // Récupérer les données POST
     $post_data = !empty($_POST) ? json_encode($_POST) : null;
@@ -292,7 +292,19 @@ function detectBrowserOS($user_agent)
         $browser = 'Opera';
     } elseif (preg_match('/MSIE|Trident/i', $user_agent)) {
         $browser = 'Internet Explorer';
+    } elseif (preg_match('/python-requests/i', $user_agent)) {
+        $browser = 'Python';
+    } elseif (preg_match('/Go-http-client/i', $user_agent)) {
+        $browser = 'Golang';
+    } elseif (preg_match('/GuzzleHttp/i', $user_agent)) {
+        $browser = 'Guzzle';
+    } elseif (preg_match('/TelegramBot/i', $user_agent)) {
+        $browser = 'Telegram';
+    } elseif (preg_match('/Googlebot/i', $user_agent)) {
+        $browser = 'Google';
     }
+
+
 
     if (preg_match('/Windows/i', $user_agent)) {
         $os = 'Windows';
