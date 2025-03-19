@@ -1,139 +1,141 @@
-# MielPops PHP - by Xyl
+# **MielPops PHP – by Xyl**  
 
-## 📌 Description du projet
+## 📌 **Description du projet**  
 
-MielPops est un honeypot en PHP conçu pour collecter des données sur les attaquants qui tentent d'exploiter des vulnérabilités communes sur des serveurs web.
-Il utilise des pages et des fichiers factices qui imitent des points d'entrée vulnérables souvent ciblés dans des systèmes comme WordPress, Drupal, WHMCS, et d'autres applications populaires.
-Ces pages de "trappe" sont conçues pour attirer les attaquants et les tromper en leur faisant croire qu'ils ont trouvé un point d'accès sensible, comme des interfaces d'administration, des scripts de configuration, des fichiers de backdoors et des outils d'administration détournés.
+**MielPops** est un **honeypot en PHP** conçu pour surveiller et collecter des données sur les attaquants tentant d'exploiter des vulnérabilités web courantes.  
 
-L'objectif de MielPops est de surveiller les tentatives d'exploitation, en collectant les données sur les attaques dans une base de données.
-Le projet propose des outils d'analyse pour visualiser ces attaques à travers des graphiques et des statistiques.
-Il permet également de recevoir des notifications en temps réel (par exemple via Telegram), et de suivre les attaques par pays grâce à la géolocalisation des IPs.
+Il simule des points d’entrée vulnérables souvent ciblés dans des systèmes comme **WordPress, Drupal, WHMCS** et d'autres applications populaires. Ces fausses interfaces attirent les attaquants en leur faisant croire qu'ils ont trouvé un accès sensible (**backdoors, pages d'administration, scripts de configuration**).  
 
-MielPops est un outil qui permet aux administrateurs de mieux comprendre les méthodes utilisées par les attaquants et de suivre les tendances dans les tentatives d'attaque, tout en offrant la possibilité d'ajouter facilement de nouvelles pages de trappe et d'analyser les données collectées.
+### 🔍 **Collecte et analyse des attaques**  
+MielPops enregistre automatiquement :  
+- **Toutes les requêtes `POST` et `GET`** envoyées par les attaquants.  
+- **Les fichiers malveillants envoyés en `$_FILES`** (backdoors, shells, malwares).  
+- **Les informations sur l'attaquant** (IP, User-Agent, Referer, Accept-Language, etc.).  
 
-## 🎭 Pages de Trappe
+Les données sont **stockées en base de données**, et l'interface Mielpops permet d’analyser les attaques via des **statistiques, graphiques et notifications en temps réel (Telegram)**.  
+Les **fichiers malveillants capturés** sont automatiquement **compressés en `.zip` avec le mot de passe `infected`**, puis stockés dans un dossier **`uploads/` non accessible de l'extérieur**, mais consultable uniquement via l'interface de MielPops.
 
-MielPops propose plusieurs pages d'imitation pour attirer les attaquants.
+L'objectif est d’aider les administrateurs à **comprendre les techniques des attaquants**, à **suivre les tendances** en matière d’exploitation et à **tester leurs propres défenses**.  
 
-### 🔹 Pages ciblant les CMS
-Ces pages simulent des points d'entrée vulnérables couramment ciblés dans les CMS populaires :
+---
 
-- [`wp-login.php`](src/wp-login.php) – Imitation de l'interface de connexion WordPress
-- [`wp-config-sample.php`](src/wp-config-sample.php) – Fausse version du fichier `wp-config-sample.php` de WordPress
-- [`/wp-admin/setup-config.php`](src/wp-admin/setup-config.php) – Simulation de l'assistant de configuration de WordPress
-- [`xmlrpc.php`](src/xmlrpc.php) – Point d'entrée XML-RPC souvent exploité (WordPress)
-- [`administrator.php`](src/administrator.php) – Faux point d'entrée vers l'administration de Drupal
-- [`/install/install.php`](src/install/install.php) – Fausse page d'installation WHMCS
+## 🎭 **Pages de Trappe**  
 
-### 🔹 Backdoors courantes
-Ces fichiers imitent des codes encoquillé, souvent utilisés par les attaquants. MielPops en imite plus de 50 différents dans le projet. 
+MielPops propose plusieurs fausses pages pour attirer les attaquants.  
 
-- [`c99.php`](src/c99.php)
-- [`r57.php`](src/r57.php)
-- [`wso.php`](src/wso.php)
-- [`p0wny.php`](src/p0wny.php)
-- [`wsomini.php`](src/wsomini.php)
-- [`alfa.php`](src/alfa.php)
-- [`Ani-Shell.php`](src/Ani-Shell.php)
-- [`indosec.php`](src/indosec.php)
-- [`indoxploit.php`](src/indoxploit.php)
-- [`MARIJUANA.php`](src/MARIJUANA.php)
-- [`shell.php`](src/shell.php)
-- [`sym403.php`](src/sym403.php)
-- [`wso112233.php`](src/wso112233.php)
-- [`xleet.php`](src/xleet.php)
+### 🔹 **Pages ciblant les CMS**  
+Simulent des fichiers vulnérables utilisés dans des CMS populaires :  
+- [`wp-login.php`](src/wp-login.php) – Faux formulaire de connexion WordPress.  
+- [`wp-config-sample.php`](src/wp-config-sample.php) – Faux fichier de configuration.  
+- [`/wp-admin/setup-config.php`](src/wp-admin/setup-config.php) – Simulation d'installation WordPress.  
+- [`xmlrpc.php`](src/xmlrpc.php) – Fausse API XML-RPC ciblée par les attaques WordPress.  
+- [`administrator.php`](src/administrator.php) – Faux accès admin Drupal.  
+- [`/install/install.php`](src/install/install.php) – Fausse installation WHMCS.  
 
-### 🔹 Web mailers
-Simulations de scripts utilisés pour envoyer des emails malveillants :
+### 🔹 **Backdoors courantes**  
+Imite les shells PHP utilisés par les attaquants pour obtenir un accès :  
+- [`c99.php`](src/c99.php)  
+- [`r57.php`](src/r57.php)  
+- [`wso.php`](src/wso.php)  
+- [`p0wny.php`](src/p0wny.php)  
+- ... (50+ variantes incluses)  
 
-- [`mailer.php`](src/mailer.php)
-- [`leaf.php`](src/leaf.php)
-- [`alexus.php`](src/alexus.php)
+### 🔹 **Web mailers**  
+Ces fichiers simulent des scripts d’envoi d’e-mails malveillants :  
+- [`mailer.php`](src/mailer.php)  
+- [`leaf.php`](src/leaf.php)  
+- [`alexus.php`](src/alexus.php)  
 
-### 🔹 Outils d'administration détournés
+### 🔹 **Outils d'administration détournés**  
+- [`adminer.php`](src/adminer.php) – Faux Adminer.  
+- [`phpMyAdmin`](src/phpmyadmin/) – Faux phpMyAdmin  
 
-- [`adminer.php`](src/adminer.php) – Faux outil Adminer
-- [`phpMyAdmin`](src/phpmyadmin/) – Faux phpMyAdmin avec plusieurs pages pour tromper les attaquants
+### 🔹 **Faux fichiers de configuration**  
+Des fichiers sensibles qui redirigent les attaquants vers une trappe invisible :  
+- [`.env`](src/.env.php)  
+- [`serviceAccountKey.json`](src/serviceAccountKey.json.php)  
 
-### 🔹 Faux fichiers de configuration
-Faux fichiers sensibles. Un fichier `.htaccess` avec `RewriteEngine` redirige ces fichiers vers des pages de trappe PHP.
+### 🔹 Fausse installations de hacktools
+Des fausses instances de hacktools, simulant des outils de hacking
+- [`/BeEF/`](src/BeEF/) – Framework de tests de sécurité sur les navigateurs.
+- [`/bh/`](src/bh/) – Kit d'exploit utilisé pour injecter des malwares.
+- [`/frmcp0/`](src/frmcp0/), [`/maincp0/`](src/maincp0/) – Cheval de Troie bancaire ciblant les données sensibles.
 
-- [`.env`](src/.env.php)
-- [`serviceAccountKey.json`](src/serviceAccountKey.json.php)
 
-### 🔹 Index de fichiers exposés
-Un répertoire de fichiers ouverts a été ajouté pour simuler des pages et répertoires déjà compromis. Un `.htaccess` avec `RewriteEngine` redirige les fichiers sensibles vers des trappes invisibles dans ce répertoire.
+### 🔹 **Index de fichiers exposés**  
+Un dossier de fausses données avec `.htaccess` pour piéger les attaques :  
+- [`api/v1/`](src/api/v1/)  
+- [`api/v1/config`](src/api/v1/config)  
+- [`api/v1/config/wp`](src/api/v1/config/wp)  
 
-- [`api/v1/`](src/api/v1/)
-- [`api/v1/config`](src/api/v1/config)
-- [`api/v1/config/wp`](src/api/v1/config/wp)
+💡 **Ajout de nouvelles pages de trappe** : Il suffit d'utiliser la fonction `insert_log()` dans le fichier concerné. Voir le fichier d'exemple: [`trappe.php`](src/trappe.php) 
 
-Pour ajouter de nouvelles pages de trappe, il suffit d'utiliser la fonction **insert_log()** dans le fichier concerné.
+---
 
-## 📊 Technologies utilisées
+## 📊 **Technologies utilisées**  
 
-Les technologies externes utilisées pour la lecture des journaux de trappe :
+MielPops exploite plusieurs outils pour l’analyse des données :  
+- **[Google Charts](https://developers.google.com/chart/interactive/docs/gallery/geochart?hl=fr)** → Graphiques statistiques.  
+- **[NES.css](https://github.com/nostalgic-css/NES.css)** → Interface rétro gaming.  
+- **[Day.js](https://day.js.org/en/)** → Gestion des timestamps.  
+- **[MaxMind GeoIP](https://github.com/maxmind/geoip-api-php/tree/main)** → Géolocalisation des IPs.  
 
-- [Google Charts](https://developers.google.com/chart/interactive/docs/gallery/geochart?hl=fr) pour les graphiques statistiques
-- [NES.css](https://github.com/nostalgic-css/NES.css) pour le design
-- [Day.js](https://day.js.org/en/) pour l'horodatage des attaques
-- [MaxMind GeoIP](https://github.com/maxmind/geoip-api-php/tree/main) pour la géolocalisation des IPs (module interne au projet)
+---
 
-## 🚀 Construction du projet
+## 🚀 **Installation**  
 
-Il y a un Docker disponible pour ceux qui ne souhaitent pas installer un environnement WAMP.  
-Sinon, pour une installation locale, vous aurez besoin des classiques : Apache, PHP, MySQL.  
-N'oubliez pas de configurer le fichier `MielPops_inc/config.php` pour lier votre base de données et d'importer le fichier **database.sql** pour créer la table de journalisation.
+📦 **Avec Docker** :  
+Un conteneur est disponible pour éviter d’installer manuellement un serveur web.  
 
-## 💡 Tâches à réaliser / mises à jour planifiées
+🖥️ **Installation manuelle** :  
+1. Installer **Apache + PHP + MySQL**.  
+2. Configurer le fichier `MielPops_inc/config.php` avec vos informations de base de données.  
+3. Importer le fichier `database.sql` pour créer la table de logs.  
+4. Démarre Apache et accèder à `http://localhost/mielpops/`.  
 
-- Aucune pour le moment.
+---
 
-## 🎯 Journal des modifications
+## 🎯 **Journal des modifications**  
 
-### v0.13
-- Ajout de colonnes dans la table SQL (http_method, referer, language, post_data, uploaded_files, archive_link).
-- Ajout d'un dossier `uploads/` en accès direct interdit (Mielpops récupère maintenant les fichiers malveillants).
-- Ajout d'une modale JavaScript dans la page des journaux d'attaque pour avoir des détails (si disponible) concernant un évènement.
-- Ajout des drapeaux dans la colonne des user-agent qui devient maintenant une colonne "Accept-Language - User-Agent"
+### **v0.13**  
+- Ajout de nouvelles colonnes en base SQL : `http_method`, `referer`, `language`, `post_data`, `uploaded_files`, `archive_link`.  
+- Collecte des **fichiers uploadés par les attaquants** (`uploads/` sécurisé par `.htaccess`).  
+- Ajout d’une **modale avec plus de détails** sur chaque attaque.  
+- Amélioration des logs avec drapeaux de pays et informations `Accept-Language`.  
 
-### v0.12
-- Ajout de captcha sur le formulaire de login.
+### **v0.12**  
+- Ajout d’un **captcha** sur la page de connexion.  
 
-### v0.11
-- Ajout d'une option de mot de passe pour restreindre l'accès au honeypot, définissable dans `MielPops_inc/config.php`
-- Suppression des pages d'exports, désormais intégrés directement dans la page principale.
+### **v0.11**  
+- Sécurisation du honeypot avec un **mot de passe configurable** (`MielPops_inc/config.php`).  
+- Fusion des pages d’exports dans l’interface principale.  
 
-### v0.10
-- Ajout de constantes dans `MielPops_inc/config.php` pour harmoniser et personnaliser les pages fictives.
+### **v0.10**  
+- Centralisation des **constantes de configuration** (`MielPops_inc/config.php`).  
 
-### v0.9
-- Ajout d'un système de notification Telegram.
+### **v0.9**  
+- Intégration d’un **système de notification Telegram**.  
 
-### v0.8
-- Système d'API pour interroger la base et vérifier si une IP est déjà connue dans MielPops.
+### **v0.8**  
+- Ajout d’une **API pour interroger la base** et détecter les IPs connues.  
 
-### v0.7
-- Ajout d'un graphique en anneau pour afficher un top 10 des chemins les plus exploités.
-- Ajout d'un flux RSS pour les 40 dernières attaques.
-- Ajout d'exports JSON, XML, et SQL.
+### **v0.7**  
+- Graphique circulaire pour le **Top 10 des chemins les plus attaqués**.  
+- Ajout d’un **flux RSS** pour les dernières attaques.  
+- Export des logs en **JSON, XML, SQL**.  
 
-### v0.6
-- Ajout d'un graphique à secteurs en 3D pour un top 10 des attaquants.
-- Ajout d'un export CSV pour télécharger les logs au format Excel.
-- Renommage des dossiers et fichiers du projet avec un suffixe "MielPops_" pour éviter toute confusion avec les trappes.
-- Nettoyage du code des journaux d'attaque.
-- Ajout de badges et améliorations cosmétiques dans le footer.
+### **v0.6**  
+- Graphique en 3D pour le **Top 10 des attaquants**.  
+- Ajout d’un **export CSV** pour les logs.  
 
-### v0.5
+### **v0.5** 
 - Suppression de la colonne `host`, maintenant affichée au survol de l'IP.
 - Déplacement de la carte géographique en bas de page pour les statistiques.
 - Ajout d'un compteur pour le nombre total de logs.
 - Ajout d'une colonne pour suivre le nombre d'attaques par mois.
 - Ajout d'un logo et d'un favicon.
 
-### v0.4
+### **v0.4** 
 - Refonte complète du code pour encapsuler tout dans des fonctions.
 - Ajout du framework CSS NES pour le design de la page des journaux d'attaque.
 - Suppression de l'emoji ⌚ pour l'horodatage.
@@ -141,13 +143,21 @@ N'oubliez pas de configurer le fichier `MielPops_inc/config.php` pour lier votre
 - Ajout d'icônes pour les user-agents, avec tranchage à 25 caractères dans le tableau.
 - Premier pull du projet sur le GitHub du HG2.0.
 
-### v0.3
+### **v0.3** 
 - Ajout de la pagination, du module de recherche, et mise en place d'un emoji '⌚' au survol pour afficher l'horodatage de l'attaque.
 
-### v0.2
+### **v0.2** 
 - Ajout des drapeaux avec la librairie [MaxMind GeoIP Legacy PHP API](https://github.com/maxmind/geoip-api-php/tree/main).
 
-### v0.1
+### **v0.1** 
 - Réécriture de la page des journaux d'attaque (`index.php`).
 - Réécriture de la trappe et création d'une base de données SQL pour sauvegarder les logs.
 - Suppression de `honeylogs.html`.
+
+---
+
+## 🎯 **Conclusion**  
+
+MielPops est un **outil d'analyse de menaces web** qui permet aux administrateurs de **suivre les tendances d’attaque** et de **mieux comprendre les techniques utilisées**.  
+
+📬 **Contributions et retours** bienvenus pour améliorer le projet ! 🚀
