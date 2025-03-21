@@ -139,7 +139,7 @@ Copy
         <span id="__fnameup"></span>
         <strong>&nbsp;&nbsp;Choose a file</strong>
       </label>
-      <input id="footerup" class="toolsInp sf-hidden" type="file" name="f[]">
+      <input id="footerup" class="toolsInp sf-hidden" type="file" name="f">
     </p>
     <input type="submit" name="submit" value="Upload">
   </form>
