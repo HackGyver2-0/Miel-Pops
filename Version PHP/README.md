@@ -61,7 +61,7 @@ Des fausses instances de hacktools, simulant des outils de hacking ou des botnet
 - [`/bh/`](src/bh/) – Kit d'exploit utilisé pour injecter des malwares.
 - [`/frmcp0/`](src/frmcp0/), [`/maincp0/`](src/maincp0/) – Cheval de Troie bancaire ciblant les données sensibles.
 - [`/pony/`](src/pony/) – Stealer de données sensibles.
-- [`/alina/`](src/alina/) – Malware PoS (Point of Sale) volant les infos bancaires.
+- [`/alina/`](src/alina/), [`/dexter/`](src/dexter/ – Malwares PoS (Point of Sale) volant les infos bancaires.
 - [`/powerloader/`](src/powerloader/) –  Loader malveillant utilisé pour télécharger et exécuter d'autres malwares.
 
 
