@@ -56,14 +56,14 @@ Des fichiers sensibles qui redirigent les attaquants vers une trappe invisible :
 - [`serviceAccountKey.json`](src/serviceAccountKey.json.php)  
 
 ### 🔹 Fausse installations de hacktools
-Des fausses instances de hacktools, simulant des outils de hacking ou des botnets.
+Des fausses instances de hacktools, simulant des outils de hacking ou des botnets axés cardings.
 - [`/BeEF/`](src/BeEF/) – Framework de tests de sécurité sur les navigateurs.
 - [`/bh/`](src/bh/) – Kit d'exploit utilisé pour injecter des malwares.
 - [`/frmcp0/`](src/frmcp0/), [`/maincp0/`](src/maincp0/) – Cheval de Troie bancaire ciblant les données sensibles.
 - [`/pony/`](src/pony/) – Stealer de données sensibles.
 - [`/alina/`](src/alina/), [`/dexter/`](src/dexter/ – Malwares PoS (Point of Sale) volant les infos bancaires.
 - [`/powerloader/`](src/powerloader/) –  Loader malveillant utilisé pour télécharger et exécuter d'autres malwares.
-
+- [`/seco/`](src/seco/) – Système ATS (Automatic Transfer System) outil malveilliant pour automatiser des transferts frauduleux sur des comptes bancaires.
 
 ### 🔹 **Index de fichiers exposés**  
 Un dossier de fausses données avec `.htaccess` pour piéger les attaques :  
