@@ -2,8 +2,13 @@
 require_once 'MielPops_inc/config.php';
 require_once 'MielPops_inc/functions.php';
 
-session_start();
+// Déterminer la langue (par défaut 'fr')
+$lang = $config['lang'] ?? 'fr';
 
+// Charger les traductions selon la langue définie
+$translations = require "MielPops_inc/lang/{$lang}.php";
+
+session_start();
 // Vérifier si un mot de passe est défini dans config.php
 if (!empty(ADMIN_PASSWORD)) {
     // Vérifier si l'utilisateur est déjà connecté
@@ -11,7 +16,7 @@ if (!empty(ADMIN_PASSWORD)) {
         // Vérification du captcha en premier
         if (!empty($_POST['captcha'])) {
             if ($_POST['captcha'] != $_SESSION['captcha']) {
-                $error = "Captcha incorrect.";
+                $error = __('LANG_ERROR_CAPTCHA');
             } elseif (!empty($_POST['password'])) {
                 // Si le captcha est bon, on vérifie le mot de passe
                 if ($_POST['password'] === ADMIN_PASSWORD) {
@@ -19,22 +24,22 @@ if (!empty(ADMIN_PASSWORD)) {
                     header("Location: {$_SERVER['PHP_SELF']}");
                     exit;
                 } else {
-                    $error = "Mot de passe incorrect.";
+                    $error = __('LANG_ERROR_PASSWORD');
                 }
             }
         }
 
         // Définit le css 'is-error' sur la bonne input en fonction du messsage d'erreur.
-        $passwordErrorClass = (!empty($error) && strpos($error, 'Mot de passe') !== false) ? ' is-error' : '';
-        $captchaErrorClass = (!empty($error) && strpos($error, 'Captcha') !== false) ? ' is-error' : '';
-
+        $passwordErrorClass = (!empty($error) && strpos($error, __('LANG_ERROR_PASSWORD')) !== false) ? ' is-error' : '';
+        $captchaErrorClass = (!empty($error) && strpos($error, __('LANG_ERROR_CAPTCHA')) !== false) ? ' is-error' : '';
+        // Affichage du login.
         echo '
         <!DOCTYPE html>
-        <html lang="fr">
+        <html lang="' . $lang . '">
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Authentification</title>
+            <title>' . __('LANG_TITLE_UNLOGED') . '</title>
             <link rel="icon" type="image/png" href="MielPops_imgs/favicon.png" />
             <link href="https://fonts.googleapis.com/css?family=Press+Start 2P" rel="stylesheet">
             <link href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css" rel="stylesheet" />
@@ -49,20 +54,28 @@ if (!empty(ADMIN_PASSWORD)) {
             </style>
         </head>
         <body>
+		<div style="position: absolute; top: 10px; right: 10px;">
+    <a href="?lang=fr">
+        <img src="MielPops_imgs/flags/fr.png" alt="Français">
+    </a>
+    <a href="?lang=en">
+        <img src="MielPops_imgs/flags/en.png" alt="English">
+    </a>
+</div>
             <div class="login-container">
                 <img src="MielPops_imgs/logo.png"><br><br>
                 <form method="POST">
-                    <h2>🔒 Accès restreint</h2>
+                    <h2>🔒 ' . __('LANG_RESTRICTED_ACCESS') . '</h2>
 
                     <!-- Mot de passe -->
                     <div class="input-container">
-                        <label for="password">Mot de passe :</label>
+                        <label for="password">' . __('LANG_PASSWORD') . ' :</label>
                         <input type="password" id="password" name="password" class="nes-input' . $passwordErrorClass . '" required>
                     </div>
 
                     <!-- Captcha -->
                     <div class="input-container">
-                        <label for="captcha">Captcha :</label>
+                        <label for="captcha">' . __('LANG_CAPTCHA') . ' :</label>
                         <div class="captcha-container">
                             <input type="text" id="captcha" name="captcha" class="nes-input' . $captchaErrorClass . '" required>
                             <img src="?captcha=true" alt="Captcha">
@@ -70,7 +83,7 @@ if (!empty(ADMIN_PASSWORD)) {
                     </div>
 
                     <br>
-                    <button type="submit" class="nes-btn is-primary">Se connecter</button>
+                    <button type="submit" class="nes-btn is-primary">' . __('LANG_BTN_LOGIN') . '</button>
                     <br><br>';
                     if (!empty($error)) {
                         echo '<p class="nes-text is-error">'.$error.'</p>';
@@ -83,14 +96,12 @@ if (!empty(ADMIN_PASSWORD)) {
         exit;
     }
 }
-
 // Déconnexion
 if (isset($_GET['logout'])) {
     session_destroy();
     header("Location: {$_SERVER['PHP_SELF']}");
     exit;
 }
-
 // Fonctions pour les stats, appelée depuis inc/functions.php 
 $total_logs = countTotalLogs();
 $mapData = getMapData();
@@ -117,9 +128,9 @@ if (!empty($_GET['export'])) {
             generateRSS();
             break;
         default:
-            die("Format d'export inconnu.");
+			die(__('LANG_FORMAT_EXPORT_UKNOWN'));
     }
-    exit; // Stoppe l'exécution après l'export
+    exit;
 }
 
 // Gestion du téléchargement d’archives ZIP
@@ -128,20 +139,35 @@ if (isset($_GET['download'])) {
 }
 
 // La pagination et la recherche 
-$page = max(intval($_GET['page'] ?? 1), 1);
-$search = trim($_GET['search'] ?? '');
+$search = isset($_GET['search']) ? trim($_GET['search']) : "";
+$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+$limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 20;
 
-// Fonction pour afficher les logs, appelée depuis inc/functions.php 
-$logs = getLogs($search, $page);
+// Nombre de logs par page
+$validLimits = [20, 30, 40, 50, 100];
+if (!in_array($limit, $validLimits)) {
+    $limit = 20;
+}
+
+// Vérifier si on veut uniquement les logs avec fichiers
+$filterUploads = isset($_GET['filter']) && $_GET['filter'] === 'uploads';
+
+// Sélectionner la bonne fonction, si y'a un filtre, ou non.
+if ($filterUploads) {
+    $logsData = getLogsWithUploads($search, $page, $limit);
+} else {
+    $logsData = getLogs($search, $page, $limit);
+}
+$logs = $logsData;
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?php echo $lang ?>">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MielPops &middot; Journal d'attaques</title>
+  <title>MielPops &middot; <?php echo __('LANG_TITLE_LOGED'); ?></title>
   <link rel="icon" type="image/png" href="MielPops_imgs/favicon.png" />
   <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
   <link href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css" rel="stylesheet" />
@@ -222,7 +248,6 @@ $logs = getLogs($search, $page);
       chart.draw(data, options);
     };
   </script>
-
   <script type="text/javascript">
         google.charts.load('current', {'packages':['bar']});
         google.charts.setOnLoadCallback(drawChart);
@@ -232,16 +257,16 @@ $logs = getLogs($search, $page);
 
             var options = {
                 chart: {
-                    title: 'Nombre d\'événements par mois',
-                    subtitle: 'Nombre d\'événements enregistrés sur l\'année en cours',
+                    title: '<?php echo __('LANG_BAR1STATS_EVENT_MONTHLY'); ?>',
+                    subtitle: '<?php echo __('LANG_BAR1STATS_EVENT_SUBTITLE_MONTHLY'); ?>',
                 },
                 bars: 'vertical',
                 legend: { position: 'none' },
                 hAxis: {
-                    title: 'Mois',
+                    title: '<?php echo __('LANG_BAR1STATS_EVENT_HAXIS_TITLE'); ?>',
                 },
                 vAxis: {
-                    title: 'Nombre d\'événements',
+                    title: '<?php echo __('LANG_BAR1STATS_EVENT_VAXIS_TITLE'); ?>',
                 },
                 colors: ['#4285F4']
             };
@@ -258,7 +283,7 @@ $logs = getLogs($search, $page);
             var data = google.visualization.arrayToDataTable(<?php echo $chartDataIPs; ?>);
 
             var options = {
-                title: 'Top 10 des attaquants les plus fréquents',
+                title: '<?php echo __('LANG_CORECHART1STATS_EVENT_TITLE'); ?>',
                 is3D: true, // Activer le mode 3D
                 pieSliceText: 'value', // Affiche les valeurs directement sur le graphique
                 slices: { 0: {offset: 0.1}, 1: {offset: 0.05} } // Effet décalé pour visibilité
@@ -276,7 +301,7 @@ $logs = getLogs($search, $page);
             var data = google.visualization.arrayToDataTable(<?php echo $exploitData; ?>);
 
             var options = {
-                title: "Top 10 des chemins les plus exploités",
+                title: "<?php echo __('LANG_CORECHART2STATS_EVENT_TITLE'); ?>",
                 pieHole: 0.4, // Rend le graphique en anneau (donut)
             };
 
@@ -284,42 +309,117 @@ $logs = getLogs($search, $page);
             chart.draw(data, options);
         }
     </script>
-	
+<?php
+// du PHP qui apelle des fonctions pour le prochain graphique Google.
+$diskStats = getDiskUsage();
+$extensionsData = countFileExtensions();
+$totalFiles = $extensionsData['totalFiles'];
+?>
+    <script type="text/javascript">
+    google.charts.load('current', { 'packages': ['gauge'] });
+    google.charts.setOnLoadCallback(drawChart);
+
+    function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+            ['Label', 'Value'],
+            ['<?php echo __('LANG_GAUGE_USED_SPACE'); ?>', <?php echo $diskStats['diskUsed']['size']; ?>],
+
+        ]);
+
+        var options = {
+            width: 400, height: 200,
+            min: 0,
+            max: <?php echo $diskStats['diskTotal']['size']; ?>,
+            redFrom: 0, redTo: <?php echo $diskStats['diskUsed']['size']; ?>,
+            greenFrom: <?php echo $diskStats['diskUsed']['size']; ?>, greenTo: <?php echo $diskStats['diskTotal']['size']; ?>,
+            minorTicks: 5
+        };
+
+        var chart = new google.visualization.Gauge(document.getElementById('gauge_div'));
+        chart.draw(data, options);
+    }
+    </script>
+<script>
+  google.charts.load('current', {packages: ['corechart']});
+  google.charts.setOnLoadCallback(drawChart);
+
+  function drawChart() {
+    var data = google.visualization.arrayToDataTable([
+      ['<?php echo __('LANG_BAR2STATS_EXTENTIONS'); ?>', '<?php echo __('LANG_BAR2STATS_COUNT'); ?>'],
+      <?php
+      foreach ($extensionsData['extensions'] as $ext => $count) {
+          echo "['$ext', $count],";
+      }
+      ?>
+    ]);
+
+    var options = {
+      title: '<?php echo __('LANG_BAR2STATS_EVENT_TITLE'); ?>',
+      chartArea: {width: '50%'},
+
+    };
+
+    var chart = new google.visualization.ColumnChart(document.getElementById('chartExtensions_div'));
+    chart.draw(data, options);
+  }
+</script>
 </head>
+
 <body>
+
+    <!-- Selection de la langue, en haut, coin droit. -->
+<div style="position: absolute; top: 10px; right: 10px;">
+    <a href="?lang=fr">
+        <img src="MielPops_imgs/flags/fr.png" alt="Français">
+    </a>
+    <a href="?lang=en">
+        <img src="MielPops_imgs/flags/en.png" alt="English">
+    </a>
+</div>
+
+    <!-- Le Menu de l'appli -->
   <div id="container">
-  
 	<center><img src="MielPops_imgs/logo.png"></br></br>
-	<a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>"><button type="button" class="nes-btn is-primary">Accueil MielPops</button></a>
-    <a href="?export=csv"><button type="button" class="nes-btn is-primary">Export CSV</button></a>
-    <a href="?export=xml"><button type="button" class="nes-btn is-primary">Export XML</button></a>
-    <a href="?export=sql"><button type="button" class="nes-btn is-primary">Export SQL</button></a>
-    <a href="?export=json"><button type="button" class="nes-btn is-primary">Export .JSON</button></a>
-    <a href="?export=rss"><button type="button" class="nes-btn is-primary">Flux RSS</button></a>
-    <button type="button" class="nes-btn is-warning" onclick="document.getElementById('dialog-rounded').showModal();">API INFO</button>
+	<a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>"><button type="button" class="nes-btn is-primary"><?php echo __('LANG_BTN_HOME'); ?></button></a>
+	<a href="?filter=uploads"><button type="button" class="nes-btn is-primary"><?php echo __('LANG_BTN_UPLOADS'); ?></button></a>
+    <a href="?export=csv"><button type="button" class="nes-btn is-primary"><?php echo __('LANG_BTN_CSV'); ?></button></a>
+    <a href="?export=xml"><button type="button" class="nes-btn is-primary"><?php echo __('LANG_BTN_XML'); ?></button></a>
+    <a href="?export=sql"><button type="button" class="nes-btn is-primary"><?php echo __('LANG_BTN_SQL'); ?></button></a>
+    <a href="?export=json"><button type="button" class="nes-btn is-primary"><?php echo __('LANG_BTN_JSON'); ?></button></a>
+    <a href="?export=rss"><button type="button" class="nes-btn is-primary"><?php echo __('LANG_BTN_RSS'); ?></button></a>
+    <button type="button" class="nes-btn is-warning" onclick="document.getElementById('dialog-rounded').showModal();"><?php echo __('LANG_BTN_API'); ?></button>
 	<?php if (!empty(ADMIN_PASSWORD)): ?>
-    <a href="?logout=true"><button type="button" class="nes-btn is-error">Déconnexion</button></a>
+    <a href="?logout=true"><button type="button" class="nes-btn is-error"><?php echo __('LANG_BTN_LOGOUT'); ?></button></a>
     <?php endif; ?>
 	</br>
 	</center>
 
-    <!-- Search -->
+    <!-- La recherche -->
     <form method="GET" id="search-box" style="width: 99%;">
       <div class="nes-field grow">
-        <input type="text" name="search" class="nes-input" placeholder="Rechercher..." value="<?php echo htmlspecialchars($search, ENT_QUOTES) ?>">
+        <input type="text" name="search" class="nes-input" placeholder="<?php echo __('LANG_INPUT_SEARCH'); ?>" value="<?php echo htmlspecialchars($search, ENT_QUOTES) ?>">
       </div>
+	  <div class="nes-select" style="width: 12%;">
+      <select name="limit" id="default_select">
+            <?php foreach ($validLimits as $option): ?>
+                <option value="<?= $option; ?>" <?= $option == $limit ? 'selected' : ''; ?>>
+                    <?php echo __('LANG_OPTION_SHOW'); ?> <?= $option; ?> <?php echo __('LANG_OPTION_SHOWLOGS'); ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+		</div>
 
-      <button type="submit" class="nes-btn">&#128269; Rechercher</button>
+      <button type="submit" class="nes-btn">&#128269; <?php echo __('LANG_BTN_SEARCH'); ?></button>
     </form>
 
-    <!-- Logs -->
+    <!-- Le tableau principale de lecture des logs -->
     <div class="nes-table-responsive">
       <table class="nes-table is-bordered is-centered" style="width: 99%;">
         <tr>
-          <th width="220px">Date</th>
-          <th width="440px">IP</th>
-          <th>Chemin</th>
-          <th>Accept-Language - User-Agent</th>
+          <th width="220px"><?php echo __('LANG_MAIN_TABLE_DATE'); ?></th>
+          <th width="440px"><?php echo __('LANG_MAIN_TABLE_IP'); ?></th>
+          <th><?php echo __('LANG_MAIN_TABLE_PATH'); ?></th>
+          <th><?php echo __('LANG_MAIN_TABLE_ACCEPTLANGUAGE_USERAGENT'); ?></th>
         </tr>
 
         <?php foreach ($logs->items as $log):
@@ -366,39 +466,53 @@ $logs = getLogs($search, $page);
       </table>
     </div>
 
-    <!-- Pagination -->
-    <div id="pagination">
-      <?php if ($logs->page > 1): ?>
-        <a
-          class="nes-btn"
-          href="?search=<?php echo urlencode($search) ?>&page=<?php echo $logs->page - 1 ?>">
-          ⬅️ Précédent
-        </a>
-      <?php else: ?>
-        <button
-          class="nes-btn is-disabled">
-          ⬅️ Précédent
-        </button>
-      <?php endif; ?>
+<div id="pagination" style="margin: 20px 0; text-align: center;">
+  <?php
+  // Conserver le paramètre filter si actif
+  $filterParam = $filterUploads ? '&filter=uploads' : '';
 
-      <span>Page <?php echo $logs->page ?> sur <?php echo $logs->pages ?></span>
+  if ($page > 1): ?>
+    <a class="nes-btn" href="?search=<?php echo urlencode($search); ?>&page=1&limit=<?php echo $limit . $filterParam; ?>">⏮️ <?php echo __('LANG_BTN_PAGINATION_START'); ?></a>
+    <a class="nes-btn" href="?search=<?php echo urlencode($search); ?>&page=<?php echo $page - 1; ?>&limit=<?php echo $limit . $filterParam; ?>">⬅️ <?php echo __('LANG_BTN_PAGINATION_PREVIOUS'); ?></a>
+  <?php else: ?>
+    <button class="nes-btn is-disabled">⏮️ <?php echo __('LANG_BTN_PAGINATION_START'); ?></button>
+    <button class="nes-btn is-disabled">⬅️ <?php echo __('LANG_BTN_PAGINATION_PREVIOUS'); ?></button>
+  <?php endif; ?>
 
-      <?php if ($logs->page < $logs->pages): ?>
-        <a
-          class="nes-btn"
-          href="?search=<?php echo urlencode($search) ?>&page=<?php echo $logs->page + 1 ?>">
-          Suivant ➡️
-        </a>
-      <?php else: ?>
-        <button
-          class="nes-btn is-disabled">
-          Suivant ➡️
-        </button>
-      <?php endif; ?>
-    </div>
+  <span style="margin: 0 10px;"><?php echo __('LANG_TXT_PAGINATION_PAGE'); ?> <?php echo $page; ?> <?php echo __('LANG_TXT_PAGINATION_ON'); ?> <?php echo $logs->pages; ?></span>
+
+  <?php if ($page < $logs->pages): ?>
+    <a class="nes-btn" href="?search=<?php echo urlencode($search); ?>&page=<?php echo $page + 1; ?>&limit=<?php echo $limit . $filterParam; ?>"><?php echo __('LANG_BTN_PAGINATION_NEXT'); ?> ➡️</a>
+    <a class="nes-btn" href="?search=<?php echo urlencode($search); ?>&page=<?php echo $logs->pages; ?>&limit=<?php echo $limit . $filterParam; ?>"><?php echo __('LANG_BTN_PAGINATION_LAST'); ?> ⏭️</a>
+  <?php else: ?>
+    <button class="nes-btn is-disabled"><?php echo __('LANG_BTN_PAGINATION_NEXT'); ?> ➡️</button>
+    <button class="nes-btn is-disabled"><?php echo __('LANG_BTN_PAGINATION_LAST'); ?> ⏭️</button>
+  <?php endif; ?>
+
+<!-- Choix de la limite par page -->
+<div class="nes-select">
+  <form method="GET">
+    <input type="hidden" name="search" value="<?php echo htmlspecialchars($search); ?>">
+    
+    <!-- Garder "filter=uploads" si actif -->
+    <?php if (!empty($_GET['filter']) && $_GET['filter'] === 'uploads'): ?>
+      <input type="hidden" name="filter" value="uploads">
+    <?php endif; ?>
+    <select name="limit" class="nes-select" id="limit" onchange="this.form.submit()">
+      <?php foreach ([20, 30, 40, 50, 100] as $option): ?>
+        <option value="<?php echo $option; ?>" <?php echo ($limit == $option) ? 'selected' : ''; ?>>
+          <?php echo $option; ?>
+        </option>
+      <?php endforeach; ?>
+    </select>
+  </form>
+</div>
+</div>
+
+
 	<br>
     <!-- Affichage des graphiques Google -->
-<section class="nes-container with-title" style="width: 99%;"><h3 class="title"><?php echo "<p style=\"font-size: 15px;\">Nombre total d'événements : <span class=\"nes-text is-success\">" . $total_logs . "</span></p><br>"; ?></h3>
+<section class="nes-container with-title" style="width: 99%;"><h3 class="title"><p style="font-size: 15px;"><?php echo __('LANG_TXT_STATS_TOTAL_EVENTS') . " : <span class=\"nes-text is-success\">" . $total_logs . "</span></p></h3>"; ?><br>
     <div class="chart-container">
     <div id="chart_div" style="width: 760px; height: 500px; margin:0 auto;" class="chart"></div>
 	<div id="bar_chart" style="width: 900px; height: 500px; margin:0 auto;" class="chart"></div>
@@ -407,8 +521,23 @@ $logs = getLogs($search, $page);
     <div id="pie_chart" class="chart"></div>
     <div id="exploit_chart" class="chart"></div>
 </div>
+<hr>
+    <h2><?php echo __('LANG_TXT_STATS_DISK_USAGE'); ?></h2>
+    <p><?php echo __('LANG_TXT_STATS_DISK_TOTAL') . ": " . $diskStats['diskTotal']['size'] . " " . $diskStats['diskTotal']['unit']; ?></p>
+    <p><?php echo __('LANG_TXT_STATS_DISK_USED') . ": " . $diskStats['diskUsed']['size'] . " " . $diskStats['diskUsed']['unit']; ?></p>
+    <p><?php echo __('LANG_TXT_STATS_DISK_FREE') . ": " . $diskStats['diskFree']['size'] . " " . $diskStats['diskFree']['unit']; ?></p>
+    <h2>Honeypot</h2>
+    <p><?php echo __('LANG_TXT_STATS_UPLOAD_FOLDER') . ": " . $diskStats['uploads']['size'] . " " . $diskStats['uploads']['unit']; ?></p>
+    <p><?php echo __('LANG_TXT_STATS_UPLOAD_TOTAL') . ": <strong>" . $totalFiles; ?></strong></p>
+
+<div class="charts-container">
+    <div id="gauge_div"></div>
+<div id="chartExtensions_div"></div>
+</div>
+
 </section>
 
+    <!-- Le footer -->
 <center>
 <p>Mielpops v<?php echo MIELPOPS_VERSION; ?></p>
 <a href="https://github.com/HackGyver2-0" class="nes-badge"><span class="is-warning">Github</span></a>
@@ -416,41 +545,65 @@ $logs = getLogs($search, $page);
 <a href="https://www.facebook.com/HackGyver/" class="nes-badge"><span class="is-success">Facebook</span></a>
 </center>
   </div>
-
+  
+    <!-- Les dialogs pour le javascript. -->
 <dialog class="nes-dialog is-rounded" id="log-details-modal">
     <form method="dialog">
-        <p class="title">📜 Détails de la requête</p>
-        <p><strong>Méthode :</strong> <span id="log-method"></span></p>
-        <p><strong>Données :</strong> <pre id="log-data"></pre></p>
+        <p class="title">📜 <?php echo __('LANG_TXT_DIALOG_DETAIL_TITLE'); ?></p>
+        <p><strong><?php echo __('LANG_TXT_DIALOG_DETAIL_METHOD'); ?> :</strong> <span id="log-method"></span></p>
+        <p><strong><?php echo __('LANG_TXT_DIALOG_DETAIL_DATAS'); ?> :</strong> <pre id="log-data"></pre></p>
 <div id="file-section">
-    <p><strong>Fichiers uploadés :</strong></p>
-    <pre id="log-files">Aucun fichier</pre>
+    <p><strong><?php echo __('LANG_TXT_DIALOG_DETAIL_FILE_UPLOADED'); ?></strong></p>
+    <pre id="log-files"><?php echo __('LANG_TXT_DIALOG_DETAIL_NOFILE'); ?></pre>
 </div>
 
 <div id="archive-section">
-    <p><strong>Archive ZIP :</strong></p>
+    <p><strong><?php echo __('LANG_TXT_DIALOG_DETAIL_ARCHIVEZIP'); ?> :</strong></p>
     <p id="log-archive">
-        <a href="#" target="_blank">Aucun fichier</a>
+        <a href="#" target="_blank"><?php echo __('LANG_TXT_DIALOG_DETAIL_NOFILE'); ?></a>
     </p>
 </div>
         <menu class="dialog-menu">
-            <button class="nes-btn is-success">Fermer</button>
+            <button class="nes-btn is-success"><?php echo __('LANG_BTN_DETAIL_CLOSE'); ?></button>
         </menu>
     </form>
 </dialog>
-
   <dialog class="nes-dialog is-rounded" id="dialog-rounded">
     <form method="dialog">
-      <p class="title">Utilisation de l'API</p>
+      <p class="title"><?php echo __('LANG_TXT_DIALOG_API_TITLE'); ?></p>
       <p>- MielPops_inc/MielPops_API.php?ip=127.0.0.1<br>
-	  Retourne en JSON les informations sur l'adresse IP.</p>
+	  <?php echo __('LANG_TXT_DIALOG_API_DETAILS'); ?></p>
       <menu class="dialog-menu">
-        <button class="nes-btn is-error">Okay</button>
+        <button class="nes-btn is-error"><?php echo __('LANG_BTN_DETAIL_CLOSE'); ?></button>
       </menu>
     </form>
   </dialog>
   
-    <!-- Date -->
+    <!-- Du JavaScript pour fermé les dialogues, si l'utilisateur click ailleurs que l'intérieur du dialogue --> 
+<script>
+  function enableDialogCloseOnOutsideClick(dialogId) {
+    const dialog = document.getElementById(dialogId);
+
+    if (dialog) {
+      dialog.addEventListener('click', (event) => {
+        const rect = dialog.getBoundingClientRect();
+        if (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        ) {
+          dialog.close();
+        }
+      });
+    }
+  }
+  // La liste des dialogues a fermé
+  enableDialogCloseOnOutsideClick('dialog-rounded');
+  enableDialogCloseOnOutsideClick('log-details-modal');
+</script>
+
+    <!-- Encore du javascript, pour la date dans le tableau -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.13/dayjs.min.js" integrity="sha512-FwNWaxyfy2XlEINoSnZh1JQ5TRRtGow0D6XcmAWmYCRgvqOUTnzCxPc9uF35u5ZEpirk1uhlPVA19tflhvnW1g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.13/plugin/relativeTime.min.js" integrity="sha512-MVzDPmm7QZ8PhEiqJXKz/zw2HJuv61waxb8XXuZMMs9b+an3LoqOqhOEt5Nq3LY1e4Ipbbd/e+AWgERdHlVgaA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
@@ -472,15 +625,15 @@ function openLogDetails(id, method, data, files, archive) {
     
     document.getElementById('log-method').textContent = method || "Inconnu";
 
-    // 🛠️ Gérer les données POST
+    // Gérer les données POST
     try {
         let parsedData = JSON.parse(data);
         document.getElementById('log-data').textContent = JSON.stringify(parsedData, null, 4);
     } catch (e) {
-        document.getElementById('log-data').textContent = data ? data : "Aucune donnée";
+        document.getElementById('log-data').textContent = data ? data : "<?php echo __('LANG_TXT_DIALOG_DETAIL_NODATAS'); ?>";
     }
 
-    // 🛠️ Gérer l'affichage des fichiers uploadés
+    // Gérer l'affichage des fichiers uploadés
     let fileSection = document.getElementById('file-section');
     let fileElement = document.getElementById('log-files');
 
@@ -489,33 +642,31 @@ function openLogDetails(id, method, data, files, archive) {
         if (parsedFiles.length > 0) {
             let fileList = parsedFiles.map(file => `💾️ ${file.name} (${file.type}, ${file.size} bytes)`).join("\n");
             fileElement.textContent = fileList;
-            fileSection.style.display = "block"; // Afficher la section
+            fileSection.style.display = "block";
         } else {
-            fileSection.style.display = "none"; // Cacher la section
+            fileSection.style.display = "none";
         }
     } catch (e) {
-        fileSection.style.display = "none"; // Cacher la section
+        fileSection.style.display = "none";
     }
 
-    // 🛠️ Gérer l'affichage de l'archive ZIP
+    // Gérer l'affichage de l'archive ZIP
     let archiveSection = document.getElementById('archive-section');
     let archiveElement = document.getElementById('log-archive').querySelector('a');
 
     if (archive && archive !== "null" && archive !== "undefined" && archive.trim() !== "") {
         archiveElement.href = "?download=" + archive;
-        archiveElement.textContent = "📥 Télécharger l'archive (mot de passe : infected)";
-        archiveSection.style.display = "block"; // Afficher la section
+        archiveElement.textContent = "📥 <?php echo __('LANG_TXT_DIALOG_DETAIL_DOWNLOAD_FILE'); ?>";
+        archiveSection.style.display = "block";
     } else {
-        archiveSection.style.display = "none"; // Cacher la section
+        archiveSection.style.display = "none";
     }
 
     document.getElementById('log-details-modal').showModal();
 }
 
-    window.openLogDetails = openLogDetails; // Rend la fonction accessible globalement
+    window.openLogDetails = openLogDetails;
 });
 </script>
-
 </body>
-
 </html>

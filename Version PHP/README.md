@@ -100,6 +100,14 @@ Un conteneur est disponible pour éviter d’installer manuellement un serveur w
 
 ## 🎯 **Journal des modifications**  
 
+### **v0.14**  
+- Ajout d'un limiteur de logs sur la recherche et la pagination.
+- Ajout de boutons 'Début' et 'Fin' sur la pagination.
+- Ajout d'une fonctionnalité en JS pour fermer les modales si on clique ailleurs que sur la modale.  
+- Ajout de la langue anglaise, et d'un sélectionneur de langage sur l'application.
+- Ajout d'un filtre 'uploads' pour afficher uniquement les fichiers uploadés par les attaquants.
+- Ajout d'un graphique pour les statistiques d'extensions des fichiers attrapés.
+
 ### **v0.13**  
 - Ajout de nouvelles colonnes en base SQL : `http_method`, `referer`, `language`, `post_data`, `uploaded_files`, `archive_link`.  
 - Collecte des **fichiers uploadés par les attaquants** (`uploads/` sécurisé par `.htaccess`).  

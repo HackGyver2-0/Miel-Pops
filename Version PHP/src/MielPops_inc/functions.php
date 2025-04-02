@@ -1,5 +1,4 @@
 <?php
-const LOGS_PER_PAGE = 20;
 
 function get_client_ip()
 {
@@ -119,7 +118,7 @@ function insert_log()
 
         return true;
     } catch (PDOException $e) {
-        error_log("Erreur lors de l'insertion du log : " . $e->getMessage());
+          error_log(__("LANG_TXT_ERROR_INSERTING_DATAS") . $e->getMessage());
         return false;
     }
 }
@@ -132,45 +131,45 @@ function insert_log()
  *   pages: int,
  * }
  */
-function getLogs(string $search, int $page = 1)
+
+function getLogs(string $search, int $page = 1, int $limit = 20)
 {
     global $pdo;
 
-    $offset = ($page - 1) * LOGS_PER_PAGE;
-    $search = isset($_GET['search']) ? trim($_GET['search']) : "";
+    $offset = ($page - 1) * $limit;
 
+    // Construction de la requête SQL avec ou sans filtre de recherche
     $sql = "SELECT * FROM logs";
     $count_sql = "SELECT COUNT(*) FROM logs";
 
-    if (! empty($search)) {
-        $sql .= " WHERE ip LIKE :search 
-              OR country LIKE :search 
-              OR host LIKE :search 
-              OR exploit_path LIKE :search 
-              OR user_agent LIKE :search";
-        $count_sql .= " WHERE ip LIKE :search 
-                    OR country LIKE :search 
-                    OR host LIKE :search 
-                    OR exploit_path LIKE :search 
-                    OR user_agent LIKE :search";
+    if (!empty($search)) {
+        $whereClause = " WHERE ip LIKE :search 
+                         OR country LIKE :search 
+                         OR host LIKE :search 
+                         OR exploit_path LIKE :search 
+                         OR user_agent LIKE :search";
+        $sql .= $whereClause;
+        $count_sql .= $whereClause;
     }
 
     $sql .= " ORDER BY created_at DESC LIMIT :offset, :limit";
 
+    // Préparer et exécuter la requête de comptage
     $stmt_count = $pdo->prepare($count_sql);
     if (!empty($search)) {
         $stmt_count->bindValue(':search', "%$search%", PDO::PARAM_STR);
     }
     $stmt_count->execute();
     $total_logs = $stmt_count->fetchColumn();
-    $total_pages = ceil($total_logs / LOGS_PER_PAGE);
+    $total_pages = ceil($total_logs / $limit);
 
+    // Préparer et exécuter la requête de récupération des logs
     $stmt = $pdo->prepare($sql);
     if (!empty($search)) {
         $stmt->bindValue(':search', "%$search%", PDO::PARAM_STR);
     }
     $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
-    $stmt->bindValue(':limit', LOGS_PER_PAGE, PDO::PARAM_INT);
+    $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
     $stmt->execute();
     $logs = $stmt->fetchAll(PDO::FETCH_OBJ);
 
@@ -182,13 +181,64 @@ function getLogs(string $search, int $page = 1)
     ];
 }
 
+function getLogsWithUploads(string $search = '', int $page = 1, int $limit = 20)
+{
+    global $pdo;
+
+    $offset = ($page - 1) * $limit;
+
+    // Requête SQL pour récupérer uniquement les logs avec des fichiers uploadés
+    $sql = "SELECT * FROM logs WHERE uploaded_files IS NOT NULL AND uploaded_files <> '[]'";
+    $count_sql = "SELECT COUNT(*) FROM logs WHERE uploaded_files IS NOT NULL AND uploaded_files <> '[]'";
+
+    if (!empty($search)) {
+        $whereClause = " AND (ip LIKE :search 
+                         OR country LIKE :search 
+                         OR host LIKE :search 
+                         OR exploit_path LIKE :search 
+                         OR user_agent LIKE :search)";
+        $sql .= $whereClause;
+        $count_sql .= $whereClause;
+    }
+
+    $sql .= " ORDER BY created_at DESC LIMIT :offset, :limit";
+
+    // Exécuter la requête pour compter les résultats
+    $stmt_count = $pdo->prepare($count_sql);
+    if (!empty($search)) {
+        $stmt_count->bindValue(':search', "%$search%", PDO::PARAM_STR);
+    }
+    $stmt_count->execute();
+    $total_logs = $stmt_count->fetchColumn();
+    $total_pages = ceil($total_logs / $limit);
+
+    // Exécuter la requête pour récupérer les logs
+    $stmt = $pdo->prepare($sql);
+    if (!empty($search)) {
+        $stmt->bindValue(':search', "%$search%", PDO::PARAM_STR);
+    }
+    $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+    $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+    $stmt->execute();
+    $logs = $stmt->fetchAll(PDO::FETCH_OBJ);
+
+    return (object)[
+        'items' => $logs,
+        'page' => $page,
+        'totalItems' => $total_logs,
+        'pages' => $total_pages,
+    ];
+}
+
+
+
 function downloadFile($filename)
 {
     $filename = basename($filename); // Sécurisation du nom de fichier
     $filepath = UPLOADS_DIR . $filename; // Chemin du fichier
 
     if (!file_exists($filepath)) {
-        die("Fichier introuvable.");
+    die(__('LANG_TXT_DOWNLOAD_FILE_NOT_FOUND'));
     }
 
     // Forcer le téléchargement sécurisé
@@ -197,6 +247,12 @@ function downloadFile($filename)
     header("Content-Length: " . filesize($filepath));
     readfile($filepath);
     exit;
+}
+
+// Fonction de traduction
+function __($key) {
+    global $translations;
+    return $translations[$key] ?? $key;
 }
 
 function generateCaptcha() {
@@ -229,15 +285,25 @@ function sendTelegramNotification($ip, $country, $host, $path)
         return false; // Si désactivé dans `config.php`, on ne fait rien
     }
 
+global $config, $translations;
+
+    if (!isset($translations)) {
+$lang = $config['lang'] ?? 'fr';// Par défaut, français
+        if (defined('LANG')) {
+            $lang = LANG; // Utiliser la langue définie dans la config
+        }
+        $translations = include __DIR__ . "/lang/{$lang}.php";
+    }
+
     $token = TELEGRAM_BOT_TOKEN;
     $chat_id = TELEGRAM_CHAT_ID;
 
-    $message = "🚨 <b>Nouvelle attaque !</b> 🚨\n";
-    $message .= "📅 Date : " . date('Y-m-d H:i:s') . "\n";
-    $message .= "🌍 Pays : " . strtoupper($country) . "\n";
-    $message .= "🖥️ IP : " . $ip . "\n";
-    $message .= "🏠 Host : " . $host . "\n";
-    $message .= "🔗 Chemin : " . htmlspecialchars($path) . "\n";
+$message = "🚨 <b>" . __("LANG_TXT_TELEGRAM_MESSAGE1") . "</b> 🚨\n";
+$message .= "📅 " . __("LANG_TXT_TELEGRAM_MESSAGE2") . " : " . date('Y-m-d H:i:s') . "\n";
+$message .= "🌍 " . __("LANG_TXT_TELEGRAM_MESSAGE3") . " : " . strtoupper($country) . "\n";
+$message .= "🖥️ " . __("LANG_TXT_TELEGRAM_MESSAGE4") . " : " . $ip . "\n";
+$message .= "🏠 " . __("LANG_TXT_TELEGRAM_MESSAGE5") . " : " . $host . "\n";
+$message .= "🔗 " . __("LANG_TXT_TELEGRAM_MESSAGE6") . " : " . htmlspecialchars($path) . "\n";
 
     $url = "https://api.telegram.org/bot$token/sendMessage";
     
@@ -319,6 +385,79 @@ function detectBrowserOS($user_agent)
     }
 
     return [$browser, $os];
+}
+
+function getDiskUsage() {
+    function getFolderSize($folder) {
+        $size = 0;
+        foreach (glob(rtrim($folder, '/') . '/*', GLOB_NOSORT) as $file) {
+            $size += is_file($file) ? filesize($file) : getFolderSize($file);
+        }
+        return $size;
+    }
+
+    $diskTotal = disk_total_space("/"); // Total disk space in bytes
+    $diskFree = disk_free_space("/");   // Free space in bytes
+    $uploadsSize = getFolderSize('uploads/'); // Size of 'uploads/' folder
+
+    $diskUsed = ($diskTotal - $diskFree) - $uploadsSize; // Used space without counting uploads twice
+
+    // Convert bytes to MB, GB, or TB dynamically
+function formatSize($bytes) {
+    $units = ['MB' => 1024 * 1024, 'GB' => 1024 * 1024 * 1024, 'TB' => 1024 * 1024 * 1024 * 1024];
+
+    foreach ($units as $unit => $value) {
+        if ($bytes < $value * 1024) {
+            return ['size' => round($bytes / $value, 2), 'unit' => $unit];
+        }
+    }
+
+    // Default return to prevent float access error
+    return ['size' => round($bytes / (1024 * 1024 * 1024 * 1024), 2), 'unit' => 'TB'];
+}
+
+    return [
+        'diskTotal' => formatSize($diskTotal),
+        'diskUsed'  => formatSize($diskUsed),
+        'diskFree'  => formatSize($diskFree),
+        'uploads'   => formatSize($uploadsSize),
+    ];
+}
+
+function countFileExtensions() {
+    global $pdo; // Use the global database connection
+
+    $extensionsCount = [];
+    $totalFiles = 0;
+
+    $sql = "SELECT uploaded_files FROM logs"; // Adjust table name if needed
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $files = json_decode($row['uploaded_files'], true);
+
+        if (is_array($files)) {
+            $totalFiles += count($files); // Count total files
+            
+            foreach ($files as $file) {
+                $filename = $file['name'] ?? '';
+
+                // Extract file extension
+                $ext = pathinfo($filename, PATHINFO_EXTENSION);
+
+                if ($ext) { // Count only if there's an extension
+                    $ext = strtolower($ext); // Normalize to lowercase
+                    $extensionsCount[$ext] = ($extensionsCount[$ext] ?? 0) + 1;
+                }
+            }
+        }
+    }
+
+    return [
+        'totalFiles' => $totalFiles,
+        'extensions' => $extensionsCount
+    ];
 }
 
 function exportLogsCSV() {
@@ -441,6 +580,15 @@ function exportLogsSQL() {
 
 function generateRSS() {
     global $pdo;
+    global $config, $translations;
+
+    if (!isset($translations)) {
+$lang = $config['lang'] ?? 'fr';// Par défaut, français
+        if (defined('LANG')) {
+            $lang = LANG; // Utiliser la langue définie dans la config
+        }
+        $translations = include __DIR__ . "/lang/{$lang}.php";
+    }
 
     // Détection de l'URL actuelle pour le flux RSS
     $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https" : "http";
@@ -459,11 +607,11 @@ function generateRSS() {
 
     echo "<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\">\n";
     echo "<channel>\n";
-    echo "<title>MielPops - Nouveaux Logs</title>\n";
+    echo "<title>MielPops - " . __("LANG_RSS_TITLE") . "</title>\n";
     echo "<link>$rssURL</link>\n";
     echo "<atom:link href=\"$rssURL\" rel=\"self\" type=\"application/rss+xml\" />\n";
-    echo "<description>Les 40 derniers logs enregistrés</description>\n";
-    echo "<language>fr</language>\n";
+    echo "<description>" . __("LANG_RSS_DESCRIPTION") . "</description>\n";
+    echo "<language>". $config['lang'] ."</language>\n";
 
     $sql = "SELECT id, created_at, ip, country, host, exploit_path, user_agent FROM logs ORDER BY created_at DESC LIMIT 40";
     $stmt = $pdo->prepare($sql);
@@ -472,11 +620,11 @@ function generateRSS() {
     while ($log = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $title = "MielPops Log ID " . $log['id'];
         $description = "📅 " . htmlspecialchars($log['created_at']) . 
-                       " | 🌍 IP: " . htmlspecialchars($log['ip']) . 
-                       " | 🇨🇵 Pays: " . strtoupper(htmlspecialchars($log['country'])) . 
-                       " | 🏠 Hôte: " . htmlspecialchars($log['host']) . 
-                       " | 🔗 Exploit: " . htmlspecialchars($log['exploit_path']) . 
-                       " | 🖥️ User-Agent: " . htmlspecialchars($log['user_agent']);
+                       " | 🌍 " . __("LANG_RSS_IP") . ": " . htmlspecialchars($log['ip']) . 
+                       " | 🇨🇵 " . __("LANG_RSS_COUNTRY") . ": " . strtoupper(htmlspecialchars($log['country'])) . 
+                       " | 🏠 " . __("LANG_RSS_HOST") . ": " . htmlspecialchars($log['host']) . 
+                       " | 🔗 " . __("LANG_RSS_EXPLOITPATH") . ": " . htmlspecialchars($log['exploit_path']) . 
+                       " | 🖥️ " . __("LANG_RSS_USERAGENT") . ": " . htmlspecialchars($log['user_agent']);
 
         $pubDate = date(DATE_RSS, strtotime($log['created_at']));
 
@@ -512,11 +660,10 @@ function getMapData()
     $stmt->execute();
     $country_data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    $chart_data = [['Pays', "Nombre d'attaques"]];
+    $chart_data = [[__("LANG_GEOMAPSTATS_EVENT_COUNTRY"), __("LANG_GEOMAPSTATS_EVENT_NUMBERZ")]];
     foreach ($country_data as $row) {
         $chart_data[] = [$row['country'], (int)$row['count']];
     }
-
     return json_encode($chart_data);
 }
 
@@ -532,13 +679,13 @@ function getLogsByMonth() {
     $stmt->execute();
     $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    $data = [["Mois", "Nombre d'événements"]];
+    $data = [[__("LANG_BAR1STATS_EVENT_HAXIS_TITLE"), __("LANG_BAR1STATS_EVENT_VAXIS_TITLE")]];
 
-    $months = [
-        1 => "Janvier", 2 => "Février", 3 => "Mars", 4 => "Avril",
-        5 => "Mai", 6 => "Juin", 7 => "Juillet", 8 => "Août",
-        9 => "Septembre", 10 => "Octobre", 11 => "Novembre", 12 => "Décembre"
-    ];
+    $months = [];
+    for ($i = 1; $i <= 12; $i++) {
+       $key = sprintf('LANG_TXT_STATS_MONTH_NAME_%02d', $i);
+       $months[$i] = __($key);
+    }
 
     foreach ($results as $row) {
         $monthName = $months[$row['month']];
@@ -550,6 +697,15 @@ function getLogsByMonth() {
 
 function getLogByIP($ip) {
     global $pdo;
+    global $config, $translations;
+
+    if (!isset($translations)) {
+$lang = $config['lang'] ?? 'fr';// Par défaut, français
+        if (defined('LANG')) {
+            $lang = LANG; // Utiliser la langue définie dans la config
+        }
+        $translations = include __DIR__ . "/lang/{$lang}.php";
+    }
 
     $sql = "SELECT created_at, ip, country, host, exploit_path, user_agent FROM logs WHERE ip = :ip LIMIT 1";
     $stmt = $pdo->prepare($sql);
@@ -561,7 +717,7 @@ function getLogByIP($ip) {
     if ($log) {
         return json_encode(["status" => "success", "data" => $log], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     } else {
-        return json_encode(["status" => "error", "message" => "IP non trouvée"], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+        return json_encode(["status" => "error", "message" =>  __("LANG_API_IP_NOT_FOUND")], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     }
 }
 
@@ -577,8 +733,7 @@ function getTopIPs() {
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
     $resultsTopIP = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-    $chartDataTopIP = [["IP - Pays", "Nombre d'événements"]];
+    $chartDataTopIP = [[__("LANG_STATS_TOPIP_IP_COUNTRY"), __("LANG_BAR1STATS_EVENT_VAXIS_TITLE")]];
     foreach ($resultsTopIP as $row) {
 		$label = $row['ip'] . " - " . strtoupper($row['country']);
         $chartDataTopIP[]  = [$label, (int)$row['count']];
@@ -600,7 +755,7 @@ function getTopExploitPaths() {
     $stmt->execute();
     $topPaths = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    $chartData = [["Chemin d'exploit", "Occurrences"]];
+    $chartData = [[__("LANG_STATS_MOST_EXPLOITED_PATH"), __("LANG_STATS_MOST_EXPLOITED_EMERGENCE")]];
     foreach ($topPaths as $path) {
         $safePath = htmlspecialchars($path["exploit_path"], ENT_QUOTES, 'UTF-8');
         $chartData[] = [$safePath, (int) $path["count"]];
