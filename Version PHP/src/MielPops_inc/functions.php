@@ -132,41 +132,43 @@ function insert_log()
  * }
  */
 
-function getLogs(string $search, int $page = 1, int $limit = 20)
+function getLogs(string $search, int $page = 1, int $limit = 20, string $countryFilter = "")
 {
     global $pdo;
 
     $offset = ($page - 1) * $limit;
 
-    // Construction de la requête SQL avec ou sans filtre de recherche
-    $sql = "SELECT * FROM logs";
-    $count_sql = "SELECT COUNT(*) FROM logs";
+    $where = [];
+    $params = [];
 
     if (!empty($search)) {
-        $whereClause = " WHERE ip LIKE :search 
-                         OR country LIKE :search 
-                         OR host LIKE :search 
-                         OR exploit_path LIKE :search 
-                         OR user_agent LIKE :search";
-        $sql .= $whereClause;
-        $count_sql .= $whereClause;
+        $where[] = "(ip LIKE :search OR country LIKE :search OR host LIKE :search OR exploit_path LIKE :search OR user_agent LIKE :search)";
+        $params[':search'] = "%$search%";
     }
 
-    $sql .= " ORDER BY created_at DESC LIMIT :offset, :limit";
+    if (!empty($countryFilter)) {
+        $where[] = "country = :country";
+        $params[':country'] = $countryFilter;
+    }
 
-    // Préparer et exécuter la requête de comptage
+    $whereClause = count($where) ? " WHERE " . implode(" AND ", $where) : "";
+
+    $sql = "SELECT * FROM logs $whereClause ORDER BY created_at DESC LIMIT :offset, :limit";
+    $count_sql = "SELECT COUNT(*) FROM logs $whereClause";
+
+    // Requête de comptage
     $stmt_count = $pdo->prepare($count_sql);
-    if (!empty($search)) {
-        $stmt_count->bindValue(':search', "%$search%", PDO::PARAM_STR);
+    foreach ($params as $key => $val) {
+        $stmt_count->bindValue($key, $val);
     }
     $stmt_count->execute();
     $total_logs = $stmt_count->fetchColumn();
     $total_pages = ceil($total_logs / $limit);
 
-    // Préparer et exécuter la requête de récupération des logs
+    // Requête pour les logs
     $stmt = $pdo->prepare($sql);
-    if (!empty($search)) {
-        $stmt->bindValue(':search', "%$search%", PDO::PARAM_STR);
+    foreach ($params as $key => $val) {
+        $stmt->bindValue($key, $val);
     }
     $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
     $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
@@ -181,41 +183,43 @@ function getLogs(string $search, int $page = 1, int $limit = 20)
     ];
 }
 
-function getLogsWithUploads(string $search = '', int $page = 1, int $limit = 20)
+function getLogsWithUploads(string $search = '', int $page = 1, int $limit = 20, string $countryFilter = '')
 {
     global $pdo;
 
     $offset = ($page - 1) * $limit;
 
-    // Requête SQL pour récupérer uniquement les logs avec des fichiers uploadés
-    $sql = "SELECT * FROM logs WHERE uploaded_files IS NOT NULL AND uploaded_files <> '[]'";
-    $count_sql = "SELECT COUNT(*) FROM logs WHERE uploaded_files IS NOT NULL AND uploaded_files <> '[]'";
+    $where = ["uploaded_files IS NOT NULL", "uploaded_files <> '[]'"];
+    $params = [];
 
     if (!empty($search)) {
-        $whereClause = " AND (ip LIKE :search 
-                         OR country LIKE :search 
-                         OR host LIKE :search 
-                         OR exploit_path LIKE :search 
-                         OR user_agent LIKE :search)";
-        $sql .= $whereClause;
-        $count_sql .= $whereClause;
+        $where[] = "(ip LIKE :search OR country LIKE :search OR host LIKE :search OR exploit_path LIKE :search OR user_agent LIKE :search)";
+        $params[':search'] = "%$search%";
     }
 
-    $sql .= " ORDER BY created_at DESC LIMIT :offset, :limit";
+    if (!empty($countryFilter)) {
+        $where[] = "country = :country";
+        $params[':country'] = $countryFilter;
+    }
 
-    // Exécuter la requête pour compter les résultats
+    $whereClause = " WHERE " . implode(" AND ", $where);
+
+    $sql = "SELECT * FROM logs $whereClause ORDER BY created_at DESC LIMIT :offset, :limit";
+    $count_sql = "SELECT COUNT(*) FROM logs $whereClause";
+
+    // Compter le total
     $stmt_count = $pdo->prepare($count_sql);
-    if (!empty($search)) {
-        $stmt_count->bindValue(':search', "%$search%", PDO::PARAM_STR);
+    foreach ($params as $key => $val) {
+        $stmt_count->bindValue($key, $val);
     }
     $stmt_count->execute();
     $total_logs = $stmt_count->fetchColumn();
     $total_pages = ceil($total_logs / $limit);
 
-    // Exécuter la requête pour récupérer les logs
+    // Récupérer les logs
     $stmt = $pdo->prepare($sql);
-    if (!empty($search)) {
-        $stmt->bindValue(':search', "%$search%", PDO::PARAM_STR);
+    foreach ($params as $key => $val) {
+        $stmt->bindValue($key, $val);
     }
     $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
     $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
@@ -277,6 +281,12 @@ function generateCaptcha() {
 // Vérifie si on appelle le captcha directement
 if (isset($_GET['captcha'])) {
     generateCaptcha();
+}
+
+function getDistinctCountries() {
+    global $pdo;
+    $stmt = $pdo->query("SELECT DISTINCT country FROM logs WHERE country IS NOT NULL AND country != '' ORDER BY country");
+    return $stmt->fetchAll(PDO::FETCH_COLUMN);
 }
 
 function sendTelegramNotification($ip, $country, $host, $path)
@@ -468,12 +478,12 @@ function exportLogsCSV() {
 
     $output = fopen('php://output', 'w');
 
-    $headers = ['Date', 'IP', 'Pays', 'Hote', 'Chemin', 'User-Agent'];
+    $headers = ['Date', 'IP', 'Pays', 'Hote', 'Chemin', 'User-Agent', 'Methode HTTP', 'Langue du navigateur', 'Donnee POST', 'Fichier uploader'];
     $headers = array_map(fn($h) => "\"$h\"", $headers); // Ajoute des guillemets
     fputcsv($output, $headers, ";");
 
 
-	$sql = "SELECT created_at, ip, country, host, exploit_path, user_agent FROM logs ORDER BY created_at DESC";
+	$sql = "SELECT created_at, ip, country, host, exploit_path, user_agent, http_method, language,  post_data, uploaded_files FROM logs ORDER BY created_at DESC";
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
 
@@ -498,7 +508,7 @@ function exportLogsJSON() {
     header('Content-Type: application/json; charset=UTF-8');
     header('Content-Disposition: attachment; filename="logs_export.json"');
 
-    $sql = "SELECT created_at, ip, country, host, exploit_path, user_agent FROM logs ORDER BY created_at DESC";
+    $sql = "SELECT created_at, ip, country, host, exploit_path, user_agent, http_method, language,  post_data, uploaded_files FROM logs ORDER BY created_at DESC";
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
     $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -516,7 +526,7 @@ function exportLogsXML() {
 
     $xml = new SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><logs></logs>');
 
-    $sql = "SELECT created_at, ip, country, host, exploit_path, user_agent FROM logs ORDER BY created_at DESC";
+    $sql = "SELECT created_at, ip, country, host, exploit_path, user_agent, http_method, language,  post_data, uploaded_files FROM logs ORDER BY created_at DESC";
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
 
@@ -528,6 +538,10 @@ function exportLogsXML() {
         $logEntry->addChild('host', $log['host']);
         $logEntry->addChild('exploit_path', htmlspecialchars($log['exploit_path'], ENT_QUOTES, 'UTF-8'));
         $logEntry->addChild('user_agent', htmlspecialchars($log['user_agent'], ENT_QUOTES, 'UTF-8'));
+		$logEntry->addChild('http_method', htmlspecialchars($log['http_method'], ENT_QUOTES, 'UTF-8'));
+		$logEntry->addChild('language', htmlspecialchars($log['language'], ENT_QUOTES, 'UTF-8'));
+		$logEntry->addChild('post_data', htmlspecialchars($log['post_data'], ENT_QUOTES, 'UTF-8'));
+		$logEntry->addChild('uploaded_files', htmlspecialchars($log['uploaded_files'], ENT_QUOTES, 'UTF-8'));	
     }
 
     // Afficher le XML
@@ -550,7 +564,13 @@ function exportLogsSQL() {
     $sqlDump .= "    `country` VARCHAR(8) NOT NULL,\n";
     $sqlDump .= "    `host` VARCHAR(255) NOT NULL,\n";
     $sqlDump .= "    `exploit_path` TEXT NOT NULL,\n";
-    $sqlDump .= "    `user_agent` TEXT NOT NULL\n";
+    $sqlDump .= "    `user_agent` TEXT NOT NULL,\n";
+    $sqlDump .= "    `http_method` VARCHAR(10) DEFAULT NULL,\n";
+    $sqlDump .= "    `referer` TEXT,\n";
+    $sqlDump .= "    `language` TEXT,\n";
+    $sqlDump .= "    `post_data` TEXT,\n";
+    $sqlDump .= "    `uploaded_files` TEXT,\n";
+    $sqlDump .= "    `archive_link` TEXT\n";
     $sqlDump .= ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;\n\n";
 
     $sql = "SELECT * FROM logs ORDER BY created_at DESC";
@@ -568,10 +588,16 @@ function exportLogsSQL() {
         $country = $pdo->quote($log['country']);
         $host = $pdo->quote($log['host']);
         $exploit_path = $pdo->quote($log['exploit_path']);
-        $user_agent = $pdo->quote($log['user_agent']);
+		$user_agent = $pdo->quote($log['user_agent']);
+        $http_method = $pdo->quote($log['http_method']);
+		$referer = $pdo->quote($log['referer']);
+		$language = $pdo->quote($log['language']);
+		$post_data = $pdo->quote($log['post_data']);
+		$uploaded_files = $pdo->quote($log['uploaded_files']);
+		$archive_link = $pdo->quote($log['archive_link']);
 
-        $sqlDump .= "INSERT INTO `logs` (`created_at`, `ip`, `country`, `host`, `exploit_path`, `user_agent`) ";
-        $sqlDump .= "VALUES ($created_at, $ip, $country, $host, $exploit_path, $user_agent);\n";
+        $sqlDump .= "INSERT INTO `logs` (`created_at`, `ip`, `country`, `host`, `exploit_path`, `user_agent`, `http_method`, `referer`, `language`, `post_data`, `uploaded_files`, `archive_link`) ";
+        $sqlDump .= "VALUES ($created_at, $ip, $country, $host, $exploit_path, $user_agent, $http_method, $referer, $language, $post_data, $uploaded_files, $archive_link);\n";
     }
 
     echo $sqlDump;

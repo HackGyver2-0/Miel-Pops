@@ -100,6 +100,10 @@ Un conteneur est disponible pour éviter d’installer manuellement un serveur w
 
 ## 🎯 **Journal des modifications**  
 
+### **v0.15**  
+- Ajout d'un filtre par pays
+- Mise à jours des exports CSV,XML,SQL,JSON
+
 ### **v0.14**  
 - Ajout d'un limiteur de logs sur la recherche et la pagination.
 - Ajout de boutons 'Début' et 'Fin' sur la pagination.

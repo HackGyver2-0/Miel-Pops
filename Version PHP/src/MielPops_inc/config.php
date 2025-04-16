@@ -7,7 +7,7 @@ const DB_USER = 'mielpops';
 const DB_PASS = 'mielpops';
 const DB_NAME = 'mielpops';
 
-const MIELPOPS_VERSION = '0.14'; // La version de votre honeypot.
+const MIELPOPS_VERSION = '0.15'; // La version de votre honeypot.
 
 // Config Honeypot ouvert-fermé
 const ADMIN_PASSWORD = ''; // Laisser vide pour rendre la page publique

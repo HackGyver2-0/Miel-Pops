@@ -54,14 +54,9 @@ if (!empty(ADMIN_PASSWORD)) {
             </style>
         </head>
         <body>
-		<div style="position: absolute; top: 10px; right: 10px;">
-    <a href="?lang=fr">
-        <img src="MielPops_imgs/flags/fr.png" alt="Français">
-    </a>
-    <a href="?lang=en">
-        <img src="MielPops_imgs/flags/en.png" alt="English">
-    </a>
-</div>
+            <div style="position: absolute; top: 10px; right: 10px;">
+            <a href="?lang=fr"><img src="MielPops_imgs/flags/fr.png" alt="Français"></a> <a href="?lang=en"><img src="MielPops_imgs/flags/en.png" alt="English"></a>
+            </div>
             <div class="login-container">
                 <img src="MielPops_imgs/logo.png"><br><br>
                 <form method="POST">
@@ -149,15 +144,20 @@ if (!in_array($limit, $validLimits)) {
     $limit = 20;
 }
 
+// le filtre par pays
+$countryFilter = isset($_GET['country']) ? trim($_GET['country']) : "";
+
 // Vérifier si on veut uniquement les logs avec fichiers
 $filterUploads = isset($_GET['filter']) && $_GET['filter'] === 'uploads';
 
 // Sélectionner la bonne fonction, si y'a un filtre, ou non.
 if ($filterUploads) {
-    $logsData = getLogsWithUploads($search, $page, $limit);
+    $logsData = getLogsWithUploads($search, $page, $limit, $countryFilter);
 } else {
-    $logsData = getLogs($search, $page, $limit);
+    $logsData = getLogs($search, $page, $limit, $countryFilter);
 }
+
+
 $logs = $logsData;
 ?>
 
@@ -369,12 +369,7 @@ $totalFiles = $extensionsData['totalFiles'];
 
     <!-- Selection de la langue, en haut, coin droit. -->
 <div style="position: absolute; top: 10px; right: 10px;">
-    <a href="?lang=fr">
-        <img src="MielPops_imgs/flags/fr.png" alt="Français">
-    </a>
-    <a href="?lang=en">
-        <img src="MielPops_imgs/flags/en.png" alt="English">
-    </a>
+<a href="?lang=fr"><img src="MielPops_imgs/flags/fr.png" alt="Français"></a> <a href="?lang=en"><img src="MielPops_imgs/flags/en.png" alt="English"></a>
 </div>
 
     <!-- Le Menu de l'appli -->
@@ -433,9 +428,7 @@ $totalFiles = $extensionsData['totalFiles'];
               </span>
             </td>
             <td>
-              <img
-                src="MielPops_imgs/flags/<?php echo strtolower($log->country) ?>.png"
-                title="<?php echo strtoupper($log->country) ?>" />
+              <a href="?country=<?php echo htmlspecialchars($log->country); ?>&search=<?php echo urlencode($search); ?>&limit=<?php echo $limit; ?><?php echo $filterUploads ? '&filter=uploads' : ''; ?>"><img src="MielPops_imgs/flags/<?php echo strtolower($log->country); ?>.png" title="<?php echo strtoupper($log->country); ?>"/></a>
               <span class="helpz" title="<?php echo htmlspecialchars($log->host) ?>"><?php echo htmlspecialchars($log->ip) ?></span>
             </td>
 <td>
@@ -470,10 +463,10 @@ $totalFiles = $extensionsData['totalFiles'];
   <?php
   // Conserver le paramètre filter si actif
   $filterParam = $filterUploads ? '&filter=uploads' : '';
-
+  $countryParam = !empty($_GET['country']) ? '&country=' . urlencode($_GET['country']) : '';
   if ($page > 1): ?>
-    <a class="nes-btn" href="?search=<?php echo urlencode($search); ?>&page=1&limit=<?php echo $limit . $filterParam; ?>">⏮️ <?php echo __('LANG_BTN_PAGINATION_START'); ?></a>
-    <a class="nes-btn" href="?search=<?php echo urlencode($search); ?>&page=<?php echo $page - 1; ?>&limit=<?php echo $limit . $filterParam; ?>">⬅️ <?php echo __('LANG_BTN_PAGINATION_PREVIOUS'); ?></a>
+    <a class="nes-btn" href="?search=<?php echo urlencode($search); ?>&page=1&limit=<?php echo $limit . $filterParam. $countryParam; ?>">⏮️ <?php echo __('LANG_BTN_PAGINATION_START'); ?></a>
+    <a class="nes-btn" href="?search=<?php echo urlencode($search); ?>&page=<?php echo $page - 1; ?>&limit=<?php echo $limit . $filterParam. $countryParam; ?>">⬅️ <?php echo __('LANG_BTN_PAGINATION_PREVIOUS'); ?></a>
   <?php else: ?>
     <button class="nes-btn is-disabled">⏮️ <?php echo __('LANG_BTN_PAGINATION_START'); ?></button>
     <button class="nes-btn is-disabled">⬅️ <?php echo __('LANG_BTN_PAGINATION_PREVIOUS'); ?></button>
@@ -482,8 +475,8 @@ $totalFiles = $extensionsData['totalFiles'];
   <span style="margin: 0 10px;"><?php echo __('LANG_TXT_PAGINATION_PAGE'); ?> <?php echo $page; ?> <?php echo __('LANG_TXT_PAGINATION_ON'); ?> <?php echo $logs->pages; ?></span>
 
   <?php if ($page < $logs->pages): ?>
-    <a class="nes-btn" href="?search=<?php echo urlencode($search); ?>&page=<?php echo $page + 1; ?>&limit=<?php echo $limit . $filterParam; ?>"><?php echo __('LANG_BTN_PAGINATION_NEXT'); ?> ➡️</a>
-    <a class="nes-btn" href="?search=<?php echo urlencode($search); ?>&page=<?php echo $logs->pages; ?>&limit=<?php echo $limit . $filterParam; ?>"><?php echo __('LANG_BTN_PAGINATION_LAST'); ?> ⏭️</a>
+    <a class="nes-btn" href="?search=<?php echo urlencode($search); ?>&page=<?php echo $page + 1; ?>&limit=<?php echo $limit . $filterParam. $countryParam; ?>"><?php echo __('LANG_BTN_PAGINATION_NEXT'); ?> ➡️</a>
+    <a class="nes-btn" href="?search=<?php echo urlencode($search); ?>&page=<?php echo $logs->pages; ?>&limit=<?php echo $limit . $filterParam. $countryParam; ?>"><?php echo __('LANG_BTN_PAGINATION_LAST'); ?> ⏭️</a>
   <?php else: ?>
     <button class="nes-btn is-disabled"><?php echo __('LANG_BTN_PAGINATION_NEXT'); ?> ➡️</button>
     <button class="nes-btn is-disabled"><?php echo __('LANG_BTN_PAGINATION_LAST'); ?> ⏭️</button>
