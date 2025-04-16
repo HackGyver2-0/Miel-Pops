@@ -368,7 +368,9 @@ function detectBrowserOS($user_agent)
         $browser = 'Opera';
     } elseif (preg_match('/Apache/i', $user_agent)) {
         $browser = 'Apache';
-    }elseif (preg_match('/MSIE|Trident/i', $user_agent)) {
+    } elseif (preg_match('/DuckDuckBot/i', $user_agent)) {
+        $browser = 'DuckDuckGo';
+    } elseif (preg_match('/MSIE|Trident/i', $user_agent)) {
         $browser = 'Internet Explorer';
     } elseif (preg_match('/python-requests/i', $user_agent)) {
         $browser = 'Python';
