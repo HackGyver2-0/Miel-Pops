@@ -449,7 +449,10 @@ function countFileExtensions() {
     $stmt->execute();
 
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        $files = json_decode($row['uploaded_files'], true);
+$files = [];
+if (!empty($row['uploaded_files']) && is_string($row['uploaded_files'])) {
+    $files = json_decode($row['uploaded_files'], true) ?? [];
+}
 
         if (is_array($files)) {
             $totalFiles += count($files); // Count total files

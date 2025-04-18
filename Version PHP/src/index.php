@@ -58,7 +58,7 @@ if (!empty(ADMIN_PASSWORD)) {
             <a href="?lang=fr"><img src="MielPops_imgs/flags/fr.png" alt="Français"></a> <a href="?lang=en"><img src="MielPops_imgs/flags/en.png" alt="English"></a>
             </div>
             <div class="login-container">
-                <img src="MielPops_imgs/logo.png"><br><br>
+                <img src="MielPops_imgs/logo.png" style="width: 30%;"><br><br>
                 <form method="POST">
                     <h2>🔒 ' . __('LANG_RESTRICTED_ACCESS') . '</h2>
 
@@ -374,7 +374,7 @@ $totalFiles = $extensionsData['totalFiles'];
 
     <!-- Le Menu de l'appli -->
   <div id="container">
-	<center><img src="MielPops_imgs/logo.png"></br></br>
+	<center><img src="MielPops_imgs/logo.png" style="width: 15%;"></br></br>
 	<a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>"><button type="button" class="nes-btn is-primary"><?php echo __('LANG_BTN_HOME'); ?></button></a>
 	<a href="?filter=uploads"><button type="button" class="nes-btn is-primary"><?php echo __('LANG_BTN_UPLOADS'); ?></button></a>
     <a href="?export=csv"><button type="button" class="nes-btn is-primary"><?php echo __('LANG_BTN_CSV'); ?></button></a>
