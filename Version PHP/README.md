@@ -101,6 +101,7 @@ Un conteneur est disponible pour éviter d’installer manuellement un serveur w
 ## 🎯 **Journal des modifications**  
 
 ### **v0.15**  
+- Nouvelle mascotte pour le projet
 - Ajout d'un filtre par pays
 - Mise à jours des exports CSV,XML,SQL,JSON
 
