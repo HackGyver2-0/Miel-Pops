@@ -64,6 +64,7 @@ Des fausses instances de hacktools, simulant des outils de hacking ou des botnet
 - [`/seco/`](src/seco/) – Système ATS (Automatic Transfer System) outil malveilliant pour automatiser des transferts frauduleux sur des comptes bancaires.
 - [`/pony/`](src/pony/) – Stealer de données sensibles.
 - [`/powerloader/`](src/powerloader/) –  Loader malveillant utilisé pour télécharger et exécuter d'autres malwares.
+- [`/zeus/`](src/zeus/) –  cheval de Troie destiné à voler des informations bancaires par récupération de formulaire.
 
 ### 🔹 **Index de fichiers exposés**  
 Un dossier de fausses données avec `.htaccess` pour piéger les attaques :  

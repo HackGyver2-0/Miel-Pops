@@ -437,8 +437,8 @@ $totalFiles = $extensionsData['totalFiles'];
             '<?php echo $log->id; ?>', 
             '<?php echo htmlspecialchars($log->http_method); ?>', 
             '<?php echo htmlspecialchars(addslashes($log->post_data)); ?>', 
-            '<?php echo htmlspecialchars(addslashes($log->uploaded_files)); ?>',
-            '<?php echo htmlspecialchars(addslashes($log->archive_link)); ?>'
+            '<?php echo htmlspecialchars(addslashes($log->uploaded_files ?? '')); ?>',
+            '<?php echo htmlspecialchars(addslashes($log->archive_link ?? '')); ?>'
         ); return false;">
             🔍</a> <?php endif; ?>
 	    <?php if (!empty($log->uploaded_files)): ?>💾️<?php endif; ?>
