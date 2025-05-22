@@ -478,7 +478,7 @@ if (!empty($log->uploaded_files)) {
             <img src="MielPops_imgs/flags/<?php echo $language_code; ?>.png" title="<?php echo $language_full; ?>" />
               <img src="MielPops_imgs/browsers/<?php echo strtolower($browser) ?>.png" alt="<?php echo $browser ?>" title="<?php echo $browser ?>" width="16px" height="16px">
               <img src="MielPops_imgs/os/<?php echo strtolower($os) ?>.png" alt="<?php echo $os ?>" title="<?php echo $os ?>" width="16px" height="16px">
-              <?php echo htmlspecialchars(substr($log->user_agent, 0, 25) . "...") ?>  
+              <span title="<?php echo htmlspecialchars($log->user_agent, ENT_QUOTES); ?>"><?php echo htmlspecialchars(substr($log->user_agent, 0, 25) . "..."); ?></span>
             </td>
           </tr>
         <?php endforeach; ?>
