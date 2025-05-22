@@ -21,7 +21,9 @@ CREATE TABLE IF NOT EXISTS `logs` (
   `post_data` text COLLATE utf8mb4_unicode_ci,
   `uploaded_files` text COLLATE utf8mb4_unicode_ci,
   `archive_link` text COLLATE utf8mb4_unicode_ci,
-  PRIMARY KEY (`id`)
+  `md5_malware` char(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_md5_malware` (`md5_malware`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 COMMIT;

@@ -82,10 +82,12 @@ return [
 	
 	'LANG_TXT_ERROR_INSERTING_DATAS' => 'Erreur lors de l\'insertion du log : ',
 	'LANG_TXT_DOWNLOAD_FILE_NOT_FOUND' => 'Fichier introuvable.',
+	'LANG_TXT_DOWNLOAD_NEW_FILE' => 'Nouveau malware !',
+	'LANG_TXT_DOWNLOAD_DUPE_FILE' => 'Malware doublon !',
 	'LANG_TXT_DIALOG_DETAIL_TITLE' => 'Détails de la requête',
 	'LANG_TXT_DIALOG_DETAIL_METHOD' => 'Méthode',
 	'LANG_TXT_DIALOG_DETAIL_DATAS' => 'Données',
-	'LANG_TXT_DIALOG_DETAIL_FILE_UPLOADED' => 'Fichiers uploadés',
+	'LANG_TXT_DIALOG_DETAIL_FILE_UPLOADED' => 'Fichier uploadé',
 	'LANG_TXT_DIALOG_DETAIL_NOFILE' => 'Aucun fichier',
 	'LANG_TXT_DIALOG_DETAIL_ARCHIVEZIP' => 'Archive ZIP',
 	'LANG_TXT_DIALOG_DETAIL_NODATAS' => 'Aucune donnée',

@@ -35,62 +35,81 @@ function insert_log()
 {
     global $pdo;
 
-    $ip = get_client_ip();
-    $path = $_SERVER['REQUEST_URI'] ?? 'unknown';
-    $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? 'unknown';
-    $host = gethostbyaddr($ip);
-    $country = get_country_code($ip);
-    $method = $_SERVER['REQUEST_METHOD'] ?? 'unknown';
-    $referer = $_SERVER['HTTP_REFERER'] ?? 'unknown';
-    $language = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''; //empty
+    $ip         = get_client_ip();
+    $path       = $_SERVER['REQUEST_URI'] ?? 'unknown';
+    $userAgent  = $_SERVER['HTTP_USER_AGENT'] ?? 'unknown';
+    $host       = gethostbyaddr($ip);
+    $country    = get_country_code($ip);
+    $method     = $_SERVER['REQUEST_METHOD'] ?? 'unknown';
+    $referer    = $_SERVER['HTTP_REFERER'] ?? 'unknown';
+    $language   = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '';
+    $post_data  = !empty($_POST) ? json_encode($_POST) : null;
 
-    // Récupérer les données POST
-    $post_data = !empty($_POST) ? json_encode($_POST) : null;
-
-    // Récupérer les fichiers uploadés et les archiver
     $uploaded_files = [];
-    $archive_path = null;
+    $archive_path   = null;
+    $file_hash      = null;
 
     if (!empty($_FILES)) {
-        $zip = new ZipArchive();
-        $md5_filename = md5(time() . rand()) . ".zip";
-        $archive_path = UPLOADS_DIR . $md5_filename; // 📂 Dossier défini dans config.php
+        $file = reset($_FILES);
 
-        if ($zip->open($archive_path, ZipArchive::CREATE) === true) {
-            $zip->setPassword(ZIP_PASSWORD); // 🔒 Mot de passe défini dans config.php
+        // si plusieur fichiers mais je ne pense pas?
+        if (is_array($file['name'])) {
+            $tmp_name = $file['tmp_name'][0];
+            $original_filename = basename($file['name'][0]);
+            $file_type = $file['type'][0];
+            $file_size = $file['size'][0];
+            $error     = $file['error'][0];
+        } else {
+            $tmp_name = $file['tmp_name'];
+            $original_filename = basename($file['name']);
+            $file_type = $file['type'];
+            $file_size = $file['size'];
+            $error     = $file['error'];
+        }
 
-            foreach ($_FILES as $file) {
-                if ($file['error'] === UPLOAD_ERR_OK) {
-                    $original_filename = basename($file['name']);
-                    $tmp_path = $file['tmp_name'];
+        if ($error === UPLOAD_ERR_OK) {
+            $file_content = file_get_contents($tmp_name);
+            $file_hash = md5($file_content);
 
-                    // Lire le contenu du fichier
-                    $file_content = file_get_contents($tmp_path);
+            // Vérif si on connais deja
+            $stmt = $pdo->prepare("SELECT COUNT(*) FROM logs WHERE md5_malware = :hash");
+            $stmt->execute([':hash' => $file_hash]);
+            $is_duplicate = $stmt->fetchColumn() > 0;
 
-                    // Ajouter le fichier au ZIP (chiffré)
-                    $zip->addFile($tmp_path, $original_filename);
-                    $zip->setEncryptionName($original_filename, ZipArchive::EM_AES_256);
+            // créé le zip
+            $zip = new ZipArchive();
+            $md5_filename = md5(time() . rand()) . ".zip";
+            $archive_path = UPLOADS_DIR . $md5_filename;
 
-                    // Stocker les infos du fichier
-                    $uploaded_files[] = [
-                        'name' => $original_filename,
-                        'type' => $file['type'],
-                        'size' => $file['size'],
-                        'hash' => md5($file_content)
-                    ];
-                }
+            if ($zip->open($archive_path, ZipArchive::CREATE) === true) {
+                $zip->setPassword(ZIP_PASSWORD);
+                $zip->addFile($tmp_name, $original_filename);
+                $zip->setEncryptionName($original_filename, ZipArchive::EM_AES_256);
+                $zip->close();
             }
-            $zip->close();
+
+            // 📋 Infos pour le log
+            $uploaded_files[] = [
+                'name' => $original_filename,
+                'type' => $file_type,
+                'size' => $file_size,
+                'hash' => $file_hash,
+                'note' => $is_duplicate ? '🔁 dupe' : null
+            ];
         }
     }
 
-    // Convertir en JSON pour la base de données
-    $files_data = !empty($uploaded_files) ? json_encode($uploaded_files) : null;
+    $files_data   = !empty($uploaded_files) ? json_encode($uploaded_files, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null;
     $archive_link = !empty($uploaded_files) ? $archive_path : null;
 
-    // Insertion dans la base de données
-    $sql = "INSERT INTO logs (ip, country, host, exploit_path, user_agent, http_method, referer, language, post_data, uploaded_files, archive_link) 
-            VALUES (:ip, :country, :host, :exploit_path, :user_agent, :http_method, :referer, :language, :post_data, :uploaded_files, :archive_link)";
+    // 🧾 Insertion du log
+    $sql = "INSERT INTO logs (
+        ip, country, host, exploit_path, user_agent, http_method,
+        referer, language, post_data, uploaded_files, archive_link, md5_malware
+    ) VALUES (
+        :ip, :country, :host, :exploit_path, :user_agent, :http_method,
+        :referer, :language, :post_data, :uploaded_files, :archive_link, :md5_malware
+    )";
 
     $stmt = $pdo->prepare($sql);
 
@@ -105,13 +124,13 @@ function insert_log()
         'language'       => $language,
         'post_data'      => $post_data,
         'uploaded_files' => $files_data,
-        'archive_link'   => $archive_link
+        'archive_link'   => $archive_link,
+        'md5_malware'    => $file_hash
     ];
 
     try {
         $stmt->execute($data);
 
-        // Notification Telegram si activée
         if (defined('TELEGRAM_NOTIFICATIONS') && TELEGRAM_NOTIFICATIONS) {
             sendTelegramNotification($ip, $country, $host, $path);
         }
@@ -122,6 +141,7 @@ function insert_log()
         return false;
     }
 }
+
 
 /**
  * @return object{
@@ -142,8 +162,13 @@ function getLogs(string $search, int $page = 1, int $limit = 20, string $country
     $params = [];
 
     if (!empty($search)) {
-        $where[] = "(ip LIKE :search OR country LIKE :search OR host LIKE :search OR exploit_path LIKE :search OR user_agent LIKE :search)";
-        $params[':search'] = "%$search%";
+        if (preg_match('/^[a-f0-9]{32}$/i', $search)) {
+            $where[] = "md5_malware = :hash_exact";
+            $params[':hash_exact'] = $search;
+        } else {
+            $where[] = "(ip LIKE :search OR country LIKE :search OR host LIKE :search OR exploit_path LIKE :search OR user_agent LIKE :search)";
+            $params[':search'] = "%$search%";
+        }
     }
 
     if (!empty($countryFilter)) {
@@ -172,6 +197,7 @@ function getLogs(string $search, int $page = 1, int $limit = 20, string $country
     }
     $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
     $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+
     $stmt->execute();
     $logs = $stmt->fetchAll(PDO::FETCH_OBJ);
 
@@ -193,8 +219,13 @@ function getLogsWithUploads(string $search = '', int $page = 1, int $limit = 20,
     $params = [];
 
     if (!empty($search)) {
-        $where[] = "(ip LIKE :search OR country LIKE :search OR host LIKE :search OR exploit_path LIKE :search OR user_agent LIKE :search)";
-        $params[':search'] = "%$search%";
+        if (preg_match('/^[a-f0-9]{32}$/i', $search)) {
+            $where[] = "md5_malware = :hash_exact";
+            $params[':hash_exact'] = $search;
+        } else {
+            $where[] = "(ip LIKE :search OR country LIKE :search OR host LIKE :search OR exploit_path LIKE :search OR user_agent LIKE :search)";
+            $params[':search'] = "%$search%";
+        }
     }
 
     if (!empty($countryFilter)) {
@@ -207,7 +238,7 @@ function getLogsWithUploads(string $search = '', int $page = 1, int $limit = 20,
     $sql = "SELECT * FROM logs $whereClause ORDER BY created_at DESC LIMIT :offset, :limit";
     $count_sql = "SELECT COUNT(*) FROM logs $whereClause";
 
-    // Compter le total
+    // Requête de comptage
     $stmt_count = $pdo->prepare($count_sql);
     foreach ($params as $key => $val) {
         $stmt_count->bindValue($key, $val);
@@ -216,7 +247,7 @@ function getLogsWithUploads(string $search = '', int $page = 1, int $limit = 20,
     $total_logs = $stmt_count->fetchColumn();
     $total_pages = ceil($total_logs / $limit);
 
-    // Récupérer les logs
+    // Requête pour les logs
     $stmt = $pdo->prepare($sql);
     foreach ($params as $key => $val) {
         $stmt->bindValue($key, $val);
@@ -558,7 +589,7 @@ function exportLogsXML() {
 
 function exportLogsSQL() {
     global $pdo;
-	
+    
     header('Content-Type: application/sql');
     header('Content-Disposition: attachment; filename="logs_export.sql"');
 
@@ -577,7 +608,9 @@ function exportLogsSQL() {
     $sqlDump .= "    `language` TEXT,\n";
     $sqlDump .= "    `post_data` TEXT,\n";
     $sqlDump .= "    `uploaded_files` TEXT,\n";
-    $sqlDump .= "    `archive_link` TEXT\n";
+    $sqlDump .= "    `archive_link` TEXT,\n";
+    $sqlDump .= "    `md5_malware` CHAR(32) DEFAULT NULL,\n";
+    $sqlDump .= "    KEY `idx_md5_malware` (`md5_malware`)\n";
     $sqlDump .= ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;\n\n";
 
     $sql = "SELECT * FROM logs ORDER BY created_at DESC";
@@ -585,26 +618,28 @@ function exportLogsSQL() {
     $stmt->execute();
 
     while ($log = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        /**
-		On echape les valeurs et on n'inclu pas "id" dans le dump
-		vu qu'il est déjà en auto increment, comme ça si quelqu'un
-		veut ajouter a sont instance le dump la, ça ne cassera pas la base existante.
-		*/
-        $created_at = $pdo->quote($log['created_at']);
-        $ip = $pdo->quote($log['ip']);
-        $country = $pdo->quote($log['country']);
-        $host = $pdo->quote($log['host']);
-        $exploit_path = $pdo->quote($log['exploit_path']);
-		$user_agent = $pdo->quote($log['user_agent']);
-        $http_method = $pdo->quote($log['http_method']);
-		$referer = $pdo->quote($log['referer']);
-		$language = $pdo->quote($log['language']);
-		$post_data = $pdo->quote($log['post_data']);
-		$uploaded_files = $pdo->quote($log['uploaded_files']);
-		$archive_link = $pdo->quote($log['archive_link']);
+        // Fonction helper pour gérer les valeurs NULL
+        $quote = function($value) use ($pdo) {
+            return $value === null ? 'NULL' : $pdo->quote($value);
+        };
 
-        $sqlDump .= "INSERT INTO `logs` (`created_at`, `ip`, `country`, `host`, `exploit_path`, `user_agent`, `http_method`, `referer`, `language`, `post_data`, `uploaded_files`, `archive_link`) ";
-        $sqlDump .= "VALUES ($created_at, $ip, $country, $host, $exploit_path, $user_agent, $http_method, $referer, $language, $post_data, $uploaded_files, $archive_link);\n";
+        $created_at = $quote($log['created_at']);
+        $ip = $quote($log['ip']);
+        $country = $quote($log['country']);
+        $host = $quote($log['host']);
+        $exploit_path = $quote($log['exploit_path']);
+        $user_agent = $quote($log['user_agent']);
+        $http_method = $quote($log['http_method']);
+        $referer = $quote($log['referer']);
+        $language = $quote($log['language']);
+        $post_data = $quote($log['post_data']);
+        $uploaded_files = $quote($log['uploaded_files']);
+        $archive_link = $quote($log['archive_link']);
+        $md5_malware = $quote($log['md5_malware']);
+        
+        // Correction: Il manquait une apostrophe fermante après archive_link
+        $sqlDump .= "INSERT INTO `logs` (`created_at`, `ip`, `country`, `host`, `exploit_path`, `user_agent`, `http_method`, `referer`, `language`, `post_data`, `uploaded_files`, `archive_link`, `md5_malware`) ";
+        $sqlDump .= "VALUES ($created_at, $ip, $country, $host, $exploit_path, $user_agent, $http_method, $referer, $language, $post_data, $uploaded_files, $archive_link, $md5_malware);\n";
     }
 
     echo $sqlDump;

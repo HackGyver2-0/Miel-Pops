@@ -101,6 +101,11 @@ Un conteneur est disponible pour éviter d’installer manuellement un serveur w
 
 ## 🎯 **Journal des modifications**  
 
+### **v0.16**  
+- Détection des doublons dans les uploads
+- Support de la recherche par md5
+- Mise à jours de l'export SQL
+
 ### **v0.15**  
 - Nouvelle mascotte pour le projet
 - Ajout d'un filtre par pays

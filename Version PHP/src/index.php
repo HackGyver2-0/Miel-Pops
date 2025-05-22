@@ -153,8 +153,10 @@ $filterUploads = isset($_GET['filter']) && $_GET['filter'] === 'uploads';
 // Sélectionner la bonne fonction, si y'a un filtre, ou non.
 if ($filterUploads) {
     $logsData = getLogsWithUploads($search, $page, $limit, $countryFilter);
+
 } else {
     $logsData = getLogs($search, $page, $limit, $countryFilter);
+
 }
 
 
@@ -432,17 +434,41 @@ $totalFiles = $extensionsData['totalFiles'];
               <span class="helpz" title="<?php echo htmlspecialchars($log->host) ?>"><?php echo htmlspecialchars($log->ip) ?></span>
             </td>
 <td>
-    <?php if (!empty($log->post_data) || !empty($log->uploaded_files) || !empty($log->archive_link)): ?>
+<?php
+$icon = '';
+if (!empty($log->uploaded_files)) {
+    $files = json_decode($log->uploaded_files, true);
+    if (is_array($files)) {
+        $is_duplicate = false;
+        foreach ($files as $file) {
+            if (!empty($file['note']) && strpos($file['note'], '🔁') !== false) {
+                $is_duplicate = true;
+                break;
+            }
+        }
+        $icon = $is_duplicate 
+            ? '<span title="' . __('LANG_TXT_DOWNLOAD_DUPE_FILE') . '">🔁</span>' 
+            : '<span title="' . __('LANG_TXT_DOWNLOAD_NEW_FILE') . '">💾️</span>';
+        
+    } else {
+        $icon = '💾️'; // fallback if JSON is invalid
+    }
+}
+?>
+
+    <?php if (!empty($log->post_data) || !empty($log->uploaded_files) || !empty($log->archive_link) || !empty($log->md5_malware)): ?>
         <a href="#" onclick="openLogDetails(
             '<?php echo $log->id; ?>', 
             '<?php echo htmlspecialchars($log->http_method); ?>', 
             '<?php echo htmlspecialchars(addslashes($log->post_data)); ?>', 
             '<?php echo htmlspecialchars(addslashes($log->uploaded_files ?? '')); ?>',
-            '<?php echo htmlspecialchars(addslashes($log->archive_link ?? '')); ?>'
-        ); return false;">
-            🔍</a> <?php endif; ?>
-	    <?php if (!empty($log->uploaded_files)): ?>💾️<?php endif; ?>
-	<?php echo htmlspecialchars($log->exploit_path); ?>
+            '<?php echo htmlspecialchars(addslashes($log->archive_link ?? '')); ?>',
+            '<?php echo htmlspecialchars(addslashes($log->md5_malware ?? '')); ?>'
+        ); return false;">🔍</a>
+    <?php endif; ?>
+
+    <?php echo $icon; ?>
+    <?php echo htmlspecialchars($log->exploit_path); ?>
 </td>
             <td>
 			<?php
@@ -548,6 +574,7 @@ $totalFiles = $extensionsData['totalFiles'];
 <div id="file-section">
     <p><strong><?php echo __('LANG_TXT_DIALOG_DETAIL_FILE_UPLOADED'); ?></strong></p>
     <pre id="log-files"><?php echo __('LANG_TXT_DIALOG_DETAIL_NOFILE'); ?></pre>
+	<br><span id="log-archive-info" style="display:none;"></span>
 </div>
 
 <div id="archive-section">
@@ -614,52 +641,69 @@ $totalFiles = $extensionsData['totalFiles'];
   
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-function openLogDetails(id, method, data, files, archive) {
-    
-    document.getElementById('log-method').textContent = method || "Inconnu";
+    function openLogDetails(id, method, data, files, archive, md5_malware) {
+        document.getElementById('log-method').textContent = method || "Inconnu";
 
-    // Gérer les données POST
-    try {
-        let parsedData = JSON.parse(data);
-        document.getElementById('log-data').textContent = JSON.stringify(parsedData, null, 4);
-    } catch (e) {
-        document.getElementById('log-data').textContent = data ? data : "<?php echo __('LANG_TXT_DIALOG_DETAIL_NODATAS'); ?>";
-    }
+        try {
+            const parsedData = JSON.parse(data);
+            document.getElementById('log-data').textContent = JSON.stringify(parsedData, null, 4);
+        } catch (e) {
+            document.getElementById('log-data').textContent = data
+                ? data
+                : "<?php echo __('LANG_TXT_DIALOG_DETAIL_NODATAS'); ?>";
+        }
 
-    // Gérer l'affichage des fichiers uploadés
-    let fileSection = document.getElementById('file-section');
-    let fileElement = document.getElementById('log-files');
+        const fileSection = document.getElementById('file-section');
+        const fileElement = document.getElementById('log-files');
 
-    try {
-        let parsedFiles = JSON.parse(files);
-        if (parsedFiles.length > 0) {
-            let fileList = parsedFiles.map(file => `💾️ ${file.name} (${file.type}, ${file.size} bytes)`).join("\n");
-            fileElement.textContent = fileList;
-            fileSection.style.display = "block";
-        } else {
+        try {
+            const parsedFiles = JSON.parse(files);
+            if (Array.isArray(parsedFiles) && parsedFiles.length > 0) {
+                const fileList = parsedFiles.map(file => {
+                    const icon = (file.note && file.note.includes('🔁')) ? '🔁' : '💾️';
+                    let line = `${icon} ${file.name} (${file.type}, ${file.size} bytes)`;
+					<!-- Affichage des graphiques Google -->
+
+                    return line;
+                }).join("</br>");
+
+                fileElement.innerHTML = fileList;
+                fileSection.style.display = "block";
+            } else {
+                fileSection.style.display = "none";
+            }
+        } catch (e) {
             fileSection.style.display = "none";
         }
-    } catch (e) {
-        fileSection.style.display = "none";
+
+        const archiveSection = document.getElementById('archive-section');
+        const archiveElement = document.getElementById('log-archive').querySelector('a');
+        const archiveInfo = document.getElementById('log-archive-info');
+
+        if (archive && archive !== "null" && archive !== "undefined" && archive.trim() !== "") {
+            archiveElement.href = "?download=" + archive;
+            archiveElement.textContent = "📥 <?php echo __('LANG_TXT_DIALOG_DETAIL_DOWNLOAD_FILE'); ?>";
+            archiveSection.style.display = "block";
+
+            if (md5_malware && md5_malware.length === 32) {
+                archiveInfo.innerHTML = `md5 : <a href='?search=${md5_malware}' target='_blank'><code>${md5_malware}</code></a> - <a href='https://www.virustotal.com/gui/search/${md5_malware}' target='_blank'><code>[VT]</code></a></br></br>`;
+                archiveInfo.style.display = "inline";
+            } else {
+                archiveInfo.innerHTML = "";
+                archiveInfo.style.display = "none";
+            }
+        } else {
+            archiveSection.style.display = "none";
+            archiveInfo.innerHTML = "";
+            archiveInfo.style.display = "none";
+        }
+
+        document.getElementById('log-details-modal').showModal();
     }
-
-    // Gérer l'affichage de l'archive ZIP
-    let archiveSection = document.getElementById('archive-section');
-    let archiveElement = document.getElementById('log-archive').querySelector('a');
-
-    if (archive && archive !== "null" && archive !== "undefined" && archive.trim() !== "") {
-        archiveElement.href = "?download=" + archive;
-        archiveElement.textContent = "📥 <?php echo __('LANG_TXT_DIALOG_DETAIL_DOWNLOAD_FILE'); ?>";
-        archiveSection.style.display = "block";
-    } else {
-        archiveSection.style.display = "none";
-    }
-
-    document.getElementById('log-details-modal').showModal();
-}
 
     window.openLogDetails = openLogDetails;
 });
 </script>
+
 </body>
 </html>

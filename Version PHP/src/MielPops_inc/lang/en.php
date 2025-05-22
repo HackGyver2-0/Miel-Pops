@@ -82,10 +82,12 @@ return [
 	
 	'LANG_TXT_ERROR_INSERTING_DATAS' => 'Error inserting log: ',
 	'LANG_TXT_DOWNLOAD_FILE_NOT_FOUND' => 'File not found.',
+	'LANG_TXT_DOWNLOAD_NEW_FILE' => 'New malware !',
+	'LANG_TXT_DOWNLOAD_DUPE_FILE' => 'Duplicate malware !',
 	'LANG_TXT_DIALOG_DETAIL_TITLE' => 'Request details',
 	'LANG_TXT_DIALOG_DETAIL_METHOD' => 'Method',
 	'LANG_TXT_DIALOG_DETAIL_DATAS' => 'Data',
-	'LANG_TXT_DIALOG_DETAIL_FILE_UPLOADED' => 'Uploaded files',
+	'LANG_TXT_DIALOG_DETAIL_FILE_UPLOADED' => 'Uploaded file',
 	'LANG_TXT_DIALOG_DETAIL_NOFILE' => 'No file',
 	'LANG_TXT_DIALOG_DETAIL_ARCHIVEZIP' => 'ZIP Archive',
 	'LANG_TXT_DIALOG_DETAIL_NODATAS' => 'No data',
