@@ -460,10 +460,10 @@ if (!empty($log->uploaded_files)) {
         <a href="#" onclick="openLogDetails(
             '<?php echo $log->id; ?>', 
             '<?php echo htmlspecialchars($log->http_method); ?>', 
-            '<?php echo htmlspecialchars(addslashes($log->post_data)); ?>', 
-            '<?php echo htmlspecialchars(addslashes($log->uploaded_files ?? '')); ?>',
-            '<?php echo htmlspecialchars(addslashes($log->archive_link ?? '')); ?>',
-            '<?php echo htmlspecialchars(addslashes($log->md5_malware ?? '')); ?>'
+            '<?php echo htmlspecialchars(addslashes((string)$log->post_data)); ?>',
+            '<?php echo htmlspecialchars(addslashes((string)($log->uploaded_files ?? ''))); ?>',
+            '<?php echo htmlspecialchars(addslashes((string)($log->archive_link ?? ''))); ?>',
+            '<?php echo htmlspecialchars(addslashes((string)($log->md5_malware ?? ''))); ?>'
         ); return false;">🔍</a>
     <?php endif; ?>
 

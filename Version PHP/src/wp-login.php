@@ -2,9 +2,22 @@
 require_once('MielPops_inc/config.php');
 require_once('MielPops_inc/functions.php');
 insert_log();
-?>
 
-<?php
+
+// our list of fake passwd
+$valid_passwords = ['admin', 'pass', 'admin123'];
+
+// check if the credeential is valid
+if (
+    isset($_GET['log'], $_GET['pwd']) &&
+    $_GET['log'] === 'admin' &&
+    in_array($_GET['pwd'], $valid_passwords, true)
+) {
+    // Redirect to a fake wp panel
+    header('Location: wp-admin/dashboard.php');
+    exit;
+}
+
 $action = $_GET['action'] ?? null;
 
 // Lost password
