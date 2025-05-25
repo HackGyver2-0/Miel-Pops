@@ -101,6 +101,16 @@ MielPops!
  <div class="notice notice-warning update-nag inline"><a href=https://wordpress.org/documentation/wordpress-version/version-6-8-1/>WordPress 6.8.1</a> is available! <a href=update-core.php aria-label="Please update WordPress now">Please update now</a>.</div>
 <div class=wrap>
 <h1>General Settings</h1>
+<?php
+
+// Simulate CVE-2019-11869
+if (isset($_POST['yuzo_related_post_css_and_style'])) {
+    $input = $_POST['yuzo_related_post_css_and_style'];
+    $safe_input = htmlspecialchars($input, ENT_QUOTES, 'UTF-8');
+    echo "<br><code>" . $safe_input . "</code><br>";
+} else {
+}
+?>
 <form method=post action=options.php novalidate>
 <table class=form-table role=presentation>
 <tbody><tr>
