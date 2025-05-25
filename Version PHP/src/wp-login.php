@@ -5,7 +5,7 @@ insert_log();
 
 
 // our list of fake passwd
-$valid_passwords = ['admin', 'pass', 'admin123'];
+$valid_passwords = ['admin', 'pass', 'admin123', 'password', '123456789', 'qwerty', 'qwer1234'];
 
 // check if the credeential is valid
 if (
