@@ -9,16 +9,16 @@ $valid_passwords = ['admin', 'pass', 'admin123', 'password', '123456789', 'qwert
 
 // check if the credeential is valid
 if (
-    isset($_GET['log'], $_GET['pwd']) &&
-    $_GET['log'] === 'admin' &&
-    in_array($_GET['pwd'], $valid_passwords, true)
+    isset($_POST['log'], $_POST['pwd']) &&
+    $_POST['log'] === 'admin' &&
+    in_array($_POST['pwd'], $valid_passwords, true)
 ) {
     // Redirect to a fake wp panel
     header('Location: wp-admin/dashboard.php');
     exit;
 }
 
-$action = $_GET['action'] ?? null;
+$action = $_POST['action'] ?? null;
 
 // Lost password
 if ($action === 'lostpassword') {
@@ -150,7 +150,7 @@ MielPops!
  <div id=login>
  <h1 role=presentation class=wp-login-logo><a href=https://wordpress.org/>Powered by WordPress</a></h1>
  
- <form name=loginform id=loginform action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?> method=get>
+ <form name=loginform id=loginform action=<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?> method=POST>
  <p>
  <label for=user_login>Username or Email Address</label>
  <input type=text name=log id=user_login class=input value size=20 autocapitalize=off autocomplete=username required>
