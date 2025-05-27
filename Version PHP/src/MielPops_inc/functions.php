@@ -88,7 +88,6 @@ function insert_log()
                 $zip->close();
             }
 
-            // 📋 Infos pour le log
             $uploaded_files[] = [
                 'name' => $original_filename,
                 'type' => $file_type,
@@ -102,7 +101,6 @@ function insert_log()
     $files_data   = !empty($uploaded_files) ? json_encode($uploaded_files, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null;
     $archive_link = !empty($uploaded_files) ? $archive_path : null;
 
-    // 🧾 Insertion du log
     $sql = "INSERT INTO logs (
         ip, country, host, exploit_path, user_agent, http_method,
         referer, language, post_data, uploaded_files, archive_link, md5_malware
@@ -413,6 +411,8 @@ function detectBrowserOS($user_agent)
         $browser = 'Telegram';
     } elseif (preg_match('/Googlebot/i', $user_agent)) {
         $browser = 'Google';
+    } elseif (preg_match('/python-httpx/i', $user_agent)) {
+        $browser = 'python-httpx';
     }
 
 
