@@ -2,6 +2,21 @@
 require_once(__DIR__ . '/../MielPops_inc/config.php');
 require_once(__DIR__ . '/../MielPops_inc/functions.php');
 insert_log();
+
+// Fake WordPress Plugin Upload Handler
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['pluginzip'])) {
+        header('Content-Type: application/json');
+        echo json_encode([
+            'success' => true,
+            'data' => [
+                'filename' => $_FILES['pluginzip']['name'],
+                'path' => 'wp-content/plugins/' . pathinfo($_FILES['pluginzip']['name'], PATHINFO_FILENAME),
+                'url' => 'http://' . $_SERVER['HTTP_HOST'] . '/wp-content/plugins/' . pathinfo($_FILES['pluginzip']['name'], PATHINFO_FILENAME),
+                'message' => 'Plugin installed successfully.'
+            ]
+        ]);
+        exit;
+    }
 ?>
 <!DOCTYPE html> <html lang=en-US><!--
 MielPops!
@@ -113,11 +128,14 @@ Add Plugins</h1>
  <div class=upload-plugin-wrap>
  <div class=upload-plugin>
  <p class=install-help>If you have a plugin in a .zip format, you may install or update it by uploading it here.</p>
- <form method=post enctype=multipart/form-data class=wp-upload-form action="update.php?action=upload-plugin">
- <label class=screen-reader-text for=pluginzip>
- Plugin zip file </label>
- <input type=file id=pluginzip name=pluginzip accept=.zip value>
- <input type=submit name=install-plugin-submit id=install-plugin-submit class=button value="Install Now" disabled>	</form>
+<form method="post" enctype="multipart/form-data" class="wp-upload-form" action="update.php?action=upload-plugin">
+<input type="hidden" name="_wpnonce" value="<?php echo md5(uniqid()); ?>">
+<input type="hidden" name="_wp_http_referer" value="/wp-admin/plugin-install.php?tab=upload">
+ <label class="screen-reader-text" for="pluginzip">Plugin zip file</label>
+ <input type="file" name="pluginzip" id="pluginzip">
+ <input type="submit" name="install-plugin-submit" id="install-plugin-submit" class="button" value="Install Now">
+ </form>
+ 
 </div>
  </div>
  <h2 class=screen-reader-text>Filter plugins list</h2><div class=wp-filter>

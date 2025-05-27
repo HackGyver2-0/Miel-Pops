@@ -2,6 +2,21 @@
 require_once(__DIR__ . '/../MielPops_inc/config.php');
 require_once(__DIR__ . '/../MielPops_inc/functions.php');
 insert_log();
+
+// Fake WordPress theme Upload Handler
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['themezip'])) {
+    header('Content-Type: application/json');
+    echo json_encode([
+        'success' => true,
+        'data' => [
+            'filename' => $_FILES['themezip']['name'],
+            'path' => 'wp-content/themes/' . pathinfo($_FILES['themezip']['name'], PATHINFO_FILENAME),
+            'url' => 'http://' . $_SERVER['HTTP_HOST'] . '/wp-content/themes/' . pathinfo($_FILES['themezip']['name'], PATHINFO_FILENAME),
+            'message' => 'Theme installed successfully.'
+        ]
+    ]);
+    exit;
+}
 ?>
 <!DOCTYPE html> <html lang=en-US><!--
 MielPops!
@@ -123,11 +138,15 @@ MielPops!
  
  <div class=upload-theme>
  <p class=install-help>If you have a theme in a .zip format, you may install or update it by uploading it here.</p>
-<form method=post enctype=multipart/form-data class=wp-upload-form action="update.php?action=upload-theme">
+ <form method="post" enctype="multipart/form-data" class="wp-upload-form" action="update.php?action=upload-theme">
+    <input type="hidden" name="_wpnonce" value="<?php echo md5(uniqid()); ?>">
+    <input type="hidden" name="_wp_http_referer" value="/wp-admin/theme-install.php?tab=upload">
  <label class=screen-reader-text for=themezip>
  Theme zip file </label>
- <input type=file id=themezip name=themezip accept=.zip value>
- <input type=submit name=install-theme-submit id=install-theme-submit class=button value="Install Now" disabled></form>
+    <input type="file" name="themezip" id="themezip" accept=".zip">
+    <button type="submit" name="install-theme-submit" id="install-theme-submit" class="button">Install Now</button>
+</form>
+
  </div>
  <h2 class="screen-reader-text hide-if-no-js">
  Filter themes list </h2>
