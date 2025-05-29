@@ -18,7 +18,7 @@ if (
     exit;
 }
 
-$action = $_POST['action'] ?? null;
+$action = $_POST['action'] ?? $_GET['action'] ?? null;
 
 // Lost password
 if ($action === 'lostpassword') {

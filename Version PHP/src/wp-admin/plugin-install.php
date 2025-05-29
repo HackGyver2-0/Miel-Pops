@@ -3,8 +3,13 @@ require_once(__DIR__ . '/../MielPops_inc/config.php');
 require_once(__DIR__ . '/../MielPops_inc/functions.php');
 insert_log();
 
-// Fake WordPress Plugin Upload Handler
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['pluginzip'])) {
+// Fake successful plugin upload response
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && 
+    isset($_FILES['pluginzip']) && 
+    isset($_POST['_wpnonce']) && 
+    isset($_POST['install-plugin-submit'])) {
+    
+    // Return fake success headers that the Python script expects
         header('Content-Type: application/json');
         echo json_encode([
             'success' => true,
@@ -15,8 +20,12 @@ insert_log();
                 'message' => 'Plugin installed successfully.'
             ]
         ]);
-        exit;
-    }
+}
+
+// For GET requests, return the normal upload page but with a fake nonce
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && $_GET['tab'] === 'upload') {
+
+}
 ?>
 <!DOCTYPE html> <html lang=en-US><!--
 MielPops!
@@ -129,7 +138,7 @@ Add Plugins</h1>
  <div class=upload-plugin>
  <p class=install-help>If you have a plugin in a .zip format, you may install or update it by uploading it here.</p>
 <form method="post" enctype="multipart/form-data" class="wp-upload-form" action="update.php?action=upload-plugin">
-<input type="hidden" name="_wpnonce" value="<?php echo md5(uniqid()); ?>">
+<input type="hidden" name="_wpnonce" value="<?php echo substr(md5(uniqid()), 0, 10); ?>">
 <input type="hidden" name="_wp_http_referer" value="/wp-admin/plugin-install.php?tab=upload">
  <label class="screen-reader-text" for="pluginzip">Plugin zip file</label>
  <input type="file" name="pluginzip" id="pluginzip">
