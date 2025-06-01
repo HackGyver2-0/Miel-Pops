@@ -101,6 +101,11 @@ Un conteneur est disponible pour éviter d’installer manuellement un serveur w
 
 ## 🎯 **Journal des modifications**  
 
+### **v0.17**  
+- Remodelage du dialogue pour les détails POST
+- Normalisation des logs capturée en JSON
+- Mise à jour diverse des trappes Wordpress
+
 ### **v0.16**  
 - Détection des doublons dans les uploads
 - Support de la recherche par md5

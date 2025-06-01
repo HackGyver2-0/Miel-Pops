@@ -202,6 +202,32 @@ $logs = $logsData;
       gap: 1rem;
       grid-auto-flow: column;
     }
+	
+    #log-details-modal {
+      max-width: 90vw;
+      width: 800px;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    .dialog-inner-scroll {
+      max-height: 70vh;
+      overflow-y: auto;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+    
+    #log-data,
+    #log-files {
+      background: #f8f8f8;
+      padding: 10px;
+      margin: 5px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border: 1px solid #ccc;
+      max-height: 300px;
+      overflow: auto;
+    }
 
     .grow {
       flex-grow: 1;
@@ -457,14 +483,14 @@ if (!empty($log->uploaded_files)) {
 ?>
 
     <?php if (!empty($log->post_data) || !empty($log->uploaded_files) || !empty($log->archive_link) || !empty($log->md5_malware)): ?>
-        <a href="#" onclick="openLogDetails(
-            '<?php echo $log->id; ?>', 
-            '<?php echo htmlspecialchars($log->http_method); ?>', 
-            '<?php echo htmlspecialchars(addslashes((string)$log->post_data)); ?>',
-            '<?php echo htmlspecialchars(addslashes((string)($log->uploaded_files ?? ''))); ?>',
-            '<?php echo htmlspecialchars(addslashes((string)($log->archive_link ?? ''))); ?>',
-            '<?php echo htmlspecialchars(addslashes((string)($log->md5_malware ?? ''))); ?>'
-        ); return false;">🔍</a>
+        <a href="#"
+        data-id="<?= (int)$log->id ?>"
+        data-method="<?= htmlspecialchars((string)$log->http_method, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
+        data-post='<?= htmlspecialchars((string)($log->post_data ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>'
+        data-files='<?= htmlspecialchars((string)($log->uploaded_files ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>'
+        data-archive='<?= htmlspecialchars((string)($log->archive_link ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>'
+        data-hash='<?= htmlspecialchars((string)($log->md5_malware ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>'
+        onclick="openLogDetailsFromElement(this); return false;">🔍</a>
     <?php endif; ?>
 
     <?php echo $icon; ?>
@@ -568,21 +594,29 @@ if (!empty($log->uploaded_files)) {
     <!-- Les dialogs pour le javascript. -->
 <dialog class="nes-dialog is-rounded" id="log-details-modal">
     <form method="dialog">
-        <p class="title">📜 <?php echo __('LANG_TXT_DIALOG_DETAIL_TITLE'); ?></p>
-        <p><strong><?php echo __('LANG_TXT_DIALOG_DETAIL_METHOD'); ?> :</strong> <span id="log-method"></span></p>
-        <p><strong><?php echo __('LANG_TXT_DIALOG_DETAIL_DATAS'); ?> :</strong> <pre id="log-data"></pre></p>
-<div id="file-section">
-    <p><strong><?php echo __('LANG_TXT_DIALOG_DETAIL_FILE_UPLOADED'); ?></strong></p>
-    <pre id="log-files"><?php echo __('LANG_TXT_DIALOG_DETAIL_NOFILE'); ?></pre>
-	<br><span id="log-archive-info" style="display:none;"></span>
-</div>
+        <div class="dialog-inner-scroll">
 
-<div id="archive-section">
-    <p><strong><?php echo __('LANG_TXT_DIALOG_DETAIL_ARCHIVEZIP'); ?> :</strong></p>
-    <p id="log-archive">
-        <a href="#" target="_blank"><?php echo __('LANG_TXT_DIALOG_DETAIL_NOFILE'); ?></a>
-    </p>
-</div>
+            <p class="title">📜 <?php echo __('LANG_TXT_DIALOG_DETAIL_TITLE'); ?></p>
+            <p><strong><?php echo __('LANG_TXT_DIALOG_DETAIL_METHOD'); ?> :</strong> <span id="log-method"></span></p>
+
+            <p><strong><?php echo __('LANG_TXT_DIALOG_DETAIL_DATAS'); ?> :</strong></p>
+            <pre id="log-data" class="log-box"></pre>
+
+            <div id="file-section">
+                <p><strong><?php echo __('LANG_TXT_DIALOG_DETAIL_FILE_UPLOADED'); ?></strong></p>
+                <pre id="log-files"><?php echo __('LANG_TXT_DIALOG_DETAIL_NOFILE'); ?></pre>
+                <br><span id="log-archive-info" style="display:none;"></span>
+            </div>
+
+            <div id="archive-section">
+                <p><strong><?php echo __('LANG_TXT_DIALOG_DETAIL_ARCHIVEZIP'); ?> :</strong></p>
+                <p id="log-archive">
+                    <a href="#" target="_blank"><?php echo __('LANG_TXT_DIALOG_DETAIL_NOFILE'); ?></a>
+                </p>
+            </div>
+
+        </div>
+
         <menu class="dialog-menu">
             <button class="nes-btn is-success"><?php echo __('LANG_BTN_DETAIL_CLOSE'); ?></button>
         </menu>
@@ -640,6 +674,17 @@ if (!empty($log->uploaded_files)) {
   </script>
   
 <script>
+function openLogDetailsFromElement(el) {
+    const id        = el.dataset.id;
+    const method    = el.dataset.method;
+    const postData  = el.dataset.post;
+    const files     = el.dataset.files;
+    const archive   = el.dataset.archive;
+    const hash      = el.dataset.hash;
+
+    openLogDetails(id, method, postData, files, archive, hash);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     function openLogDetails(id, method, data, files, archive, md5_malware) {
         document.getElementById('log-method').textContent = method || "Inconnu";

@@ -38,12 +38,14 @@ function insert_log()
     $ip         = get_client_ip();
     $path       = $_SERVER['REQUEST_URI'] ?? 'unknown';
     $userAgent  = $_SERVER['HTTP_USER_AGENT'] ?? 'unknown';
-    $host       = gethostbyaddr($ip);
+    $host       = @gethostbyaddr($ip) ?: 'unknown';
     $country    = get_country_code($ip);
     $method     = $_SERVER['REQUEST_METHOD'] ?? 'unknown';
     $referer    = $_SERVER['HTTP_REFERER'] ?? 'unknown';
     $language   = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '';
-    $post_data  = !empty($_POST) ? json_encode($_POST) : null;
+
+    $raw_input = file_get_contents("php://input");
+    $post_data = $raw_input ? normalize_post_payload($raw_input) : null;
 
     $uploaded_files = [];
     $archive_path   = null;
@@ -138,6 +140,32 @@ function insert_log()
           error_log(__("LANG_TXT_ERROR_INSERTING_DATAS") . $e->getMessage());
         return false;
     }
+}
+
+// Fonction utilisé dans insert_log() pour le formatage des donnés POST.
+function normalize_post_payload($raw_input) {
+    // Test JSON direct
+    $json_test = json_decode($raw_input, true);
+    if (json_last_error() === JSON_ERROR_NONE) {
+        return json_encode($json_test, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    }
+
+    // Test XML
+    libxml_use_internal_errors(true);
+    $xml = simplexml_load_string($raw_input, 'SimpleXMLElement', LIBXML_NOCDATA);
+    if ($xml !== false) {
+        $arr = json_decode(json_encode($xml), true);
+        return json_encode($arr, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    }
+
+    // Test si c'est dans l'url
+    parse_str($raw_input, $parsed);
+    if (!empty($parsed) && is_array($parsed)) {
+        return json_encode($parsed, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    }
+
+    // Fallback
+    return json_encode(['raw' => $raw_input], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
 }
 
 
