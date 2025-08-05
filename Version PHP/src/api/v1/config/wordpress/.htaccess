@@ -1,9 +1,0 @@
-Options +Indexes
-RewriteEngine On
-
-# Redirect specific files to their .php versions
-RewriteRule ^wp-config\.php\.2$ wp-config.php.2.php [L]
-RewriteRule ^wp-config\.php\.bak$ wp-config.php.bak.php [L]
-RewriteRule ^wp-config\.php\.cust$ wp-config.php.cust.php [L]
-
-IndexIgnore wp-config.php.2.php wp-config.php.bak.php wp-config.php.cust.php

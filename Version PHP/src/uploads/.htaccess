@@ -1,7 +1,0 @@
-# Interdire l'accès direct à tous les fichiers
-<FilesMatch ".*">
-    Require all denied
-</FilesMatch>
-
-# Désactiver l'indexation du dossier
-Options -Indexes
