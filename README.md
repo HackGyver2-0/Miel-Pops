@@ -18,7 +18,7 @@ MielPops enregistre automatiquement :
 - **Les fichiers malveillants envoyés en `$_FILES`** (backdoors, shells, malwares).  
 - **Les informations sur l'attaquant** (IP, User-Agent, Referer, Accept-Language, etc.).  
 
-Les données sont **stockées en base de données**, et l'interface Mielpops permet d’analyser les attaques via des **statistiques, graphiques et notifications en temps réel (Telegram)**.
+Les données sont **stockées en base de données**, et l'interface Mielpops permet d’analyser les attaques via des **statistiques, graphiques et notifications en temps réel (Telegram, si configuré)**.
 
 ![champion](Screenshot/docs/mielpops_tg.png)
 
