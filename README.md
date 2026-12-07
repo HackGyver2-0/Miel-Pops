@@ -10,16 +10,24 @@ Ce projet est un Honeypot conçu pour capturer les attaques et collecter des sta
 
 Il simule des points d’entrée vulnérables souvent ciblés dans des systèmes comme **WordPress, Drupal, WHMCS** et d'autres applications populaires. Ces fausses interfaces attirent les attaquants en leur faisant croire qu'ils ont trouvé un accès sensible (**backdoors, pages d'administration, scripts de configuration**).  
 
+![interface](Screenshot/docs/mielpops.png)
+
 ### 🔍 **Collecte et analyse des attaques**  
 MielPops enregistre automatiquement :  
 - **Toutes les requêtes `POST` et `GET`** envoyées par les attaquants.  
 - **Les fichiers malveillants envoyés en `$_FILES`** (backdoors, shells, malwares).  
 - **Les informations sur l'attaquant** (IP, User-Agent, Referer, Accept-Language, etc.).  
 
-Les données sont **stockées en base de données**, et l'interface Mielpops permet d’analyser les attaques via des **statistiques, graphiques et notifications en temps réel (Telegram)**.  
+Les données sont **stockées en base de données**, et l'interface Mielpops permet d’analyser les attaques via des **statistiques, graphiques et notifications en temps réel (Telegram)**.
+
+![champion](Screenshot/docs/mielpops_tg.png)
+
 Les **fichiers malveillants capturés** sont automatiquement **compressés en `.zip` avec le mot de passe `infected`**, puis stockés dans un dossier **`uploads/` non accessible de l'extérieur**, mais consultable uniquement via l'interface de MielPops.
 
 L'objectif est d’aider les administrateurs à **comprendre les techniques des attaquants**, à **suivre les tendances** en matière d’exploitation et à **tester leurs propres défenses**.  
+
+Example de hack-tools contre une instance mielpops, et les logs qui en découle
+![wp](Screenshot/docs/wp-upshell.png)
 
 ---
 
@@ -43,6 +51,8 @@ Imite les shells PHP utilisés par les attaquants pour obtenir un accès :
 - [`wso.php`](src/wso.php)  
 - [`p0wny.php`](src/p0wny.php)  
 - ... (50+ variantes incluses)  
+
+![faux shells](Screenshot/docs/2.png)
 
 ### 🔹 **Web mailers**  
 Ces fichiers simulent des scripts d’envoi d’e-mails malveillants :  
@@ -69,6 +79,8 @@ Des fausses instances de hacktools, simulant des outils de hacking ou des botnet
 - [`/pony/`](src/pony/) – Stealer de données sensibles.
 - [`/powerloader/`](src/powerloader/) –  Loader malveillant utilisé pour télécharger et exécuter d'autres malwares.
 - [`/zeus/`](src/zeus/) –  cheval de Troie destiné à voler des informations bancaires par récupération de formulaire.
+
+![faux botnets](Screenshot/docs/1.png)
 
 ### 🔹 **Index de fichiers exposés**  
 Un dossier de fausses données avec `.htaccess` pour piéger les attaques :  
